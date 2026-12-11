@@ -108,39 +108,39 @@
   const setNav = () => {
     const p = location.pathname.split('/').pop() || 'index.html';
     document.querySelectorAll('.nav-item').forEach((a) => {
-      const href = a.getAttribute('href');
+      const href = (a.getAttribute('href') || '').replace(/^\//, '').split('?')[0];
       if (href === p || (p === '' && href === 'index.html')) a.classList.add('active');
     });
   };
 
   const NAV = () => [
-    ['index.html', '⇅', T('Rank movers', '排名变化')],
-    ['index.html?view=fastest', '↗', T('Fastest growing', '增速最快')],
-    ['new.html', '✦', T('New releases', '新游')],
-    ['publishers.html', '▤', T('Publishers', '发行商')],
-    ['genres.html', '◫', T('Genres', '类型')],
-    ['blog.html', '✎', T('Blog', '博客')],
-    ['reports.html', '▦', T('Research', '报告')],
+    ['/index.html', '⇅', T('Rank movers', '排名变化')],
+    ['/index.html?view=fastest', '↗', T('Fastest growing', '增速最快')],
+    ['/new.html', '✦', T('New releases', '新游')],
+    ['/publishers.html', '▤', T('Publishers', '发行商')],
+    ['/genres.html', '◫', T('Genres', '类型')],
+    ['/blog.html', '✎', T('Blog', '博客')],
+    ['/reports.html', '▦', T('Research', '报告')],
   ];
   const buildSidebar = () => {
     const el = document.getElementById('sidebar');
     if (!el) return;
     const p = location.pathname.split('/').pop() || 'index.html';
     const items = NAV().map(([href, ico, label]) => {
-      const base = href.split('?')[0];
+      const base = href.replace(/^\//, '').split('?')[0];
       const active = base === p ? ' active' : '';
       return `<a class="nav-item${active}" href="${href}"><span class="ico">${ico}</span>${label}</a>`;
     }).join('');
     el.innerHTML = `
-      <a class="logo" href="index.html"><span class="mark">P</span>Playables Radar</a>
+      <a class="logo" href="/index.html"><span class="mark">P</span>Playables Radar</a>
       <div class="nav-label">${T('Explore', '浏览')}</div>
       ${items}
       <div class="nav-label">${T('Company', '公司')}</div>
-      <a class="nav-item" href="contact.html"><span class="ico">✉</span>${T('Contact us', '联系我们')}</a>
+      <a class="nav-item${p === 'contact.html' ? ' active' : ''}" href="/contact.html"><span class="ico">✉</span>${T('Contact us', '联系我们')}</a>
       <div class="sidebar-foot">
         ${T('Independent tracker for YouTube Playables.', '独立追踪 YouTube Playables 生态。')}<br>
         ${T('Not affiliated with YouTube or Google.', '与 YouTube / Google 无关联。')}<br>
-        <a href="contact.html">${T('Get in touch', '联系我们')}</a>
+        <a href="/contact.html">${T('Get in touch', '联系我们')}</a>
       </div>`;
   };
   document.addEventListener('DOMContentLoaded', buildSidebar);
