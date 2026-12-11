@@ -25,7 +25,7 @@
   <div class="tabs" id="sort">
     <button class="tab active" data-s="plays" data-zh="按累计游玩">By total plays</button>
     <button class="tab" data-s="games" data-zh="按款数">By title count</button>
-    <button class="tab" data-s="ppd" data-zh="按日均新增">By daily growth</button>
+    <button class="tab" data-s="ppd_8d" data-zh="按日均新增">By daily growth</button>
   </div>
 
   <div class="table-wrap">
@@ -37,7 +37,7 @@
           <th class="num" data-zh="款数">Titles</th>
           <th style="width:130px" data-zh="款数占比">Share</th>
           <th class="num" data-zh="累计游玩">Total plays</th>
-          <th class="num" data-zh="日均新增 8d">Daily growth (8d)</th>
+          <th class="num" id="thPpd">Daily growth</th>
           <th class="num" data-zh="头部产品游玩">Top title plays</th>
         </tr>
       </thead>
@@ -67,6 +67,9 @@
   const real = G.filter(g => g.name !== 'Other');
 
   function renderHead() {
+    const wd = (M.win_days && M.win_days['8d']) || 8;
+    const thPpd = document.getElementById('thPpd');
+    if (thPpd) thPpd.textContent = T(`Daily growth (${wd}d)`, `日均新增 (${wd}天)`);
     document.getElementById('metaTop').textContent = T('Updated ', '数据更新 ') + (M.updated || '—');
     document.getElementById('sub').innerHTML =
       '<b>' + real.length + '</b> ' + T('official genres', '个官方类型') + ' · ' +

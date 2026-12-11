@@ -27,7 +27,7 @@
   <div class="tabs" id="sort">
     <button class="tab active" data-s="plays" data-zh="按累计游玩">By total plays</button>
     <button class="tab" data-s="games" data-zh="按在架款数">By live titles</button>
-    <button class="tab" data-s="ppd" data-zh="按日均新增">By daily growth</button>
+    <button class="tab" data-s="ppd_8d" data-zh="按日均新增">By daily growth</button>
   </div>
 
   <div class="table-wrap">
@@ -38,7 +38,7 @@
           <th data-zh="发行商">Publisher</th>
           <th class="num" data-zh="在架款数">Live titles</th>
           <th class="num" data-zh="累计游玩">Total plays</th>
-          <th class="num" data-zh="日均新增 8d">Daily growth (8d)</th>
+          <th class="num" id="thPpd">Daily growth</th>
           <th data-zh="头部产品">Top title</th>
           <th data-zh="主要类型">Main genre</th>
         </tr>
@@ -73,9 +73,12 @@
       T('covering ', '覆盖 ') + known + ' / ' + totalGames + ' ' + T('live titles (', '款在架游戏（') +
       Math.round(known / totalGames * 100) + '%)' + T(' · the rest are older titles without publisher data', ' · 其余为老游戏，发行商信息未采集');
 
+    const wd = (M.win_days && M.win_days['8d']) || 8;
+    const thPpd = document.getElementById('thPpd');
+    if (thPpd) thPpd.textContent = T(`Daily growth (${wd}d)`, `日均新增 (${wd}天)`);
     document.getElementById('stats').innerHTML = `
       <div class="stat"><div class="k">${T('Top publisher', '头部发行商')}</div><div class="v" style="font-size:18px">${top.name}</div><div class="d">${UI.fmtPlays(top.plays)} ${T('total plays', '累计游玩')}</div></div>
-      <div class="stat"><div class="k">${T('Fastest growing', '日均增速最快')}</div><div class="v" style="font-size:18px">${fastest.name}</div><div class="d up">+${UI.fmtPlays(fastest.ppd_8d)}${T('/day', '/天')} · ${T('last 8 days', '近 8 天')}</div></div>
+      <div class="stat"><div class="k">${T('Fastest growing', '日均增速最快')}</div><div class="v" style="font-size:18px">${fastest.name}</div><div class="d up">+${UI.fmtPlays(fastest.ppd_8d)}${T('/day', '/天')} · ${T('last ' + wd + ' days', '近 ' + wd + ' 天')}</div></div>
       <div class="stat"><div class="k">${T('Top 10 publishers', 'TOP10 发行商')}</div><div class="v">${Math.round(P.slice(0, 10).reduce((s, p) => s + p.plays, 0) / P.reduce((s, p) => s + p.plays, 0) * 100)}%</div><div class="d">${T('of identified plays', '占已识别游玩量')}</div></div>`;
   }
   renderHead();
