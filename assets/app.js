@@ -132,11 +132,11 @@
       return `<a class="nav-item${active}" href="${href}"><span class="ico">${ico}</span>${label}</a>`;
     }).join('');
     el.innerHTML = `
-      <a class="logo" href="/index.html"><span class="mark">P</span>Playables Radar</a>
+      <a class="logo" href="/index.html"><img class="brand-mark" src="/img/playables-radar-logo.svg" alt="Playables Radar">Playables Radar</a>
       <div class="nav-label">${T('Explore', '浏览')}</div>
       ${items}
       <div class="nav-label">${T('Company', '公司')}</div>
-      <a class="nav-item${p === 'contact.html' ? ' active' : ''}" href="/contact.html"><span class="ico">✉</span>${T('Contact us', '联系我们')}</a>
+      <a class="nav-cta${p === 'contact.html' ? ' active' : ''}" href="/contact.html"><span class="ico">✉</span><span>${T('Contact us', '联系我们')}</span><span class="cta-arr">→</span></a>
       <div class="sidebar-foot">
         ${T('Independent tracker for YouTube Playables.', '独立追踪 YouTube Playables 生态。')}<br>
         ${T('Not affiliated with YouTube or Google.', '与 YouTube / Google 无关联。')}<br>
