@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 128" width="190" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#141018"/>
+      <stop offset="1" stop-color="#1e1826"/>
+    </linearGradient>
+  </defs>
+  <rect width="190" height="128" fill="url(#bg)"/>
+  <g stroke="#ffffff" stroke-opacity=".045" stroke-width="1">
+    <path d="M0 32h190M0 64h190M0 96h190M48 0v128M95 0v128M143 0v128"/>
+  </g>
+
+  <!-- 层叠档案：每周快照按时间堆叠 -->
+  <g transform="translate(95 62)">
+    <rect x="-42" y="-34" width="84" height="22" rx="4" fill="#a78bfa" fill-opacity=".08"
+          stroke="#a78bfa" stroke-opacity=".26" stroke-width="1.2"/>
+    <rect x="-42" y="-16" width="84" height="22" rx="4" fill="#a78bfa" fill-opacity=".15"
+          stroke="#a78bfa" stroke-opacity=".42" stroke-width="1.2"/>
+    <rect x="-42" y="2" width="84" height="24" rx="4" fill="#a78bfa" fill-opacity=".24"
+          stroke="#a78bfa" stroke-opacity=".72" stroke-width="1.5"/>
+    <!-- 卡片上的文字行 -->
+    <g stroke="#d5c9ff" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round">
+      <path d="M-30 14h26"/><path d="M-30 20h40"/>
+    </g>
+    <!-- 归档箭头 -->
+    <path d="M28 8v11" stroke="#d5c9ff" stroke-opacity=".85" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M23 15l5 6 5-6" fill="none" stroke="#d5c9ff" stroke-opacity=".85"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 时间轴 -->
+  <g stroke="#a78bfa" stroke-opacity=".30" stroke-width="1">
+    <path d="M34 106h122"/>
+  </g>
+  <g fill="#a78bfa">
+    <circle cx="46" cy="106" r="2.4" fill-opacity=".45"/>
+    <circle cx="72" cy="106" r="2.4" fill-opacity=".55"/>
+    <circle cx="98" cy="106" r="2.8" fill-opacity=".85"/>
+    <circle cx="124" cy="106" r="2.4" fill-opacity=".55"/>
+    <circle cx="150" cy="106" r="2.4" fill-opacity=".45"/>
+  </g>
+</svg>

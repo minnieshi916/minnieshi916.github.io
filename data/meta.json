@@ -1,0 +1,32 @@
+{
+ "updated": "2026-12-11",
+ "generated_at": "2026-12-11 14:42",
+ "total_games": 2925,
+ "seen_today": 1155,
+ "with_movers": 959,
+ "new_today": 55,
+ "total_plays": 6979350761,
+ "coverage_genre": 87.0,
+ "coverage_pub": 89.7,
+ "coverage_date": 89.5,
+ "with_id": 1155,
+ "snapshot_points": 6,
+ "stability": {
+  "pass1": 1103,
+  "pass2": 1103,
+  "overlap": 1103,
+  "only_pass1": 0,
+  "only_pass2": 0,
+  "jaccard": 100.0,
+  "merged": 1103
+ },
+ "delisted_count": 55,
+ "base_date": "2026-12-06",
+ "win_days": {
+  "1d": 5,
+  "5d": 12,
+  "8d": 19,
+  "15d": 22,
+  "21d": 25
+ }
+}

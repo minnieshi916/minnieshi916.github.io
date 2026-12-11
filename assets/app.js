@@ -1,0 +1,259 @@
+(function () {
+  const T = (en, zh) => (window.I18N ? window.I18N.t(en, zh) : en);
+
+  /* YouTube 官方类型的中英对照（数据里存中文，显示层翻译） */
+  const GENRE_EN = {
+    '益智': 'Puzzle',
+    '街机': 'Arcade',
+    '模拟': 'Simulation',
+    '动作': 'Action',
+    '竞速': 'Racing',
+    '棋牌': 'Board & Card',
+    '体育': 'Sports',
+    '角色扮演和策略': 'RPG & Strategy',
+    '知识问答和文字': 'Trivia & Word',
+    '音乐': 'Music',
+    '多人游戏': 'Multiplayer',
+    'Other': 'Other',
+    '未知': 'Unknown',
+  };
+  const genreLabel = (g) => {
+    if (!g) return T('Unknown', '未知');
+    if (!window.I18N || window.I18N.lang !== 'zh') return GENRE_EN[g] || g;
+    return g;
+  };
+  const isZh = () => (window.I18N ? window.I18N.lang === 'zh' : false);
+
+  const fmtPlays = (n) => {
+    if (!n && n !== 0) return '—';
+    if (isZh()) {
+      if (n >= 1e8) return (n / 1e8).toFixed(n >= 1e9 ? 2 : 1).replace(/\.0$/, '') + '亿';
+      if (n >= 1e4) return Math.round(n / 1e4) + '万';
+      return String(n);
+    }
+    if (n >= 1e9) return (n / 1e9).toFixed(n >= 1e10 ? 1 : 2).replace(/\.0+$/, '') + 'B';
+    if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 1 : 1).replace(/\.0$/, '') + 'M';
+    if (n >= 1e3) return Math.round(n / 1e3) + 'K';
+    return String(n);
+  };
+  const fmtNum = (n) => (n || 0).toLocaleString('en-US');
+  const fmtPct = (p) => {
+    if (p === null || p === undefined) return '';
+    const a = Math.abs(p);
+    if (a >= 1000) return (p > 0 ? '+' : '') + Math.round(p).toLocaleString('en-US') + '%';
+    return (p > 0 ? '+' : '') + p.toFixed(1) + '%';
+  };
+
+  const spark = (series, up) => {
+    if (!series || series.length < 2) return '';
+    const vals = series.map((s) => s[1]);
+    const min = Math.min(...vals), max = Math.max(...vals);
+    const span = max - min || 1;
+    const W = 46, H = 14;
+    const pts = vals.map((v, i) => {
+      const x = (i / (vals.length - 1)) * W;
+      const y = H - ((v - min) / span) * (H - 2) - 1;
+      return x.toFixed(1) + ',' + y.toFixed(1);
+    });
+    const color = up ? 'var(--green)' : 'var(--red)';
+    return `<svg class="spark" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">
+      <polyline points="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`;
+  };
+
+  const ph = (name) => {
+    const ch = (name || '?').trim().charAt(0).toUpperCase();
+    return `<div class="ph">${ch}</div>`;
+  };
+
+  const rankBadge = (g, m) => {
+    const d = m ? m.rank_delta : 0;
+    let arrow = '';
+    if (d > 0) arrow = `<span class="up">↑${d}</span>`;
+    else if (d < 0) arrow = `<span class="down">↓${Math.abs(d)}</span>`;
+    return `<span class="badge-rank"><span class="rk">#${g.rank}</span>${arrow}</span>`;
+  };
+
+  const card = (g, key) => {
+    const m = g.movers && g.movers[key];
+    const up = m && m.rank_delta > 0;
+    const img = g.image
+      ? `<img src="${g.image}" alt="" loading="lazy" onerror="this.style.display='none';this.parentNode.insertAdjacentHTML('afterbegin',this.dataset.ph)" data-ph="${encodeURIComponent(ph(g.name))}">`
+      : ph(g.name);
+    let moveHtml = '';
+    if (m) {
+      const cls = m.rank_delta >= 0 ? 'up' : 'down';
+      const arr = m.rank_delta >= 0 ? '↑' : '↓';
+      const pct = m.pct !== null && g.plays >= 100000 && Math.abs(m.pct) >= 5 ? `<span class="pct">${fmtPct(m.pct)}</span>` : '';
+      moveHtml = `<span class="${cls}">${arr}${Math.abs(m.rank_delta)}</span>${pct}${spark(g.series, up)}`;
+    } else {
+      moveHtml = `<span class="pct">${g.release_date || T('New', '新上架')}</span>`;
+    }
+    return `<a class="card" href="#" data-gid="${g.id}">
+      <div class="thumb">${img}${rankBadge(g, m)}<span class="badge-plays">${fmtPlays(g.plays)}</span></div>
+      <div class="cname">${g.name}</div>
+      <div class="cpub">${g.publisher && g.publisher !== 'Unknown' ? g.publisher : genreLabel(g.genre)}</div>
+      <div class="cmove">${moveHtml}</div>
+    </a>`;
+  };
+
+  const renderGrid = (el, games, key) => {
+    if (!games.length) {
+      el.innerHTML = '<div class="empty">' + T('No games match your filters.', '没有匹配的游戏') + '</div>';
+      return;
+    }
+    el.innerHTML = games.map((g) => card(g, key)).join('');
+  };
+
+  const setNav = () => {
+    const p = location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.nav-item').forEach((a) => {
+      const href = a.getAttribute('href');
+      if (href === p || (p === '' && href === 'index.html')) a.classList.add('active');
+    });
+  };
+
+  const NAV = () => [
+    ['index.html', '⇅', T('Rank movers', '排名变化')],
+    ['index.html?view=fastest', '↗', T('Fastest growing', '增速最快')],
+    ['new.html', '✦', T('New releases', '新游')],
+    ['publishers.html', '▤', T('Publishers', '发行商')],
+    ['genres.html', '◫', T('Genres', '类型')],
+    ['blog.html', '✎', T('Blog', '博客')],
+    ['reports.html', '▦', T('Research', '报告')],
+  ];
+  const buildSidebar = () => {
+    const el = document.getElementById('sidebar');
+    if (!el) return;
+    const p = location.pathname.split('/').pop() || 'index.html';
+    const items = NAV().map(([href, ico, label]) => {
+      const base = href.split('?')[0];
+      const active = base === p ? ' active' : '';
+      return `<a class="nav-item${active}" href="${href}"><span class="ico">${ico}</span>${label}</a>`;
+    }).join('');
+    el.innerHTML = `
+      <a class="logo" href="index.html"><span class="mark">P</span>Playables Radar</a>
+      <div class="nav-label">${T('Explore', '浏览')}</div>
+      ${items}
+      <div class="nav-label">${T('Company', '公司')}</div>
+      <a class="nav-item" href="contact.html"><span class="ico">✉</span>${T('Contact us', '联系我们')}</a>
+      <div class="sidebar-foot">
+        ${T('Independent tracker for YouTube Playables.', '独立追踪 YouTube Playables 生态。')}<br>
+        ${T('Not affiliated with YouTube or Google.', '与 YouTube / Google 无关联。')}<br>
+        <a href="contact.html">${T('Get in touch', '联系我们')}</a>
+      </div>`;
+  };
+  document.addEventListener('DOMContentLoaded', buildSidebar);
+  window.addEventListener('langchange', buildSidebar);
+
+  const initSearch = (onQuery) => {
+    const input = document.querySelector('.search input');
+    if (!input) return;
+    input.addEventListener('input', () => onQuery(input.value.trim().toLowerCase()));
+  };
+
+  const WINS = () => [['1d', '1d'], ['5d', '5d'], ['8d', '8d'], ['15d', '15d'], ['21d', '21d']];
+
+  const lineChart = (series) => {
+    if (!series || series.length < 2) return '<div class="empty" style="padding:24px 0">' + T('Not enough snapshots yet to plot a trend.', '历史快照不足，暂无走势') + '</div>';
+    const vals = series.map(s => s[1]);
+    const min = Math.min(...vals), max = Math.max(...vals);
+    const span = max - min || 1;
+    const W = 560, H = 96, P = 8;
+    const pts = vals.map((v, i) => {
+      const x = P + (i / (vals.length - 1)) * (W - P * 2);
+      const y = H - P - ((v - min) / span) * (H - P * 2);
+      return [x, y];
+    });
+    const path = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+    const area = path + ` L${pts[pts.length - 1][0].toFixed(1)} ${H} L${pts[0][0].toFixed(1)} ${H} Z`;
+    const dots = pts.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.6" fill="var(--green)"/>`).join('');
+    const labels = series.map((s, i) =>
+      `<span style="flex:1;text-align:${i === 0 ? 'left' : i === series.length - 1 ? 'right' : 'center'}">${s[0]}</span>`).join('');
+    return `<div style="position:relative">
+      <div style="position:absolute;top:0;left:0;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums">${fmtPlays(max)}</div>
+      <div style="position:absolute;bottom:14px;left:0;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums">${fmtPlays(min)}</div>
+      <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">
+        <path d="${area}" fill="rgba(43,166,64,.10)"/>
+        <path d="${path}" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+        ${dots}
+      </svg>
+      <div style="display:flex;font-size:10.5px;color:var(--dim);margin-top:4px">${labels}</div>
+    </div>`;
+  };
+
+  const openDetail = (g) => {
+    const old = document.querySelector('.modal-mask');
+    if (old) old.remove();
+    const rows = WINS().map(([k, label]) => {
+      const m = g.movers[k];
+      label = m && m.days ? `${m.days}${T('d', '天')}` : label;
+      if (!m) return `<tr><td>${label}</td><td class="num" colspan="4" style="color:var(--dim)">${T('No snapshot', '无快照')}</td></tr>`;
+      const rd = m.rank_delta;
+      const cls = rd > 0 ? 'up' : rd < 0 ? 'down' : '';
+      const arrow = rd > 0 ? '↑' + rd : rd < 0 ? '↓' + Math.abs(rd) : '—';
+      const pct = m.pct !== null ? UI.fmtPct(m.pct) : '—';
+      return `<tr>
+        <td>${label}</td>
+        <td class="num ${cls}">${arrow}</td>
+        <td class="num">${m.plays_delta >= 0 ? '+' : '−'}${UI.fmtPlays(Math.abs(m.plays_delta))}</td>
+        <td class="num">${m.ppd >= 0 ? '+' : '−'}${UI.fmtPlays(Math.abs(m.ppd))}${T('/day', '/天')}</td>
+        <td class="num ${cls}">${pct}</td>
+      </tr>`;
+    }).join('');
+
+    const m8 = g.movers['8d'] || {};
+    const el = document.createElement('div');
+    el.className = 'modal-mask';
+    el.innerHTML = `<div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-x" aria-label="${T('Close', '关闭')}">✕</button>
+      <div class="modal-head">
+        <div class="mthumb">${g.image ? `<img src="${g.image}" alt="">` : ph(g.name)}</div>
+        <div class="minfo">
+          <h2>${g.name}</h2>
+          <div class="msub">${g.publisher !== 'Unknown' ? g.publisher : T('Publisher n/a', '发行商未采集')} · ${genreLabel(g.genre)}${g.release_date ? ' · ' + T('launched ', '上线 ') + g.release_date : ''}</div>
+          ${g.name_cn ? `<div style="font-size:12px;color:var(--dim);margin-top:2px">${g.name_cn}</div>` : ''}
+          <div class="mchips">
+            <span class="mchip">${T('Rank #' + g.rank + ' overall', '全站第 ' + g.rank + ' 名')}</span>
+            <span class="mchip">${UI.fmtPlays(g.plays)} ${T('total plays', '累计游玩')}</span>
+            ${m8.rank_delta ? `<span class="mchip ${m8.rank_delta > 0 ? 'up' : 'down'}">${T((m8.days || 8) + ' days ', (m8.days || 8) + ' 天 ')}${m8.rank_delta > 0 ? '↑' + m8.rank_delta : '↓' + Math.abs(m8.rank_delta)} ${T('places', '位')}</span>` : ''}
+          </div>
+        </div>
+      </div>
+      <div class="modal-sec">
+        <div class="modal-label">${T('Cumulative plays', '累计游玩走势')} · ${g.series.length}${T(' snapshots', ' 个观测点')}</div>
+        ${lineChart(g.series)}
+      </div>
+      <div class="modal-sec">
+        <div class="modal-label">${T('Time windows', '各时间窗口')}</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>${T('Window','窗口')}</th><th class="num">${T('Rank','排名变化')}</th><th class="num">${T('Plays added','新增游玩')}</th><th class="num">${T('Per day','日均新增')}</th><th class="num">${T('Change','涨幅')}</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </div>
+      <p class="form-note">${T('Numbers come from daily catalog snapshots. Play counts are rounded by YouTube, so short windows carry a margin of error; longer windows are more reliable.', '数据来自每日目录快照，游玩数为万位取整，因此短窗口的绝对值有 ±1 万误差；窗口越长越可靠。')}</p>
+    </div>`;
+    document.body.appendChild(el);
+    document.body.style.overflow = 'hidden';
+    const close = () => { el.remove(); document.body.style.overflow = ''; };
+    el.addEventListener('click', e => { if (e.target === el || e.target.closest('.modal-x')) close(); });
+    document.addEventListener('keydown', function esc(e) {
+      if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc); }
+    });
+  };
+
+  const bindCards = (gridEl, list) => {
+    gridEl.addEventListener('click', e => {
+      const c = e.target.closest('.card');
+      if (!c) return;
+      e.preventDefault();
+      const g = (list || window.CATALOG || []).find(x => x.id === c.dataset.gid);
+      if (g) openDetail(g);
+    });
+  };
+
+  window.UI = { genreLabel, GENRE_EN, fmtPlays, fmtNum, fmtPct, spark, card, renderGrid, setNav, initSearch, ph, openDetail, bindCards };
+  document.addEventListener('DOMContentLoaded', setNav);
+})();

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New releases · Playables Radar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f1f1f1'/%3E%3Ctext x='16' y='23' font-size='19' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%230f0f0f'%3EP%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Independent tracker for YouTube Playables: daily rank movers, fastest growing games, publisher leaderboard and weekly digests.">
+<meta property="og:title" content="Playables Radar"><meta property="og:description" content="Daily rank movers, fastest growing games and publisher data for YouTube Playables."><meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar" id="sidebar"></aside>
+<main class="main">
+  <div class="topbar">
+    <div class="search"><span class="sico">⌕</span><input type="search" placeholder="Search games or publishers" data-zh-ph="搜索游戏、发行商" autocomplete="off"></div>
+    <div class="meta-top" id="metaTop"></div>
+  </div>
+
+  <div class="chips" id="chips"></div>
+
+  <div class="page-head">
+    <h1>New releases</h1>
+    <div class="sub" id="sub"></div>
+  </div>
+
+  <div class="tabs" id="views">
+    <button class="tab active" data-view="momentum" data-zh="按日均增速">By daily growth</button>
+    <button class="tab" data-view="plays" data-zh="按累计游玩">By total plays</button>
+    <button class="tab" data-view="date" data-zh="按上线日期">By release date</button>
+  </div>
+
+  <div class="filters">
+    <div class="seg" id="age">
+      <button data-d="7" data-zh="7 天内">Last 7 days</button>
+      <button class="active" data-d="30" data-zh="30 天内">Last 30 days</button>
+      <button data-d="60" data-zh="60 天内">Last 60 days</button>
+      <button data-d="9999" data-zh="全部">All time</button>
+    </div>
+    <div class="spacer"></div>
+    <div class="count-note" id="cnt"></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</main>
+
+<script src="data/meta.js"></script>
+<script src="data/catalog.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  const A = window.CATALOG || [];
+  const M = window.META || {};
+  let state = { view: 'momentum', days: 30, genre: 'All', q: '' };
+
+  const T = (en, zh) => I18N.t(en, zh);
+  document.getElementById('metaTop').textContent = T('Updated ', '数据更新 ') + (M.updated || '—');
+
+  const counts = {};
+  A.forEach(g => counts[g.genre] = (counts[g.genre] || 0) + 1);
+  const genres = Object.entries(counts).sort((a, b) => (a[0] === 'Other' ? 1 : b[0] === 'Other' ? -1 : b[1] - a[1]));
+  function renderChips() {
+    document.getElementById('chips').innerHTML =
+      '<button class="chip active" data-g="All">' + T('All', '全部') + '</button>' +
+      genres.map(([g, c]) => '<button class="chip" data-g="' + g + '">' + UI.genreLabel(g) + ' <span style="opacity:.5">' + c + '</span></button>').join('');
+  }
+  renderChips();
+
+  function pick() {
+    let list = A.filter(g => g.age_days !== null && g.age_days >= 0 && g.age_days <= state.days);
+    if (state.genre !== 'All') list = list.filter(g => g.genre === state.genre);
+    if (state.q) list = list.filter(g => g.name.toLowerCase().includes(state.q) || (g.publisher || '').toLowerCase().includes(state.q) || (g.name_cn || '').includes(state.q));
+    if (state.view === 'momentum') {
+      list.sort((a, b) => ((b.movers['8d'] || {}).ppd || 0) - ((a.movers['8d'] || {}).ppd || 0));
+    } else if (state.view === 'plays') {
+      list.sort((a, b) => b.plays - a.plays);
+    } else {
+      list.sort((a, b) => (a.age_days || 0) - (b.age_days || 0));
+    }
+    return list;
+  }
+
+  function render() {
+    const all = pick();
+    UI.renderGrid(document.getElementById('grid'), all.slice(0, 120), '8d');
+    const noDate = A.filter(g => g.age_days === null).length;
+    document.getElementById('sub').innerHTML =
+      T('Released within ', '上线日 ≤ ') + (state.days > 9000 ? T('all time', '不限') : state.days + T(' days', ' 天')) +
+      ' · <b>' + all.length + '</b> ' + T('games', '款') + ' · ' + T('of ', '全库 ') + A.length.toLocaleString('en-US') +
+      T(' total, ', ' 款，其中 ') + noDate + T(' without a release date', ' 款上线日未采集');
+    document.getElementById('cnt').textContent = all.length + T(' games', ' 款') + (all.length > 120 ? T(' · showing first 120', ' · 显示前 120') : '');
+    document.querySelectorAll('#views .tab').forEach(t => t.classList.toggle('active', t.dataset.view === state.view));
+  }
+
+  document.getElementById('views').addEventListener('click', e => {
+    const b = e.target.closest('.tab'); if (!b) return;
+    state.view = b.dataset.view; render();
+  });
+  document.getElementById('age').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    state.days = +b.dataset.d;
+    document.querySelectorAll('#age button').forEach(x => x.classList.toggle('active', x === b));
+    render();
+  });
+  document.getElementById('chips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    state.genre = b.dataset.g;
+    document.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x === b));
+    render();
+  });
+  UI.initSearch(q => { state.q = q; render(); });
+  UI.bindCards(document.getElementById('grid'));
+
+  render();
+  window.addEventListener('langchange', () => { renderChips(); render(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog · Playables Radar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f1f1f1'/%3E%3Ctext x='16' y='23' font-size='19' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%230f0f0f'%3EP%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Weekly analysis of the YouTube Playables ecosystem: new releases, chart follow-ups, sourcing opportunities and publisher activity.">
+<meta property="og:title" content="Blog · Playables Radar"><meta property="og:description" content="Weekly analysis of the YouTube Playables ecosystem."><meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar" id="sidebar"></aside>
+<main class="main">
+  <div class="topbar">
+    <div class="search"><span class="sico">⌕</span><input type="search" placeholder="Search issues &amp; takeaways" data-zh-ph="搜索周报与要点" autocomplete="off"></div>
+    <div class="meta-top" id="metaTop"></div>
+  </div>
+
+  <div class="page-head">
+    <h1>Blog</h1>
+    <div class="sub" data-zh="每周日发布一篇精读：本周上架、下架、起量黑马与发行商动态。">One data-backed briefing every Sunday — what shipped, what got delisted, and which titles are actually gaining traction.</div>
+  </div>
+
+  <div class="ed-kpis" id="blogKpis"></div>
+
+  <div class="bl-list" id="blList">
+    <a class="bl-item hero" href="research/youtube-playables-weekly-2026-12-06.html" data-q="youtube playables this week: 81 new games, 145 gone, and a porting window still open more games left youtube playables this week than arrived: 81 new titles picked up the &quot;new&quot; badge while 145 dropped out of the catalog, leaving 2,792 live games. and if you are using the weekly top 10 to pick what to build or port next, this week's follow-up numbers show why that habit is costing teams their best leads. net catalog shrank (−64): 81 launches vs. 145 removals. almost two games cycled out for every new one added. most breakouts never touch the weekly top 10: 44 games launched since nov 1 crossed 500k plays without ever charting (66.4m plays combined). web-to-playables supply is wide open: out of 199 recent crazygames &amp; poki releases, only 2 are live on playables so far.">
+  <div class="bl-media"><div class="bl-thumb"><img src="img/weekly/wk-foot-doctor-christmas-clinic.webp" alt="" loading="lazy"></div><div class="bl-thumb"><img src="img/reco/reco-button-bounty.jpg" alt="" loading="lazy"></div><div class="bl-thumb"><img src="img/comp/shorts-Playgama.jpg" alt="" loading="lazy"></div></div>
+  <div class="bl-body">
+    <div class="bl-eyebrow">
+      <span class="bl-tag">Latest issue · Weekly recap</span>
+      <span class="bl-date">Nov 30 – Dec 6, 2026</span>
+      <span class="bl-readtime">5 min read</span>
+    </div>
+    <h3>YouTube Playables this week: 81 new games, 145 gone, and a porting window still open</h3>
+    <p class="bl-lede">More games left YouTube Playables this week than arrived: 81 new titles picked up the "New" badge while 145 dropped out of the catalog, leaving 2,792 live games. And if you are using the weekly top 10 to pick what to build or port next, this week's follow-up numbers show why that habit is costing teams their best leads.</p>
+    <div class="bl-takeaways-box">
+      <div class="bl-takeaways-title" data-zh="本期核心要点">Key takeaways</div>
+      <ul class="bl-points"><li>Net catalog shrank (−64): 81 launches vs. 145 removals. Almost two games cycled out for every new one added.</li><li>Most breakouts never touch the weekly top 10: 44 games launched since Nov 1 crossed 500K plays without ever charting (66.4M plays combined).</li><li>Web-to-Playables supply is wide open: Out of 199 recent CrazyGames &amp; Poki releases, only 2 are live on Playables so far.</li></ul>
+    </div>
+    <div class="bl-cta-row">
+      <span class="bl-date">Playables Radar Editorial</span>
+      <span class="bl-cta-btn" data-zh="阅读全文 →">Read full issue →</span>
+    </div>
+  </div>
+</a>
+  </div>
+
+  <footer class="bl-foot">
+    <span>Playables Radar · Weekly Intelligence Briefings</span>
+    <span>Latest issue: 2026-12-06 · Updated every Sunday</span>
+  </footer>
+</main>
+
+<script src="data/meta.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  const MD = window.META || {};
+  const T = (en, zh) => (window.I18N ? I18N.t(en, zh) : en);
+  const renderMeta = () => {
+    document.getElementById('metaTop').textContent = T('Latest issue ', '最新一期 ') + '2026-12-06';
+    if (MD.total_games) {
+      document.getElementById('blogKpis').innerHTML = `
+        <div class="ed-kpi"><div class="k">${T('Catalog tracked', '全库追踪')}</div><div class="v">${UI.fmtNum(MD.total_games)}</div><div class="d">${T('as of ' + MD.updated, '截至 ' + MD.updated)}</div></div>
+        <div class="ed-kpi"><div class="k">${T('Live shelf today', '今日在架')}</div><div class="v">${UI.fmtNum(MD.seen_today)}</div><div class="d">${T('refreshed daily 09:00', '每日 09:00 自动更新')}</div></div>
+        <div class="ed-kpi"><div class="k">${T('Delisted (latest)', '近期下架')}</div><div class="v">${UI.fmtNum(MD.delisted_count || 0)}</div><div class="d">${T('since ' + (MD.base_date || ''), '较 ' + (MD.base_date || ''))}</div></div>
+        <div class="ed-kpi"><div class="k">${T('Editorial cadence', '周报节奏')}</div><div class="v">${T('Weekly', '每周日')}</div><div class="d">${T('Sundays · 12:00 UTC+8', '每周日 12:00 发布')}</div></div>`;
+    }
+  };
+  renderMeta();
+  window.addEventListener('langchange', renderMeta);
+  UI.initSearch(q => {
+    document.querySelectorAll('#blList .bl-item').forEach(el => {
+      const hit = !q || (el.dataset.q || '').includes(q);
+      el.style.display = hit ? '' : 'none';
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact us · Playables Radar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f1f1f1'/%3E%3Ctext x='16' y='23' font-size='19' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%230f0f0f'%3EP%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Independent tracker for YouTube Playables: daily rank movers, fastest growing games, publisher leaderboard and weekly digests.">
+<meta property="og:title" content="Contact us · Playables Radar"><meta property="og:description" content="Porting to YouTube Playables, sourcing reads, custom leaderboards, and data corrections."><meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar" id="sidebar"></aside>
+<main class="main">
+  <div class="topbar">
+    <div class="search"><span class="sico">⌕</span><input type="search" placeholder="Search games or publishers" data-zh-ph="搜索游戏、发行商" autocomplete="off"></div>
+    <div class="meta-top" data-zh="通常在 2 个工作日内回复">Avg. response: &lt; 2 business days</div>
+  </div>
+
+  <div class="page-head">
+    <h1>Contact us</h1>
+    <div class="sub" data-zh="选择你的需求方向，或直接发邮件至 market@u14.com —— 附上游戏链接回复更快。">Select a topic below or email us directly at market@u14.com. Including a playable link gets you a faster answer.</div>
+  </div>
+
+  <!-- Top-of-page Value & Topic Selector (Western B2B pattern) -->
+  <div class="ct-topics" id="ctTopics">
+    <button type="button" class="ct-topic active" data-topic="Porting & Publishing">
+      <span class="ct-topic-ico">🚀</span>
+      <div class="ct-topic-t" data-zh="移植与发行合作">Porting &amp; Publishing</div>
+      <div class="ct-topic-d" data-zh="HTML5 游戏适配 YouTube Playables、过审与档期建议">Adapt HTML5 titles for YouTube Playables, review prep, and launch timing.</div>
+    </button>
+    <button type="button" class="ct-topic" data-topic="Sourcing & Market Read">
+      <span class="ct-topic-ico">📊</span>
+      <div class="ct-topic-t" data-zh="选品与赛道评估">Sourcing &amp; Market Read</div>
+      <div class="ct-topic-d" data-zh="用真实数据判断品类的盘子、留存与起量空间">Data-backed reads on genre demand, velocity, and porting windows.</div>
+    </button>
+    <button type="button" class="ct-topic" data-topic="Custom Leaderboard">
+      <span class="ct-topic-ico">🏆</span>
+      <div class="ct-topic-t" data-zh="定制榜单 / 数据导出">Custom Leaderboard</div>
+      <div class="ct-topic-d" data-zh="按品类、发行商或上线窗口定制追踪视图">Rankings sliced by genre, competitor cohort, or release window.</div>
+    </button>
+    <button type="button" class="ct-topic" data-topic="Data Correction">
+      <span class="ct-topic-ico">🛠️</span>
+      <div class="ct-topic-t" data-zh="数据纠错与补充">Data Correction</div>
+      <div class="ct-topic-d" data-zh="发现游戏名、发行商或数据有误，当周修正">Flag a mismatched title, publisher, or play count for weekly fix.</div>
+    </button>
+  </div>
+
+  <div class="contact-layout">
+    <div class="ct-form-card">
+      <form id="contactForm" novalidate>
+        <input type="hidden" id="topic" name="topic" value="Porting & Publishing">
+
+        <div class="form-section">
+          <div class="ct-step-head">
+            <span class="ct-step-num">01</span>
+            <h2 data-zh="工作室与需求">Studio &amp; Inquiry</h2>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="studio" data-zh="工作室 / 研发团队名称 *">Studio / Developer Name <span class="req">*</span></label>
+              <input id="studio" name="studio" type="text" placeholder="e.g. PixelForge Games" required>
+            </div>
+            <div class="field">
+              <label for="country" data-zh="国家 / 地区 *">Country / Region <span class="req">*</span></label>
+              <select id="country" name="country" required>
+                <option value="" selected disabled>Select region…</option>
+                <option data-zh="美国">United States</option>
+                <option data-zh="英国">United Kingdom</option>
+                <option data-zh="加拿大">Canada</option>
+                <option data-zh="德国">Germany</option>
+                <option data-zh="法国">France</option>
+                <option data-zh="波兰">Poland</option>
+                <option data-zh="土耳其">Turkey</option>
+                <option data-zh="新加坡">Singapore</option>
+                <option data-zh="中国大陆">Mainland China</option>
+                <option data-zh="中国香港">Hong Kong, China</option>
+                <option data-zh="中国台湾">Taiwan, China</option>
+                <option data-zh="日本">Japan</option>
+                <option data-zh="韩国">South Korea</option>
+                <option data-zh="越南">Vietnam</option>
+                <option data-zh="印度">India</option>
+                <option data-zh="巴西">Brazil</option>
+                <option data-zh="其他">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="website" data-zh="官网或游戏链接（选填）">Website or Game URL <span class="opt">Optional</span></label>
+            <input id="website" name="website" type="url" placeholder="https://yourstudio.com or Playables / Poki / CrazyGames link">
+          </div>
+
+          <div class="field">
+            <label for="intro" data-zh="一句话介绍你们的团队或项目 *">Brief intro or project summary <span class="req">*</span></label>
+            <textarea id="intro" name="intro" placeholder="What are you building, and how can we help?" required></textarea>
+          </div>
+        </div>
+
+        <div class="form-section" style="margin-bottom:22px">
+          <div class="ct-step-head">
+            <span class="ct-step-num">02</span>
+            <h2 data-zh="联系方式">Your Contact Info</h2>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="first" data-zh="名 *">First name <span class="req">*</span></label>
+              <input id="first" name="first" type="text" placeholder="Alex" required>
+            </div>
+            <div class="field">
+              <label for="last" data-zh="姓 *">Last name <span class="req">*</span></label>
+              <input id="last" name="last" type="text" placeholder="Morgan" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email" data-zh="工作邮箱 *">Work email <span class="req">*</span></label>
+            <input id="email" name="email" type="email" placeholder="alex@yourstudio.com" required>
+          </div>
+        </div>
+
+        <button class="btn" type="submit" data-zh="发送邮件 →">Open email draft →</button>
+        <p class="form-note" id="note" data-zh="点击后会调用本地邮件客户端预填收件人 market@u14.com。">Opens your default email client pre-addressed to market@u14.com.</p>
+
+        <div class="ct-direct-bar">
+          <span data-zh="偏好直接发邮件？">Prefer direct email? <b style="color:var(--text)">market@u14.com</b></span>
+          <button type="button" class="ct-copy-btn" id="copyEmailBtn">Copy email</button>
+        </div>
+      </form>
+    </div>
+
+    <aside class="promo" id="promo">
+      <div class="promo-head">
+        <div class="promo-logo">FB</div>
+        <div>
+          <div class="promo-title">FutureBright</div>
+          <div class="promo-kicker" data-zh="YouTube Playables 代表作品">Selected titles on YouTube Playables</div>
+        </div>
+      </div>
+      <div class="promo-label" data-zh="高游玩量游戏">Top played titles</div>
+      <div class="promo-grid" id="promoGrid"></div>
+      <a class="promo-cta" href="https://www.youtube.com/@FutureBrightOfficial/playables" target="_blank" rel="noopener">
+        <span data-zh="查看 @FutureBrightOfficial">Visit @FutureBrightOfficial</span> <span>↗</span>
+      </a>
+    </aside>
+  </div>
+</main>
+
+<script src="data/fb.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  const T = (en, zh) => (window.I18N ? I18N.t(en, zh) : en);
+
+  // Topic selector cards
+  document.getElementById('ctTopics').addEventListener('click', e => {
+    const btn = e.target.closest('.ct-topic');
+    if (!btn) return;
+    document.querySelectorAll('.ct-topic').forEach(x => x.classList.toggle('active', x === btn));
+    document.getElementById('topic').value = btn.dataset.topic;
+  });
+
+  // One-click email copy
+  const copyBtn = document.getElementById('copyEmailBtn');
+  copyBtn.addEventListener('click', () => {
+    navigator.clipboard && navigator.clipboard.writeText('market@u14.com');
+    copyBtn.textContent = T('Copied ✓', '已复制 ✓');
+    setTimeout(() => { copyBtn.textContent = T('Copy email', '复制邮箱'); }, 2000);
+  });
+
+  // Publisher proof card (respect EN/ZH number units)
+  const D = window.FB;
+  const fmtFbPlays = (txt) => {
+    if (window.I18N && I18N.lang === 'zh') return txt;
+    return String(txt || '')
+      .replace(/([\d.]+)亿/, (_, n) => (parseFloat(n) / 10).toFixed(1).replace(/\.0$/, '') + 'B')
+      .replace(/([\d.]+)万/, (_, n) => {
+        const v = parseFloat(n);
+        return v >= 100 ? (v / 100).toFixed(1).replace(/\.0$/, '') + 'M' : Math.round(v * 10) + 'K';
+      });
+  };
+  const renderPromo = () => {
+    if (!D) return;
+    const covers = D.games.filter(g => g.image).slice(0, 8);
+    document.getElementById('promoGrid').innerHTML = covers.map(g =>
+      `<div class="promo-tile" title="${g.name} — ${fmtFbPlays(g.plays_text)}">
+        <div class="promo-cover">
+          <img src="${g.image}" alt="${g.name}" loading="lazy">
+          <span class="promo-cover-pl">${fmtFbPlays(g.plays_text)}</span>
+        </div>
+        <div class="promo-gname">${g.name}</div>
+      </div>`).join('');
+  };
+  renderPromo();
+  window.addEventListener('langchange', renderPromo);
+
+  // Form submission
+  document.getElementById('contactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const need = ['studio', 'country', 'intro', 'first', 'last', 'email'];
+    for (const id of need) {
+      const el = document.getElementById(id);
+      el.style.borderColor = '';
+      if (!el.value.trim()) {
+        el.focus();
+        el.style.borderColor = '#e05a5a';
+        document.getElementById('note').innerHTML = '<span style="color:#e05a5a">' +
+          T('Please fill in: ', '请填写必填项：') + el.previousElementSibling.textContent.replace('*', '').trim() + '</span>';
+        return;
+      }
+    }
+    const v = (id) => document.getElementById(id).value.trim();
+    const body = [
+      'Topic: ' + v('topic'),
+      'Studio: ' + v('studio'),
+      'Region: ' + v('country'),
+      'Link: ' + (v('website') || '-'),
+      '',
+      'Summary:',
+      v('intro'),
+      '',
+      'Contact: ' + v('first') + ' ' + v('last') + ' <' + v('email') + '>',
+    ].join('\n');
+    const href = 'mailto:market@u14.com?subject=' +
+      encodeURIComponent('[' + v('topic') + '] ' + v('studio') + ' — ' + v('first') + ' ' + v('last')) +
+      '&body=' + encodeURIComponent(body);
+    window.location.href = href;
+    document.getElementById('note').innerHTML = T(
+      'Your email draft is ready. If nothing opened, write directly to <b style="color:var(--text)">market@u14.com</b>.',
+      '邮件草稿已打开。如果未自动弹出，请直接发邮件至 <b style="color:var(--text)">market@u14.com</b>。'
+    );
+  });
+})();
+</script>
+</body>
+</html>

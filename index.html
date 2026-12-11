@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rank movers · Playables Radar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f1f1f1'/%3E%3Ctext x='16' y='23' font-size='19' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%230f0f0f'%3EP%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Independent tracker for YouTube Playables: daily rank movers, fastest growing games, publisher leaderboard and weekly digests.">
+<meta property="og:title" content="Playables Radar"><meta property="og:description" content="Daily rank movers, fastest growing games and publisher data for YouTube Playables."><meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar" id="sidebar"></aside>
+<main class="main">
+  <div class="topbar">
+    <div class="search"><span class="sico">⌕</span><input type="search" placeholder="Search games or publishers" data-zh-ph="搜索游戏、发行商" autocomplete="off"></div>
+    <div class="meta-top" id="metaTop"></div>
+  </div>
+
+  <div class="chips" id="chips"></div>
+
+  <div class="page-head">
+    <h1 id="h1">Rank movers</h1>
+    <div class="sub" id="sub"></div>
+  </div>
+
+  <div class="tabs" id="views">
+    <button class="tab active" data-view="movers">Rank movers</button>
+    <button class="tab" data-view="fastest">Fastest growing</button>
+    <button class="tab" data-view="most">Most played</button>
+  </div>
+
+  <div class="filters">
+    <div class="seg" id="dir">
+      <button class="active" data-dir="up">Climbers</button>
+      <button data-dir="down">Fallers</button>
+    </div>
+    <div class="seg" id="win">
+      <button data-w="1d" data-zh="1 天">1 day</button>
+      <button data-w="5d" data-zh="5 天">5 days</button>
+      <button class="active" data-w="8d" data-zh="8 天">8 days</button>
+      <button data-w="21d" data-zh="21 天">21 days</button>
+    </div>
+    <div class="spacer"></div>
+    <div class="count-note" id="cnt"></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</main>
+
+<script src="data/meta.js"></script>
+<script src="data/catalog.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  const A = window.CATALOG || [];
+  const M = window.META || {};
+  let state = { view: 'movers', dir: 'up', win: '8d', genre: 'All', q: '' };
+
+  const qs = new URLSearchParams(location.search);
+  if (qs.get('view')) state.view = qs.get('view');
+  if (qs.get('genre')) state.genre = qs.get('genre');
+
+  const T = (en, zh) => I18N.t(en, zh);
+  const renderHead = () => {
+    document.getElementById('metaTop').textContent = T('Updated ', '数据更新 ') + (M.updated || '—');
+    document.getElementById('sub').innerHTML =
+      '<b>' + A.length.toLocaleString('en-US') + '</b> ' + T('games tracked', '款收录') +
+      ' · <b>' + (M.seen_today || 0).toLocaleString('en-US') + '</b> ' + T('refreshed today', '款今日更新') +
+      ' · ' + T('data as of ', '数据日 ') + (M.updated || '—') +
+      ' · ' + (M.with_movers || 0) + ' ' + T('with rank movement', '款有排名变化') +
+      ' · ' + T('genre coverage ', '类型覆盖 ') + (M.coverage_genre || 0) + '%';
+  };
+  renderHead();
+
+  // 类型 chips
+  const counts = {};
+  A.forEach(g => counts[g.genre] = (counts[g.genre] || 0) + 1);
+  const genres = Object.entries(counts).sort((a, b) => (a[0] === 'Other' ? 1 : b[0] === 'Other' ? -1 : b[1] - a[1]));
+  function renderChips() {
+    document.getElementById('chips').innerHTML =
+      '<button class="chip' + (state.genre === 'All' ? ' active' : '') + '" data-g="All">' + T('All', '全部') + '</button>' +
+      genres.map(([g, c]) => '<button class="chip' + (state.genre === g ? ' active' : '') + '" data-g="' + g + '">' + UI.genreLabel(g) + ' <span style="opacity:.5">' + c + '</span></button>').join('');
+  }
+  renderChips();
+
+  // 窗口文案随快照真实天数动态生成（META.win_days 由 build_data.py 产出）
+  const WD = M.win_days || {};
+  const winText = (k) => {
+    const d = WD[k];
+    if (!d) return T('—', '—');
+    return I18N.lang === 'zh' ? d + ' 天' : d + (d === 1 ? ' day' : ' days');
+  };
+  document.querySelectorAll('#win button[data-w]').forEach(b => {
+    const k = b.dataset.w;
+    if (WD[k]) b.textContent = winText(k);
+  });
+  const WLABEL = () => ({ '1d': winText('1d'), '5d': winText('5d'), '8d': winText('8d'), '21d': winText('21d') });
+
+  function pick() {
+    let list = A.filter(g => state.genre === 'All' || g.genre === state.genre);
+    if (state.q) {
+      const q = state.q;
+      list = list.filter(g => g.name.toLowerCase().includes(q) || (g.publisher || '').toLowerCase().includes(q) || (g.name_cn || '').includes(state.q));
+    }
+    if (state.view === 'most') {
+      list.sort((a, b) => b.plays - a.plays);
+    } else if (state.view === 'fastest') {
+      list = list.filter(g => g.movers[state.win]);
+      list.sort((a, b) => (b.movers[state.win].ppd || 0) - (a.movers[state.win].ppd || 0));
+    } else {
+      list = list.filter(g => g.movers[state.win] && g.movers[state.win].rank_delta !== 0);
+      const sign = state.dir === 'up' ? 1 : -1;
+      list.sort((a, b) => sign * (b.movers[state.win].rank_delta - a.movers[state.win].rank_delta));
+    }
+    return list;
+  }
+
+  function render() {
+    const all = pick();
+    const shown = all.slice(0, 120);
+    UI.renderGrid(document.getElementById('grid'), shown, state.win);
+    const dirEl = document.getElementById('dir');
+    dirEl.style.display = state.view === 'movers' ? '' : 'none';
+    document.getElementById('h1').textContent =
+      state.view === 'movers' ? 'Rank movers' : state.view === 'fastest' ? 'Fastest growing' : 'Most played';
+    document.getElementById('cnt').textContent =
+      all.length.toLocaleString('en-US') + T(' games match', ' 款符合条件') +
+      (all.length > 120 ? T(' · showing first 120', ' · 显示前 120') : '');
+    document.querySelectorAll('#views .tab').forEach(t =>
+      t.classList.toggle('active', t.dataset.view === state.view));
+  }
+
+  document.getElementById('views').addEventListener('click', e => {
+    const b = e.target.closest('.tab'); if (!b) return;
+    state.view = b.dataset.view; render();
+  });
+  document.getElementById('dir').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    state.dir = b.dataset.dir;
+    document.querySelectorAll('#dir button').forEach(x => x.classList.toggle('active', x === b));
+    render();
+  });
+  document.getElementById('win').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    state.win = b.dataset.w;
+    document.querySelectorAll('#win button').forEach(x => x.classList.toggle('active', x === b));
+    render();
+  });
+  document.getElementById('chips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    state.genre = b.dataset.g;
+    document.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x === b));
+    render();
+  });
+  UI.initSearch(q => { state.q = q; render(); });
+
+  UI.bindCards(document.getElementById('grid'));
+
+  render();
+  window.addEventListener('langchange', () => { renderHead(); renderChips(); render(); });
+})();
+</script>
+</body>
+</html>

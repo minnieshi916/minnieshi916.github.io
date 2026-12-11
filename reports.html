@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Playables Radar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f1f1f1'/%3E%3Ctext x='16' y='23' font-size='19' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%230f0f0f'%3EP%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Research reports on YouTube Playables: momentum, sourcing, competitors and archive.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar" id="sidebar"></aside>
+<main class="main">
+  <div class="topbar">
+    <div class="search"><span class="sico">⌕</span><input type="search" placeholder="Search reports, topics, or dates" data-zh-ph="搜索报告、专题或日期" autocomplete="off"></div>
+    <div class="meta-top" id="metaTop">Updated 2026-12-11</div>
+  </div>
+
+  <div class="page-head">
+    <h1 style="font-size:30px;letter-spacing:-0.6px">Research</h1>
+    <div class="sub" data-zh="深度专题与每周情报档案 · 关键指标置顶呈现，每期保留永久链接。">Executive market briefs and weekly intelligence archives. Headline metrics upfront, permanent links for every issue.</div>
+  </div>
+
+  <div class="ed-kpis" id="rpKpis"></div>
+
+  <div class="rp-filters" id="filters"></div>
+
+  <div id="rpFeatured"></div>
+  <div class="rp-grid" id="rpList"></div>
+</main>
+
+<script src="data/meta.js"></script>
+<script src="data/momentum.js"></script>
+<script src="data/weekly.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  const M = window.MOMENTUM || [];
+  const WK = window.WEEKLY || [];
+  const MD = window.META || {};
+  const T = (en, zh) => (window.I18N ? I18N.t(en, zh) : en);
+
+  const TOP_COVERS = [
+    'img/UgkxpnwvH9IgAtYFcyxwddGKxXikObTJFKrH.webp',
+    'img/UgkxyeXDhkzlNnEXgOILgpdSHJ7jMBjOahaD.webp',
+    'img/UgkxpVG2XXB-LMIlJB5wm066_ZC75q-d0hHY.webp',
+    'img/UgkxUgJj0LFSMul_CwgYvr_gjs-5TN03AJBy.webp',
+    'img/UgkxU94JNuZvxD_1am5YlNJf8FmOalmKOwPR.webp',
+    'img/UgkxwcUcGfk2HEDcH44o2JInZzjCmSQSNkaw.webp',
+    'img/UgkxorjaigG47LgUlJBIiQxuDxiXhQRoh5IF.webp',
+  ];
+
+  const cn2en = (s) => String(s || '')
+    .replace(/([\d.]+)亿/, (_, n) => (parseFloat(n) / 10000).toFixed(1).replace(/\.0$/, '') + 'B')
+    .replace(/([\d.]+)万/, (_, n) => (parseFloat(n) >= 1000 ? (parseFloat(n) / 1000).toFixed(1).replace(/\.0$/, '') + 'M' : Math.round(parseFloat(n)) + 'K'));
+
+  const CAT_LABEL = {
+    weekly: () => T('Weekly scan', '新游周报'),
+    momentum: () => T('Top 10 follow-up', '后效追踪'),
+    sourcing: () => T('Sourcing picks', '选品推荐'),
+    competitors: () => T('Publisher watch', '竞品发行'),
+  };
+
+  const weeklyItems = WK.map((x, i) => {
+    const s = x.stat || {};
+    const add = s['本周新增'] ? s['本周新增'][0] : '';
+    const off = s['本周下架'] ? s['本周下架'][0] : '';
+    const cohort = s['累计新游'] ? s['累计新游'][0] : '';
+    const top = s['新游最高'] ? s['新游最高'][1] : '';
+    const chips = [];
+    if (add) chips.push(add + ' new');
+    if (off) chips.push(off + ' delisted');
+    if (cohort) chips.push(cohort + ' cohort');
+    let desc = top
+      ? `Top breakout: ${top}. Full genre split, cross-platform check, and complete new-release table.`
+      : 'Genre split, cross-platform check, and the full weekly release table.';
+    return {
+      cat: 'weekly',
+      cover: TOP_COVERS[i % TOP_COVERS.length],
+      title: 'New Release Scan — ' + x.date,
+      desc,
+      chips,
+      date: x.date,
+      by: 'Playables Radar',
+      href: x.file,
+    };
+  });
+
+  const momentumItems = M.map((x, i) => {
+    const s = x.stat || {};
+    const entered = s['进过 TOP10'] ? s['进过 TOP10'][0] : '';
+    const alive = s['仍在架'] ? s['仍在架'][0].replace(/\s*\/\s*/, '/') : '';
+    const hidden = s['没进榜的起量款'] ? s['没进榜的起量款'][0] : '';
+    const hiddenSum = s['没进榜的起量款'] ? cn2en(s['没进榜的起量款'][1].replace('合计 ', '')) : '';
+    const chips = [];
+    if (entered) chips.push(entered + ' charted');
+    if (alive) chips.push(alive + ' still live');
+    if (hidden) chips.push(hidden + ' hidden hits' + (hiddenSum ? ' · ' + hiddenSum : ''));
+    const desc = x.variant === '-dec'
+      ? 'Baseline cohort of every release since Dec 1 — tracking launch velocity and early breakout titles the weekly top 10 missed.'
+      : 'Longitudinal follow-up on weekly top 10 entrants vs. unranked breakouts, with week-by-week retention and sourcing takeaways.';
+    return {
+      cat: 'momentum',
+      cover: TOP_COVERS[(i + 1) % TOP_COVERS.length],
+      title: x.variant === '-dec' ? 'December Cohort: First Look — ' + x.date : 'Weekly Top 10 Follow-up — ' + x.date,
+      desc,
+      chips,
+      date: x.date,
+      by: 'Playables Radar',
+      href: x.file,
+    };
+  });
+
+  const R = weeklyItems.concat([
+    {
+      cat: 'sourcing',
+      cover: 'img/cover-sourcing.svg',
+      title: 'Platform New Releases: What to Port Next',
+      desc: 'Audited 199 recent CrazyGames & Poki launches for rating, vote velocity, HTML5 engine, and Playables overlap. Actionable P0/P1 shortlist.',
+      chips: ['199 audited', '8 P0/P1 picks', '4–8 wk window'],
+      date: '2026-12-06',
+      by: 'Playables Radar',
+      href: 'research/youtube-playables-sourcing-picks-2026-12-06.html',
+    },
+    {
+      cat: 'competitors',
+      cover: 'img/cover-competitors.svg',
+      title: 'Publisher Watch: This Week on Shorts',
+      desc: 'Weekly tracker across 34 competing Playables publishers — Shorts cadence, top-performing clips, and new catalog additions.',
+      chips: ['34 publishers', 'Shorts + Playables', 'Weekly'],
+      date: '2026-12-06',
+      by: 'Playables Radar',
+      href: 'research/youtube-playables-competitor-tracking-2026-12-06.html',
+    },
+  ]).concat(momentumItems);
+
+  let cat = 'all', query = '';
+
+  const renderKpis = () => {
+    if (MD.updated) document.getElementById('metaTop').textContent = T('Updated ', '数据更新 ') + MD.updated;
+    const latestDate = R[0] ? R[0].date : (MD.updated || '');
+    document.getElementById('rpKpis').innerHTML = `
+      <div class="ed-kpi"><div class="k">${T('Total briefs', '报告总数')}</div><div class="v">${R.length}</div><div class="d">${T('permanent archive links', '每期独立永久链接')}</div></div>
+      <div class="ed-kpi"><div class="k">${T('Coverage tracks', '覆盖专题')}</div><div class="v">4</div><div class="d">${T('Scans · Follow-ups · Sourcing · Watch', '新游 · 后效 · 选品 · 竞品')}</div></div>
+      <div class="ed-kpi"><div class="k">${T('Latest issue', '最新一期')}</div><div class="v">${latestDate}</div><div class="d">${T('updated every Sunday', '每周日 12:00 更新')}</div></div>
+      <div class="ed-kpi"><div class="k">${T('Catalog backing', '底层数据盘')}</div><div class="v">${UI.fmtNum(MD.total_games || 0)}</div><div class="d">${T('live games tracked daily', '每日自动更新全库')}</div></div>`;
+  };
+
+  const renderFilters = () => {
+    const defs = [
+      ['all', T('All reports', '全部报告'), R.length],
+      ['weekly', T('Weekly scan', '新游周报'), R.filter(x => x.cat === 'weekly').length],
+      ['momentum', T('Top 10 follow-up', '后效追踪'), R.filter(x => x.cat === 'momentum').length],
+      ['sourcing', T('Sourcing', '选品推荐'), R.filter(x => x.cat === 'sourcing').length],
+      ['competitors', T('Publisher watch', '竞品发行'), R.filter(x => x.cat === 'competitors').length],
+    ];
+    document.getElementById('filters').innerHTML = defs.map(([k, lbl, n]) =>
+      `<button class="rp-pill${cat === k ? ' active' : ''}" data-c="${k}">${lbl}<span class="cnt">${n}</span></button>`
+    ).join('');
+  };
+
+  const chipsHtml = (chips) => (chips && chips.length)
+    ? `<div class="rp-chips">${chips.map(c => `<span class="rp-chip">${c}</span>`).join('')}</div>`
+    : '';
+
+  const featuredCard = (r) => `<a class="rp-featured" href="${r.href}" target="_blank" rel="noopener">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="rp-badge ${r.cat}">${T('Featured · ', '最新推荐 · ')}${CAT_LABEL[r.cat]()}</span>
+        <span class="rp-date">${r.date}</span>
+      </div>
+      <h2>${r.title}</h2>
+      <p>${r.desc}</p>
+      ${chipsHtml(r.chips)}
+      <span class="bl-cta-btn">${T('Open full report ↗', '打开完整报告 ↗')}</span>
+    </div>
+    <div class="rp-fthumb"><img src="${r.cover}" alt="" loading="lazy"></div>
+  </a>`;
+
+  const card = (r) => `<a class="rp-card" href="${r.href}" target="_blank" rel="noopener">
+    <div class="rp-card-top">
+      <span class="rp-badge ${r.cat}">${CAT_LABEL[r.cat]()}</span>
+      <span class="rp-date">${r.date}</span>
+    </div>
+    <div class="rp-card-main">
+      <div>
+        <h3>${r.title}</h3>
+        <p>${r.desc}</p>
+      </div>
+      <div class="rp-thumb-sm"><img src="${r.cover}" alt="" loading="lazy"></div>
+    </div>
+    ${chipsHtml(r.chips)}
+    <div class="rp-card-foot">
+      <span>${r.by}</span>
+      <span class="rp-link">${T('Read report ↗', '阅读报告 ↗')}</span>
+    </div>
+  </a>`;
+
+  const render = () => {
+    renderKpis();
+    renderFilters();
+    let list = cat === 'all' ? R : R.filter(r => r.cat === cat);
+    if (query) list = list.filter(r => (r.title + ' ' + r.desc + ' ' + (r.chips || []).join(' ')).toLowerCase().includes(query));
+
+    const featEl = document.getElementById('rpFeatured');
+    const listEl = document.getElementById('rpList');
+    if (cat === 'all' && !query && list.length > 1) {
+      featEl.innerHTML = featuredCard(list[0]);
+      listEl.innerHTML = list.slice(1).map(card).join('');
+    } else {
+      featEl.innerHTML = '';
+      listEl.innerHTML = list.map(card).join('') || `<div class="empty">${T('No reports match your filter.', '没有匹配的报告')}</div>`;
+    }
+  };
+
+  document.getElementById('filters').addEventListener('click', e => {
+    const b = e.target.closest('.rp-pill'); if (!b) return;
+    cat = b.dataset.c;
+    render();
+  });
+  UI.initSearch(q => { query = q; render(); });
+  render();
+  window.addEventListener('langchange', render);
+})();
+</script>
+</body>
+</html>

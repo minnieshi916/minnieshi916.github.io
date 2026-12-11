@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每周新游 TOP10 · 后效追踪（截至 12-06）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f0f0f;color:#f1f1f1;
+ font-family:Roboto,-apple-system,'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif;
+ font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 32px 64px}
+a{color:inherit;text-decoration:none}
+.crumb{font-size:12px;color:#6f6f6f;margin-bottom:22px}
+.crumb a:hover{color:#a0a0a0}
+h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:8px}
+.sub{color:#a0a0a0;font-size:13px;margin-bottom:8px}
+.sub b{color:#f1f1f1;font-weight:600}
+.defs{border-left:2px solid #2a2a2a;padding:2px 0 2px 14px;margin:18px 0 28px;
+ font-size:12.5px;color:#8a8a8a;line-height:1.7}
+.defs b{color:#c9c9c9;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:10px;margin-bottom:34px}
+.kpi{background:#181818;border:1px solid #272727;border-radius:10px;padding:15px 16px}
+.kpi .lab{color:#8a8a8a;font-size:11.5px}
+.kpi .val{font-size:24px;font-weight:700;margin-top:3px;letter-spacing:-.4px;
+ font-variant-numeric:tabular-nums}
+.kpi .val span{font-size:13px;font-weight:500;color:#a0a0a0}
+.kpi .hint{color:#6f6f6f;font-size:11.5px;margin-top:3px;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpi.hl{background:#1c1610;border-color:#3a2a17}
+.kpi.hl .lab{color:#b98a4e}
+.kpi.hl .val{color:#e8a355}
+h2{font-size:15px;font-weight:600;letter-spacing:.2px;margin:38px 0 12px;
+ padding-bottom:10px;border-bottom:1px solid #1f1f1f;display:flex;
+ align-items:baseline;gap:10px}
+h2 .n{color:#4d4d4d;font-size:12px;font-weight:600}
+.tbl{background:#141414;border:1px solid #232323;border-radius:10px;overflow:auto;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:#191919;color:#8a8a8a;text-align:left;padding:10px 12px;font-size:11px;
+ font-weight:600;white-space:nowrap;letter-spacing:.3px;border-bottom:1px solid #262626}
+td{padding:9px 12px;border-bottom:1px solid #1d1d1d;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#1a1a1a}
+.rk{color:#5c5c5c;font-weight:600;width:34px;font-variant-numeric:tabular-nums}
+.wk{color:#6f9de0;font-weight:600;font-size:11.5px;white-space:nowrap}
+.nm{font-weight:500;max-width:270px}
+.nmt{line-height:1.35;color:#eaeaea}
+.nmpub{font-size:10.5px;font-weight:400;color:#6f6f6f;margin-top:2px;line-height:1.3}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.strong{font-weight:700;color:#f1f1f1}
+.up{color:#2ba640;font-weight:600}
+.dim{color:#6f6f6f;font-size:11.5px}
+.g{background:#1e2433;color:#7f9dd4;border-radius:4px;padding:2px 7px;font-size:11px;
+ white-space:nowrap;display:inline-block}
+.tag{border-radius:4px;padding:2px 7px;font-size:11px;white-space:nowrap;display:inline-block}
+.tag.ok{background:#142a18;color:#4caf5f}
+.tag.off{background:#2c1618;color:#d16565}
+.bw{display:inline-block;width:52px;height:5px;background:#262626;border-radius:99px;
+ overflow:hidden;vertical-align:middle;margin-right:7px}
+.bw i{display:block;height:100%;border-radius:99px}
+details{background:#141414;border:1px solid #232323;border-radius:10px;padding:0;margin-bottom:10px}
+details summary{cursor:pointer;padding:13px 16px;font-size:13px;list-style:none;color:#c9c9c9}
+details summary::-webkit-details-marker{display:none}
+details summary::marker{display:none}
+details summary:hover{color:#f1f1f1}
+details[open] summary{border-bottom:1px solid #1f1f1f}
+details .tbl{border:none;border-radius:0 0 10px 10px;margin:0;background:transparent}
+details table{background:#141414}
+.hint{color:#5c5c5c;font-weight:400;font-size:11.5px}
+.note{background:#141414;border:1px solid #232323;border-left:2px solid #3a3a3a;
+ border-radius:6px;padding:11px 15px;font-size:12px;color:#8a8a8a;line-height:1.7;margin-bottom:12px}
+.note b{color:#c9c9c9;font-weight:600}
+.ins{background:#141414;border:1px solid #232323;border-radius:10px;padding:8px 22px}
+.ins p{font-size:13px;color:#b8b8b8;line-height:1.85;margin:13px 0}
+.ins p b{color:#f1f1f1;font-weight:600}
+footer{color:#4d4d4d;font-size:11.5px;margin-top:44px;padding-top:18px;
+ border-top:1px solid #1a1a1a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){
+ .wrap{padding:26px 16px 48px}
+ h1{font-size:22px}
+ .kpis{grid-template-columns:repeat(2,1fr)}
+ .nm{max-width:150px}
+}
+</style><link rel="canonical" href="/research/youtube-playables-december-cohort-2026-12-06.html">
+</head><body><div class="wrap">
+<div class="crumb"><a href="/index.html">Playables Radar</a> / <a href="/reports.html">Research</a> / 后效追踪</div>
+<h1>每周新游 TOP10 · 后效追踪</h1>
+<div class="sub">统计起点 <b>2026-12-01</b> · 数据截至 <b>12-06</b> · 1 期周看板 · 共 81 款当周新游，10 款进过 TOP10</div>
+
+<div class="defs">
+<b>当时</b>是当周周看板卡片上显示的数，YouTube 只给到万位取整，所以倍数会有约 ±15% 的误差。<b>现在</b>是最新一次实时抓取的数。已经不在了的款，取它最后一次被观测到的值，标成已下架。匹配一律用 game id，不用名字——同名不同款会造出假的增长。
+</div>
+
+<div class="kpis">
+ <div class="kpi"><div class="lab">进过 TOP10</div><div class="val">10</div>
+  <div class="hint">10 条榜单记录</div></div>
+ <div class="kpi"><div class="lab">仍在架</div><div class="val">10 <span>/ 10</span></div>
+  <div class="hint">下架 0%</div></div>
+ <div class="kpi"><div class="lab">累计增量最大</div>
+  <div class="val">87.0万</div>
+  <div class="hint">Foot Doctor: Chris · 当前累计</div></div>
+ <div class="kpi"><div class="lab">本期最高</div>
+  <div class="val">87.0万</div>
+  <div class="hint">Foot Doctor: Chris · 暂无后效窗口</div></div>
+ <div class="kpi hl"><div class="lab">没进榜的起量款</div>
+  <div class="val">8</div>
+  <div class="hint">合计 20.1万</div></div>
+</div>
+
+
+
+<h2><span class="n">02</span>2026-12-06 这期刚上榜，还没有后效可看</h2>
+<div class="note">这期周榜和最新快照是同一次抓取，窗口只有 1 天，「现在」基本等于「当时」。所以增量、倍数、日均这几列在这里没有意义，只登记不解读。个别负数是卡片取整造成的，不是真的掉。</div>
+<div class="tbl"><table><thead><tr><th>周次</th><th>游戏</th><th>类型</th><th class="num">当时</th><th class="num">现在（12-06）</th><th class="num">增量</th><th class="num">倍数</th><th class="num">窗口</th><th class="num">日均增量</th><th class="num">当前全站排名</th><th>状态</th></tr></thead><tbody><tr><td class="wk">12-06</td><td class="nm"><div class="nmt">Foot Doctor: Christmas Clinic</div><div class="nmpub">Skilljoy</div></td><td><span class="g">模拟</span></td><td class="num">87.0万</td><td class="num strong">87.0万</td><td class="num up"><span class="dim">基线</span></td><td class="num"><span class="num dim">—</span></td><td class="num dim">1天</td><td class="num"><span class="num dim">—</span></td><td class="num dim">第 523 名</td><td><span class="tag ok">在架</span></td></tr><tr><td class="wk">12-06</td><td class="nm"><div class="nmt">Police Takedown Beat The Racers</div><div class="nmpub">Uk4dee Games Ltd</div></td><td><span class="g">竞速</span></td><td class="num">62.0万</td><td class="num strong">62.0万</td><td class="num up"><span class="dim">基线</span></td><td class="num"><span class="num dim">—</span></td><td class="num dim">1天</td><td class="num"><span class="num dim">—</span></td><td class="num dim">第 611 名</td><td><span class="tag ok">在架</span></td></tr><tr><td class="wk">12-06</td><td class="nm"><div class="nmt">键盘跑酷</div><div class="nmpub">Mediacube</div></td><td><span class="g">街机</span></td><td class="num">32.0万</td><td class="num strong">32.0万</td><td class="num up"><span class="dim">基线</span></td><td class="num"><span class="num dim">—</span></td><td class="num dim">1天</td><td class="num"><span class="num dim">—</span></td><td class="num dim">第 738 名</td><td><span class="tag ok">在架</span></td></tr><tr><td class="wk">12-06</td><td class="nm"><div class="nmt">高中人气女生</div><div class="nmpub">Playgama</div></td><td><span class="g">模拟</span></td><td class="num">26.0万</td><td class="num strong">26.0万</td><td class="num up"><span class="dim">基线</span></td><td class="num"><span class="num dim">—</span></td><td class="num dim">1天</td><td class="num"><span class="num dim">—</span></td><td class="num dim">第 776 名</td><td><span class="tag ok">在架</span></td></tr><tr><td class="wk">12-06</td><td class="nm"><div class="nmt">Beauty Salon</div><div class="nmpub">Tangchuan</div></td><td><span class="g">模拟</span></td><td class="num">22.0万</td><td class="num strong">22.0万</td><td class="num up"><span class="dim">基线</span></td><td class="num"><span class="num dim">—</span></td><td class="num dim">1天</td><td class="num"><span class="num dim">—</span></td><td class="num dim">第 800 名</td><td><span class="tag ok">在架</span></td></tr><tr><td class="wk">12-06</td><td class="nm"><div class="nmt">龙卷风冲突</div><div class="nmpub">Ninja Studios</div></td><td><span class="g">街机</span></td><td class="num">16.0万</td><td class="num strong">16.0万</td><td class="num up"><span class="dim">基线</span></td><td class="num"><span class="num dim">—</span></td><td class="num dim">1天</td><td class="num"><span class="num dim">—</span></td><td class="num dim">第 844 名</td><td><span class="tag ok">在架</span></td></tr><tr><td class="wk">12-06</td><td class="nm"><div class="nmt">巨型机器人</div><div class="nmpub">Playgama</div></td><td><span class="g">动作</span></td><td class="num">7.0万</td><td class="num strong">7.0万</td><td class="num up"><span class="dim">基线</span></td><td class="num"><span class="num dim">—</span></td><td class="num dim">1天</td><td class="num"><span class="num dim">—</span></td><td class="num dim">第 899 名</td><td><span class="tag ok">在架</span></td></tr><tr><td class="wk">12-06</td><td class="nm"><div class="nmt">逼真的汽车破坏沙盒</div><div class="nmpub">Playgama</div></td><td><span class="g">竞速</span></td><td class="num">6.0万</td><td class="num strong">6.5万</td><td class="num up"><span class="dim">基线</span></td><td class="num"><span class="num dim">—</span></td><td class="num dim">1天</td><td class="num"><span class="num dim">—</span></td><td class="num dim">第 904 名</td><td><span class="tag ok">在架</span></td></tr><tr><td class="wk">12-06</td><td class="nm"><div class="nmt">警察局 3D</div><div class="nmpub">Prime Publishing</div></td><td><span class="g">模拟</span></td><td class="num">6.0万</td><td class="num strong">5.6万</td><td class="num up"><span class="dim">基线</span></td><td class="num"><span class="num dim">—</span></td><td class="num dim">1天</td><td class="num"><span class="num dim">—</span></td><td class="num dim">第 914 名</td><td><span class="tag ok">在架</span></td></tr><tr><td class="wk">12-06</td><td class="nm"><div class="nmt">Heavy Duty: Truck Simulator</div><div class="nmpub">Yes2 Games</div></td><td><span class="g">模拟</span></td><td class="num">5.0万</td><td class="num strong">5.4万</td><td class="num up"><span class="dim">基线</span></td><td class="num"><span class="num dim">—</span></td><td class="num dim">1天</td><td class="num"><span class="num dim">—</span></td><td class="num dim">第 918 名</td><td><span class="tag ok">在架</span></td></tr></tbody></table></div>
+
+
+<h2><span class="n">03</span>没进榜，但已经起来的</h2>
+<div class="tbl"><table><thead><tr><th>#</th><th>游戏</th><th class="num">游玩</th><th class="num">日均起量</th><th>类型</th><th class="num">上线</th><th class="num">在架天数</th><th>发行方</th></tr></thead><tbody><tr><td class="rk">1</td><td class="nm"><div class="nmt">地面是熔岩</div></td><td class="num strong">4.4万</td><td class="num"><span class="bw"><i style="width:55%;background:#e07b3c"></i></span> 1.1万</td><td><span class="g">动作</span></td><td class="num dim">12-02</td><td class="num dim">4天</td><td style="font-size:12px;color:#8a8a8a">Mediacube</td></tr><tr><td class="rk">2</td><td class="nm"><div class="nmt">Bus Simulator Jalur Nusantara</div></td><td class="num strong">2.8万</td><td class="num"><span class="bw"><i style="width:28%;background:#e07b3c"></i></span> 5600</td><td><span class="g">模拟</span></td><td class="num dim">12-01</td><td class="num dim">5天</td><td style="font-size:12px;color:#8a8a8a">Yes2 Games</td></tr><tr><td class="rk">3</td><td class="nm"><div class="nmt">SoccerLat：3D在线足球</div></td><td class="num strong">2.4万</td><td class="num"><span class="bw"><i style="width:30%;background:#e07b3c"></i></span> 6000</td><td><span class="g">体育</span></td><td class="num dim">12-02</td><td class="num dim">4天</td><td style="font-size:12px;color:#8a8a8a">Playgama</td></tr><tr><td class="rk">4</td><td class="nm"><div class="nmt">Steal All Eggs</div></td><td class="num strong">2.2万</td><td class="num"><span class="bw"><i style="width:55%;background:#e07b3c"></i></span> 1.1万</td><td><span class="g">模拟</span></td><td class="num dim">12-04</td><td class="num dim">2天</td><td style="font-size:12px;color:#8a8a8a">Playgama</td></tr><tr><td class="rk">5</td><td class="nm"><div class="nmt">红球 4</div></td><td class="num strong">2.2万</td><td class="num"><span class="bw"><i style="width:28%;background:#e07b3c"></i></span> 5500</td><td><span class="g">动作</span></td><td class="num dim">12-02</td><td class="num dim">4天</td><td style="font-size:12px;color:#8a8a8a">Mediacube</td></tr><tr><td class="rk">6</td><td class="nm"><div class="nmt">Dummy Goes Viral</div></td><td class="num strong">2.1万</td><td class="num"><span class="bw"><i style="width:52%;background:#e07b3c"></i></span> 1.1万</td><td><span class="g">动作</span></td><td class="num dim">12-04</td><td class="num dim">2天</td><td style="font-size:12px;color:#8a8a8a">Playgama</td></tr><tr><td class="rk">7</td><td class="nm"><div class="nmt">Tiptoe Heist</div></td><td class="num strong">2.0万</td><td class="num"><span class="bw"><i style="width:100%;background:#e07b3c"></i></span> 2.0万</td><td><span class="g">益智</span></td><td class="num dim">12-05</td><td class="num dim">1天</td><td style="font-size:12px;color:#8a8a8a">DoonDookStudio</td></tr><tr><td class="rk">8</td><td class="nm"><div class="nmt">进食模拟器：实体食物</div></td><td class="num strong">2.0万</td><td class="num"><span class="bw"><i style="width:20%;background:#e07b3c"></i></span> 4000</td><td><span class="g">益智</span></td><td class="num dim">12-01</td><td class="num dim">5天</td><td style="font-size:12px;color:#8a8a8a">Mediacube</td></tr></tbody></table></div>
+<div class="note">
+这里是上线日 ≥ 2026-12-01、当前游玩 ≥ 2.0万、但<b>从没进过任何一期 TOP10</b> 的新游。
+它们上线首周没起量，进不了当周榜单，等爬起来已经不是「当周新增」——周榜最大的盲区就在这。
+</div>
+
+<h2><span class="n">04</span>逐周明细</h2>
+<details open><summary><b>2026-12-06</b> 周 TOP10 · 当周新增 81 款 · 窗口 1 天 <span class="hint">（点击展开）</span></summary><div class="tbl"><table><thead><tr><th>#</th><th>游戏</th><th>类型</th><th class="num">当时</th><th class="num">现在（12-06）</th><th class="num">增量</th><th class="num">倍数</th><th class="num">窗口</th><th class="num">日均增量</th><th class="num">当前全站排名</th><th>状态</th></tr></thead><tbody><tr><td class="rk">1</td><td class="nm"><div class="nmt">Foot Doctor: Christmas Clinic</div><div class="nmpub">Skilljoy</div></td><td><span class="g">模拟</span></td><td class="num">87.0万</td><td class="num strong">87.0万</td><td class="num up"><span class="dim">基线</span></td><td class="num"><span class="num dim">—</span></td><td class="num dim">1天</td><td class="num"><span class="num dim">—</span></td><td class="num dim">第 523 名</td><td><span class="tag ok">在架</span></td></tr><tr><td class="rk">2</td><td class="nm"><div class="nmt">Police Takedown Beat The Racers</div><div class="nmpub">Uk4dee Games Ltd</div></td><td><span class="g">竞速</span></td><td class="num">62.0万</td><td class="num strong">62.0万</td><td class="num up"><span class="dim">基线</span></td><td class="num"><span class="num dim">—</span></td><td class="num dim">1天</td><td class="num"><span class="num dim">—</span></td><td class="num dim">第 611 名</td><td><span class="tag ok">在架</span></td></tr><tr><td class="rk">3</td><td class="nm"><div class="nmt">键盘跑酷</div><div class="nmpub">Mediacube</div></td><td><span class="g">街机</span></td><td class="num">32.0万</td><td class="num strong">32.0万</td><td class="num up"><span class="dim">基线</span></td><td class="num"><span class="num dim">—</span></td><td class="num dim">1天</td><td class="num"><span class="num dim">—</span></td><td class="num dim">第 738 名</td><td><span class="tag ok">在架</span></td></tr><tr><td class="rk">4</td><td class="nm"><div class="nmt">高中人气女生</div><div class="nmpub">Playgama</div></td><td><span class="g">模拟</span></td><td class="num">26.0万</td><td class="num strong">26.0万</td><td class="num up"><span class="dim">基线</span></td><td class="num"><span class="num dim">—</span></td><td class="num dim">1天</td><td class="num"><span class="num dim">—</span></td><td class="num dim">第 776 名</td><td><span class="tag ok">在架</span></td></tr><tr><td class="rk">5</td><td class="nm"><div class="nmt">Beauty Salon</div><div class="nmpub">Tangchuan</div></td><td><span class="g">模拟</span></td><td class="num">22.0万</td><td class="num strong">22.0万</td><td class="num up"><span class="dim">基线</span></td><td class="num"><span class="num dim">—</span></td><td class="num dim">1天</td><td class="num"><span class="num dim">—</span></td><td class="num dim">第 800 名</td><td><span class="tag ok">在架</span></td></tr><tr><td class="rk">6</td><td class="nm"><div class="nmt">龙卷风冲突</div><div class="nmpub">Ninja Studios</div></td><td><span class="g">街机</span></td><td class="num">16.0万</td><td class="num strong">16.0万</td><td class="num up"><span class="dim">基线</span></td><td class="num"><span class="num dim">—</span></td><td class="num dim">1天</td><td class="num"><span class="num dim">—</span></td><td class="num dim">第 844 名</td><td><span class="tag ok">在架</span></td></tr><tr><td class="rk">7</td><td class="nm"><div class="nmt">巨型机器人</div><div class="nmpub">Playgama</div></td><td><span class="g">动作</span></td><td class="num">7.0万</td><td class="num strong">7.0万</td><td class="num up"><span class="dim">基线</span></td><td class="num"><span class="num dim">—</span></td><td class="num dim">1天</td><td class="num"><span class="num dim">—</span></td><td class="num dim">第 899 名</td><td><span class="tag ok">在架</span></td></tr><tr><td class="rk">8</td><td class="nm"><div class="nmt">逼真的汽车破坏沙盒</div><div class="nmpub">Playgama</div></td><td><span class="g">竞速</span></td><td class="num">6.0万</td><td class="num strong">6.5万</td><td class="num up"><span class="dim">基线</span></td><td class="num"><span class="num dim">—</span></td><td class="num dim">1天</td><td class="num"><span class="num dim">—</span></td><td class="num dim">第 904 名</td><td><span class="tag ok">在架</span></td></tr><tr><td class="rk">9</td><td class="nm"><div class="nmt">警察局 3D</div><div class="nmpub">Prime Publishing</div></td><td><span class="g">模拟</span></td><td class="num">6.0万</td><td class="num strong">5.6万</td><td class="num up"><span class="dim">基线</span></td><td class="num"><span class="num dim">—</span></td><td class="num dim">1天</td><td class="num"><span class="num dim">—</span></td><td class="num dim">第 914 名</td><td><span class="tag ok">在架</span></td></tr><tr><td class="rk">10</td><td class="nm"><div class="nmt">Heavy Duty: Truck Simulator</div><div class="nmpub">Yes2 Games</div></td><td><span class="g">模拟</span></td><td class="num">5.0万</td><td class="num strong">5.4万</td><td class="num up"><span class="dim">基线</span></td><td class="num"><span class="num dim">—</span></td><td class="num dim">1天</td><td class="num"><span class="num dim">—</span></td><td class="num dim">第 918 名</td><td><span class="tag ok">在架</span></td></tr></tbody></table></div></details>
+
+<h2><span class="n">05</span>几点观察</h2>
+<div class="ins"><p>12 月 1 日之后上线、现在过了 2.0万 的新游一共 11 款，其中只有 3 款进过任一期 TOP10，覆盖率 27%。剩下 8 款从没上过榜，加起来 20.1万。这批里 动作 最多，3 款，发行方以 Mediacube 为主（3 款）。起量最快的是 Tiptoe Heist，1 天做到 2.0万，日均 2.0万。这些款上线首周没起量，等数据爬上来时已经不是「当周新增」了，周榜天然抓不到。</p><p>进榜 10 条记录里，模拟 5 条、竞速 2 条、街机 2 条。</p><p>2026-12-06 这期跟最新快照是同一次抓取，窗口只有 1 天，看不出后效，这里只做基线登记。下周复评时它会自动进入上面的榜单。</p></div>
+
+<footer>
+ <span>FutureBright · YouTube Playables 新游追踪</span>
+ <span>生成于 12-06 · 起点 2026-12-01</span>
+</footer>
+</div></body></html>

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>平台新热游 · 选品推荐（2026-12-06）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f0f0f;color:#f1f1f1;
+ font-family:Roboto,-apple-system,'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif;
+ font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 32px 64px}
+a{color:inherit;text-decoration:none}
+.crumb{font-size:12px;color:#6f6f6f;margin-bottom:22px}
+.crumb a:hover{color:#a0a0a0}
+h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:8px}
+.sub{color:#a0a0a0;font-size:13px;margin-bottom:8px}
+.sub b{color:#f1f1f1;font-weight:600}
+.defs{border-left:2px solid #2a2a2a;padding:2px 0 2px 14px;margin:18px 0 28px;
+ font-size:12.5px;color:#8a8a8a;line-height:1.7}
+.defs b{color:#c9c9c9;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:10px;margin-bottom:26px}
+.kpi{background:#181818;border:1px solid #272727;border-radius:10px;padding:15px 16px}
+.kpi .lab{color:#8a8a8a;font-size:11.5px}
+.kpi .val{font-size:24px;font-weight:700;margin-top:3px;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.kpi .hint{color:#6f6f6f;font-size:11.5px;margin-top:3px}
+.callout{background:#1a1710;border:1px solid #3a3020;border-left:2px solid #b98a4e;
+ border-radius:6px;padding:14px 18px;font-size:13px;color:#c9bda8;line-height:1.75;margin-bottom:30px}
+.callout b{color:#e8a355;font-weight:600}
+h2{font-size:15px;font-weight:600;letter-spacing:.2px;margin:38px 0 14px;
+ padding-bottom:10px;border-bottom:1px solid #1f1f1f;display:flex;align-items:baseline;gap:10px}
+h2 .n{color:#4d4d4d;font-size:12px;font-weight:600}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.lane{background:#141414;border:1px solid #232323;border-radius:10px;padding:14px 16px}
+.lane .t{font-weight:600;font-size:13px;margin-bottom:6px;color:#e8e8e8}
+.lane .d{color:#8a8a8a;font-size:12.5px;line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px}
+.card{background:#141414;border:1px solid #232323;border-radius:10px;overflow:hidden;
+ display:flex;flex-direction:column;transition:border-color .14s}
+.card:hover{border-color:#333}
+.card.p0{border-color:#5c2a2a}
+.card.p1{border-color:#4a3a24}
+.thumb{height:140px;background:#1a1a1a;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.nocov{display:flex;align-items:center;justify-content:center;height:100%;color:#4d4d4d;font-size:12px}
+.cbody{padding:14px 16px;flex:1;display:flex;flex-direction:column}
+.cl{display:flex;align-items:center;gap:7px;margin-bottom:8px;flex-wrap:wrap}
+.badge{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;letter-spacing:.3px}
+.badge.p0{background:#3d1a1a;color:#e07a7a}
+.badge.p1{background:#3a2a16;color:#d9a05b}
+.badge.p2{background:#242424;color:#9a9a9a}
+.src{font-size:10.5px;color:#8a8a8a;background:#1e1e1e;padding:2px 6px;border-radius:4px}
+.stat{font-size:10.5px;margin-left:auto;padding:2px 7px;border-radius:4px}
+.stat.ok{color:#4caf5f;background:#142a18}
+.stat.no{color:#d16565;background:#2c1618}
+.card h3{font-size:14.5px;font-weight:600;margin:0 0 5px;line-height:1.35;color:#f1f1f1}
+.meta{display:flex;gap:10px;align-items:baseline;margin-bottom:7px}
+.rate{color:#e8a355;font-size:12px;font-weight:600}
+.votes{color:#6f6f6f;font-size:11px}
+.tags{font-size:11px;color:#7a7a7a;margin-bottom:5px;line-height:1.5}
+.port{font-size:11px;color:#6f9de0;margin-bottom:9px}
+.card p{color:#a8a8a8;font-size:12.5px;line-height:1.75;margin:0 0 12px;flex:1}
+.card a{color:#7fa8e8;font-size:12px;font-weight:500}
+.card a:hover{color:#a8c4f0}
+.tbl{background:#141414;border:1px solid #232323;border-radius:10px;overflow:auto;
+ max-height:600px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:#191919;color:#8a8a8a;text-align:left;padding:10px 12px;font-size:11px;
+ font-weight:600;white-space:nowrap;letter-spacing:.3px;border-bottom:1px solid #262626;
+ position:sticky;top:0;z-index:1}
+td{padding:9px 12px;border-bottom:1px solid #1d1d1d;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#1a1a1a}
+.rk{color:#5c5c5c;font-weight:600;width:34px;font-variant-numeric:tabular-nums}
+.nm{font-weight:500;color:#e8e8e8}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dim{color:#6f6f6f;font-size:11.5px}
+.g{background:#1e2433;color:#7f9dd4;border-radius:4px;padding:2px 7px;font-size:11px;white-space:nowrap}
+.tag{border-radius:4px;padding:2px 7px;font-size:11px;white-space:nowrap}
+.tag.ok{background:#142a18;color:#4caf5f}
+.tag.off{background:#242424;color:#8a8a8a}
+.port-td{font-size:11.5px;color:#7a7a7a;white-space:nowrap}
+footer{color:#4d4d4d;font-size:11.5px;margin-top:44px;padding-top:18px;
+ border-top:1px solid #1a1a1a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){
+ .wrap{padding:26px 16px 48px}
+ h1{font-size:22px}
+ .kpis{grid-template-columns:repeat(2,1fr)}
+ .cards{grid-template-columns:1fr}
+}
+</style><link rel="canonical" href="/research/youtube-playables-sourcing-picks-2026-12-06.html">
+<link rel="stylesheet" href="/assets/report-editorial.css">
+</head><body><div class="wrap">
+<div class="ed-topbar">
+  <a class="ed-back" href="/reports.html">← 返回报告列表</a>
+  <nav class="ed-toc"><a href="#sec1">01 起量三条线</a><a href="#sec2">02 优先候选</a><a href="#sec3">03 全量深挖 26 款</a><a href="#sec4">04 明确避开</a></nav>
+</div>
+<header class="ed-hero">
+  <div class="ed-eyebrow">SOURCING PICKS · CRAZYGAMES + POKI</div>
+  <h1>平台新热游 · 选品推荐</h1>
+  <div class="sub">扫描于 <b>2026-12-06</b> · CrazyGames 新游 <b>70</b> 款 + Poki 新游 <b>129</b> 款 · 逐款核过评分、票数、引擎和适配方向 · 深挖 <b>26</b> 款</div>
+  <div class="ed-tldr">
+    <div class="ed-tldr-label">本期重点 · TL;DR</div>
+    <ul><li><b>搬运窗口很宽：</b>扫了 CrazyGames 70 款 + Poki 129 款新游，目前只有 <b>2 款</b>进过 Playables，剩下 <b>197 款</b>还没人搬。</li><li><b>首推 4 款 P0/P1：</b>优先盯 <b>Button Bounty</b>（+1 增量点击）和 <b>Bear's Fish Farm</b>（模拟放置），刚好踩中当前起量最快的两条线。</li><li><b>节奏提醒：</b>按 Playgama、Mediacube 这两个月的搬运速度，好苗子一般 <b>4–8 周</b>内就会被抢位，看准了别拖。</li></ul>
+  </div>
+  <details class="ed-method">
+    <summary>查看数据口径与采集说明 ▾</summary>
+    <div class="ed-method-body">评分和票数取自 CrazyGames / Poki 页面上的实时值。引擎和平台字段是页面公开信息，Poki 那边不公开这两项，所以标「—」。「已进 Playables」是按游戏名归一化后跟我们的全量库比对得出的，不是靠肉眼。</div>
+  </details>
+</header>
+
+<div class="kpis"><div class="kpi"><div class="lab">扫描的平台新游</div><div class="val">199</div><div class="hint">CrazyGames 70 + Poki 129</div></div><div class="kpi"><div class="lab">已经进了 Playables</div><div class="val">2</div><div class="hint">占 1%</div></div><div class="kpi"><div class="lab">还没被搬过来</div><div class="val">197</div><div class="hint">这批是窗口</div></div><div class="kpi"><div class="lab">P0 / P1 优先标的</div><div class="val">4</div><div class="hint">建议先看这几款</div></div></div>
+
+<h2 id="sec1"><span class="n">01</span>先看我们数据里真正在起量的三条线</h2>
+<div class="lanes">
+<div class="lane">
+  <div class="t">模拟经营 · 清洁 / 美化 / 开店</div>
+  <div class="d">我们榜外起量的款里，模拟类占最多。这期 Bear's Fish Farm、Sunrise Hotel、Pool Rescue 都踩在这条线上。</div>
+</div>
+<div class="lane">
+  <div class="t">+1 增量 / 点击器</div>
+  <div class="d">障碍赛 +1 速度日均 34.9万，是 11 月跑得最快的一批。本期 Button Bounty 正好是 Clicker + Incremental + Idle。</div>
+</div>
+<div class="lane">
+  <div class="t">破坏物理沙盒</div>
+  <div class="d">库里汽车碰撞沙盒 727万、TNT 沙盒 322万。本期 Open Floor Plan、Dummy Smash Arena、Tank Clash 3D 都能对接。</div>
+</div></div>
+
+<h2 id="sec2"><span class="n">02</span>候选清单，按抢位价值排</h2>
+<div class="cards">
+    <article class="card p0">
+      <div class="thumb"><img src="../img/reco/reco-button-bounty.jpg" alt="" loading="lazy"></div>
+      <div class="cbody">
+        <div class="cl">
+          <span class="badge p0">P0</span>
+          <span class="src">CG</span>
+          <span class="stat no">还没进 Playables</span>
+        </div>
+        <h3>Button Bounty</h3>
+        <div class="meta"><span class="rate">★ 8.5</span><span class="votes">267 票</span></div>
+        <div class="tags">Clicker · Incremental · Idle · Pixel · Collect · 2D</div>
+        <div class="port">HTML5</div>
+        <p>Clicker、Incremental、Idle 三样都占，正好压在我们跑得最好的 +1 增量这条线上。HTML5，横竖屏都能跑，267 票也算验证过了。这批里形态最贴 Playables 的一款。</p>
+        <a href="https://www.crazygames.com/game/button-bounty" target="_blank" rel="noopener">打开游戏 ↗</a>
+      </div>
+    </article>
+    <article class="card p1">
+      <div class="thumb"><img src="../img/reco/reco-bear-s-fish-farm.jpg" alt="" loading="lazy"></div>
+      <div class="cbody">
+        <div class="cl">
+          <span class="badge p1">P1</span>
+          <span class="src">CG</span>
+          <span class="stat no">还没进 Playables</span>
+        </div>
+        <h3>Bear&#x27;s Fish Farm</h3>
+        <div class="meta"><span class="rate">★ 8.3</span><span class="votes">92 票</span></div>
+        <div class="tags">Simulation · Business · Idle · Arcade · Management · Collect</div>
+        <div class="port">HTML5</div>
+        <p>模拟经营加 Idle 和收集，HTML5 全平台。模拟类在我们榜外起量的款里占大头，题材讨喜，票数还在早期——现在搬还有时间。</p>
+        <a href="https://www.crazygames.com/game/bear-s-fish-farm" target="_blank" rel="noopener">打开游戏 ↗</a>
+      </div>
+    </article>
+    <article class="card p1">
+      <div class="thumb"><img src="../img/reco/reco-open-floor-plan.jpg" alt="" loading="lazy"></div>
+      <div class="cbody">
+        <div class="cl">
+          <span class="badge p1">P1</span>
+          <span class="src">CG</span>
+          <span class="stat no">还没进 Playables</span>
+        </div>
+        <h3>Open Floor Plan</h3>
+        <div class="meta"><span class="rate">★ 8.4</span><span class="votes">145 票</span></div>
+        <div class="tags">Action · Destroy · Pixel · Physics</div>
+        <div class="port">HTML5</div>
+        <p>破坏物理沙盒，Destroy、Pixel、Physics 三个标签都齐，HTML5 全平台。可以直接对标我们库里 727万 和 322万 那两个破坏沙盒。</p>
+        <a href="https://www.crazygames.com/game/open-floor-plan" target="_blank" rel="noopener">打开游戏 ↗</a>
+      </div>
+    </article>
+    <article class="card p1">
+      <div class="thumb"><img src="../img/reco/reco-dummy-smash-arena.jpg" alt="" loading="lazy"></div>
+      <div class="cbody">
+        <div class="cl">
+          <span class="badge p1">P1</span>
+          <span class="src">CG</span>
+          <span class="stat no">还没进 Playables</span>
+        </div>
+        <h3>Dummy Smash Arena</h3>
+        <div class="meta"><span class="rate">★ 9.2</span><span class="votes">381 票</span></div>
+        <div class="tags">Action · Physics</div>
+        <div class="port">HTML5</div>
+        <p>布娃娃物理打击，9.2 分 381 票，HTML5 全平台。布娃娃系列在我们库里已经出了好几款百万级，同型搬过去风险低。</p>
+        <a href="https://www.crazygames.com/game/dummy-smash-arena" target="_blank" rel="noopener">打开游戏 ↗</a>
+      </div>
+    </article>
+    <article class="card p2">
+      <div class="thumb"><img src="../img/reco/reco-rusty-roadtrip.jpg" alt="" loading="lazy"></div>
+      <div class="cbody">
+        <div class="cl">
+          <span class="badge p2">P2</span>
+          <span class="src">CG</span>
+          <span class="stat no">还没进 Playables</span>
+        </div>
+        <h3>Rusty Roadtrip</h3>
+        <div class="meta"><span class="rate">★ 9.4</span><span class="votes">557 票</span></div>
+        <div class="tags">Adventure · Physics · Collect</div>
+        <div class="port">Unity 6 · 移植贵</div>
+        <p>9.4 分、557 票，本批热度排前面。但引擎是 Unity 6，移植成本压不下来，先记着，等热度再确认一轮。</p>
+        <a href="https://www.crazygames.com/game/rusty-roadtrip" target="_blank" rel="noopener">打开游戏 ↗</a>
+      </div>
+    </article>
+    <article class="card p2">
+      <div class="thumb"><img src="../img/reco/reco-taco-tuesday-idle-tycoon.jpg" alt="" loading="lazy"></div>
+      <div class="cbody">
+        <div class="cl">
+          <span class="badge p2">P2</span>
+          <span class="src">CG</span>
+          <span class="stat no">还没进 Playables</span>
+        </div>
+        <h3>Taco Tuesday! - Idle Tycoon</h3>
+        <div class="meta"><span class="rate">★ 8.8</span><span class="votes">766 票</span></div>
+        <div class="tags">Simulation · Business · Idle · Management</div>
+        <div class="port">Unity 6 · 移植贵</div>
+        <p>8.8 分、766 票，本批票数最高，Idle Tycoon 的形态也对。同样是 Unity 6 卡住了，性价比不如上面几款 HTML5。</p>
+        <a href="https://www.crazygames.com/game/taco-tuesday---idle-tycoon" target="_blank" rel="noopener">打开游戏 ↗</a>
+      </div>
+    </article>
+    <article class="card p2">
+      <div class="thumb"><img src="../img/reco/reco-tank-clash-3d.jpg" alt="" loading="lazy"></div>
+      <div class="cbody">
+        <div class="cl">
+          <span class="badge p2">P2</span>
+          <span class="src">CG</span>
+          <span class="stat no">还没进 Playables</span>
+        </div>
+        <h3>Tank Clash 3D</h3>
+        <div class="meta"><span class="rate">★ 9.5</span><span class="votes">254 票</span></div>
+        <div class="tags">Action · Destroy</div>
+        <div class="port">HTML5</div>
+        <p>9.5 分是本批最高，也是 HTML5。但页面没公开平台和屏幕方向，得先确认触控适配能不能过，再决定要不要碰。</p>
+        <a href="https://www.crazygames.com/game/tank-clash-3d" target="_blank" rel="noopener">打开游戏 ↗</a>
+      </div>
+    </article>
+    <article class="card p2">
+      <div class="thumb"><img src="../img/reco/reco-tinywind.jpg" alt="" loading="lazy"></div>
+      <div class="cbody">
+        <div class="cl">
+          <span class="badge p2">P2</span>
+          <span class="src">CG</span>
+          <span class="stat no">还没进 Playables</span>
+        </div>
+        <h3>TinyWind</h3>
+        <div class="meta"><span class="rate">★ 7.7</span><span class="votes">152 票</span></div>
+        <div class="tags">Pixel · Adventure · Collect</div>
+        <div class="port">iframe · 非原生</div>
+        <p>Pixel 风加竖屏，形态合适。可惜是外部托管（iframe），不是原生 HTML5，接进来要跟源站谈授权。</p>
+        <a href="https://www.crazygames.com/game/tinywind" target="_blank" rel="noopener">打开游戏 ↗</a>
+      </div>
+    </article></div>
+
+<h2 id="sec3"><span class="n">03</span>本批全部深挖候选（26 款）</h2>
+<div class="tbl"><table>
+<thead><tr><th class="num">#</th><th>游戏</th><th class="num">评分</th><th class="num">票数</th><th>来源</th><th>上线</th><th>移植判断</th><th>已进 Playables</th></tr></thead>
+<tbody><tr>
+      <td class="rk">1</td>
+      <td class="nm">MONSTER GRINDER</td>
+      <td class="num">9.2</td>
+      <td class="num dim">52</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">2</td>
+      <td class="nm">Cut The Rope 2</td>
+      <td class="num">9.1</td>
+      <td class="num dim">128</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag ok">已进 76万</span></td>
+    </tr><tr>
+      <td class="rk">3</td>
+      <td class="nm">London Tube Simulator 3D</td>
+      <td class="num">9.1</td>
+      <td class="num dim">247</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">4</td>
+      <td class="nm">Sunrise Hotel</td>
+      <td class="num">9.0</td>
+      <td class="num dim">58</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">Godot · 非主流</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">5</td>
+      <td class="nm">Bear&#x27;s Fish Farm</td>
+      <td class="num">8.3</td>
+      <td class="num dim">92</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">6</td>
+      <td class="nm">Open Floor Plan</td>
+      <td class="num">8.4</td>
+      <td class="num dim">145</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">7</td>
+      <td class="nm">Obby Kart Racing</td>
+      <td class="num">9.3</td>
+      <td class="num dim">97</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">8</td>
+      <td class="nm">Indian Bike Driving 3D</td>
+      <td class="num">8.7</td>
+      <td class="num dim">723</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">Unity 6 · 移植贵</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">9</td>
+      <td class="nm">Rusty Roadtrip</td>
+      <td class="num">9.4</td>
+      <td class="num dim">557</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">Unity 6 · 移植贵</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">10</td>
+      <td class="nm">Pool Rescue</td>
+      <td class="num">8.5</td>
+      <td class="num dim">98</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">11</td>
+      <td class="nm">Button Bounty</td>
+      <td class="num">8.5</td>
+      <td class="num dim">267</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">12</td>
+      <td class="nm">Wobrix.io</td>
+      <td class="num">9.1</td>
+      <td class="num dim">388</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">13</td>
+      <td class="nm">Dummy Smash Arena</td>
+      <td class="num">9.2</td>
+      <td class="num dim">381</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">14</td>
+      <td class="nm">Soviet Car Derby</td>
+      <td class="num">9.1</td>
+      <td class="num dim">281</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">Unity · 需评估</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">15</td>
+      <td class="nm">Merge Lagoon</td>
+      <td class="num">8.5</td>
+      <td class="num dim">166</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">iframe · 非原生</td>
+      <td><span class="tag ok">已进 777万</span></td>
+    </tr><tr>
+      <td class="rk">16</td>
+      <td class="nm">TinyWind</td>
+      <td class="num">7.7</td>
+      <td class="num dim">152</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">iframe · 非原生</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">17</td>
+      <td class="nm">Taco Tuesday! - Idle Tycoon</td>
+      <td class="num">8.8</td>
+      <td class="num dim">766</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">Unity 6 · 移植贵</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">18</td>
+      <td class="nm">Tank Clash 3D</td>
+      <td class="num">9.5</td>
+      <td class="num dim">254</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">19</td>
+      <td class="nm">Runebound Depths</td>
+      <td class="num">8.7</td>
+      <td class="num dim">104</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">20</td>
+      <td class="nm">Kingdom War: Tower Defense</td>
+      <td class="num">8.5</td>
+      <td class="num dim">210</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">21</td>
+      <td class="nm">Nick Parkour 3D</td>
+      <td class="num">4.1</td>
+      <td class="num dim">963</td>
+      <td><span class="g">Poki</span></td>
+      <td class="dim">—</td>
+      <td class="port-td">引擎未公开</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">22</td>
+      <td class="nm">Market Mahjong</td>
+      <td class="num">4.3</td>
+      <td class="num dim">101</td>
+      <td><span class="g">Poki</span></td>
+      <td class="dim">—</td>
+      <td class="port-td">引擎未公开</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">23</td>
+      <td class="nm">My Super Tiny Gas Station</td>
+      <td class="num">4.4</td>
+      <td class="num dim">651</td>
+      <td><span class="g">Poki</span></td>
+      <td class="dim">—</td>
+      <td class="port-td">引擎未公开</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">24</td>
+      <td class="nm">Don’t Drop ’Em!</td>
+      <td class="num">4.4</td>
+      <td class="num dim">2482</td>
+      <td><span class="g">Poki</span></td>
+      <td class="dim">—</td>
+      <td class="port-td">引擎未公开</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">25</td>
+      <td class="nm">Blumgi Zoo</td>
+      <td class="num">4.3</td>
+      <td class="num dim">1426</td>
+      <td><span class="g">Poki</span></td>
+      <td class="dim">—</td>
+      <td class="port-td">引擎未公开</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">26</td>
+      <td class="nm">Sudoku Hanko</td>
+      <td class="num">4.1</td>
+      <td class="num dim">168</td>
+      <td><span class="g">Poki</span></td>
+      <td class="dim">—</td>
+      <td class="port-td">引擎未公开</td>
+      <td><span class="tag off">否</span></td>
+    </tr></tbody></table></div>
+
+<h2 id="sec4"><span class="n">04</span>明确避开的三类</h2>
+<div class="lanes"><div class="lane"><div class="t">多人 / io 类</div><div class="d">Wobrix.io 这种，Playables 没有社交场景，io 玩法的核心体验直接失效，搬过去等于废掉一半。</div></div><div class="lane"><div class="t">中重度肉鸽 / 塔防</div><div class="d">Runebound Depths、Kingdom War: Tower Defense 这类，跟短会话（3–10 分钟）的用户行为不搭。</div></div><div class="lane"><div class="t">Unity 6 重资产</div><div class="d">Indian Bike Driving 3D（723 票）、Soviet Car Derby，引擎太重，移植成本吃掉利润，优先级往后放。</div></div></div>
+
+<footer>
+ <span>FutureBright · YouTube Playables 选品雷达</span>
+ <span>生成于 2026-12-06 · 封面取自 CrazyGames / Poki 页面</span>
+</footer>
+</div></body></html>

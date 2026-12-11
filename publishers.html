@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publishers · Playables Radar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f1f1f1'/%3E%3Ctext x='16' y='23' font-size='19' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%230f0f0f'%3EP%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Independent tracker for YouTube Playables: daily rank movers, fastest growing games, publisher leaderboard and weekly digests.">
+<meta property="og:title" content="Playables Radar"><meta property="og:description" content="Daily rank movers, fastest growing games and publisher data for YouTube Playables."><meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar" id="sidebar"></aside>
+<main class="main">
+  <div class="topbar">
+    <div class="search"><span class="sico">⌕</span><input type="search" placeholder="Search publishers" data-zh-ph="搜索发行商" autocomplete="off"></div>
+    <div class="meta-top" id="metaTop"></div>
+  </div>
+
+  <div class="page-head">
+    <h1>Publishers</h1>
+    <div class="sub" id="sub"></div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="tabs" id="sort">
+    <button class="tab active" data-s="plays" data-zh="按累计游玩">By total plays</button>
+    <button class="tab" data-s="games" data-zh="按在架款数">By live titles</button>
+    <button class="tab" data-s="ppd" data-zh="按日均新增">By daily growth</button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:34px">#</th>
+          <th data-zh="发行商">Publisher</th>
+          <th class="num" data-zh="在架款数">Live titles</th>
+          <th class="num" data-zh="累计游玩">Total plays</th>
+          <th class="num" data-zh="日均新增 8d">Daily growth (8d)</th>
+          <th data-zh="头部产品">Top title</th>
+          <th data-zh="主要类型">Main genre</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</main>
+
+<script src="data/meta.js"></script>
+<script src="data/publishers.js"></script>
+<script src="data/catalog.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  const P = (window.PUBLISHERS || []).filter(p => p.name !== 'Unknown');
+  const M = window.META || {};
+  let sortBy = 'plays', q = '';
+
+  const T = (en, zh) => I18N.t(en, zh);
+
+  const totalGames = (window.CATALOG || []).length;
+  const known = P.reduce((s, p) => s + p.games, 0);
+  const top = P[0];
+  const fastest = [...P].sort((a, b) => b.ppd_8d - a.ppd_8d)[0];
+
+  function renderHead() {
+    document.getElementById('metaTop').textContent = T('Updated ', '数据更新 ') + (M.updated || '—');
+    document.getElementById('sub').innerHTML =
+      '<b>' + P.length + '</b> ' + T('publishers with a known name', '家有署名的发行商') + ' · ' +
+      T('covering ', '覆盖 ') + known + ' / ' + totalGames + ' ' + T('live titles (', '款在架游戏（') +
+      Math.round(known / totalGames * 100) + '%)' + T(' · the rest are older titles without publisher data', ' · 其余为老游戏，发行商信息未采集');
+
+    document.getElementById('stats').innerHTML = `
+      <div class="stat"><div class="k">${T('Top publisher', '头部发行商')}</div><div class="v" style="font-size:18px">${top.name}</div><div class="d">${UI.fmtPlays(top.plays)} ${T('total plays', '累计游玩')}</div></div>
+      <div class="stat"><div class="k">${T('Fastest growing', '日均增速最快')}</div><div class="v" style="font-size:18px">${fastest.name}</div><div class="d up">+${UI.fmtPlays(fastest.ppd_8d)}${T('/day', '/天')} · ${T('last 8 days', '近 8 天')}</div></div>
+      <div class="stat"><div class="k">${T('Top 10 publishers', 'TOP10 发行商')}</div><div class="v">${Math.round(P.slice(0, 10).reduce((s, p) => s + p.plays, 0) / P.reduce((s, p) => s + p.plays, 0) * 100)}%</div><div class="d">${T('of identified plays', '占已识别游玩量')}</div></div>`;
+  }
+  renderHead();
+
+  function render() {
+    let list = P.filter(p => !q || p.name.toLowerCase().includes(q));
+    list = [...list].sort((a, b) => b[sortBy] - a[sortBy]);
+    document.getElementById('rows').innerHTML = list.map((p, i) => `
+      <tr>
+        <td class="num" style="color:var(--dim)">${i + 1}</td>
+        <td><span class="gname">${p.name}</span></td>
+        <td class="num">${p.games}</td>
+        <td class="num">${UI.fmtPlays(p.plays)}</td>
+        <td class="num ${p.ppd_8d > 0 ? 'up' : ''}">${p.ppd_8d > 0 ? '+' + UI.fmtPlays(p.ppd_8d) + T('/day', '/天') : '—'}</td>
+        <td><span class="gname" style="font-weight:400">${p.top_game}</span> <span class="gsub">${UI.fmtPlays(p.top_plays)}</span></td>
+        <td>${p.genres.map(g => '<span class="pill">' + UI.genreLabel(g[0]) + '</span>').join(' ')}</td>
+      </tr>`).join('') || ('<tr><td colspan="7" class="empty">' + T('No results.', '没有匹配结果') + '</td></tr>');
+  }
+
+  document.getElementById('sort').addEventListener('click', e => {
+    const b = e.target.closest('.tab'); if (!b) return;
+    sortBy = b.dataset.s;
+    document.querySelectorAll('#sort .tab').forEach(x => x.classList.toggle('active', x === b));
+    render();
+  });
+  UI.initSearch(v => { q = v; render(); });
+  render();
+  window.addEventListener('langchange', () => { renderHead(); render(); });
+})();
+</script>
+</body>
+</html>

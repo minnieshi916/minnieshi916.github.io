@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genres · Playables Radar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f1f1f1'/%3E%3Ctext x='16' y='23' font-size='19' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%230f0f0f'%3EP%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Independent tracker for YouTube Playables: daily rank movers, fastest growing games, publisher leaderboard and weekly digests.">
+<meta property="og:title" content="Playables Radar"><meta property="og:description" content="Daily rank movers, fastest growing games and publisher data for YouTube Playables."><meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar" id="sidebar"></aside>
+<main class="main">
+  <div class="topbar">
+    <div class="search"><span class="sico">⌕</span><input type="search" placeholder="Search genres" data-zh-ph="搜索类型" autocomplete="off"></div>
+    <div class="meta-top" id="metaTop"></div>
+  </div>
+
+  <div class="page-head">
+    <h1>Genres</h1>
+    <div class="sub" id="sub"></div>
+  </div>
+
+  <div class="tabs" id="sort">
+    <button class="tab active" data-s="plays" data-zh="按累计游玩">By total plays</button>
+    <button class="tab" data-s="games" data-zh="按款数">By title count</button>
+    <button class="tab" data-s="ppd" data-zh="按日均新增">By daily growth</button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:34px">#</th>
+          <th data-zh="类型">Genre</th>
+          <th class="num" data-zh="款数">Titles</th>
+          <th style="width:130px" data-zh="款数占比">Share</th>
+          <th class="num" data-zh="累计游玩">Total plays</th>
+          <th class="num" data-zh="日均新增 8d">Daily growth (8d)</th>
+          <th class="num" data-zh="头部产品游玩">Top title plays</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <p class="form-note" style="margin-top:18px">
+    <span data-zh="口径：类型取 YouTube 官方分类，来自 cohort 元数据，覆盖率 ">Method: genres use YouTube's official categories from cohort metadata. Coverage </span><span id="cov"></span>%.
+    <span data-zh="未覆盖的 ">The </span><span id="other"></span> <span data-zh="款归入 Other，主要是 8/22 之前上线的老游戏 —— 因此 Other 一行不代表真实类型，比较时请忽略。">uncovered titles are grouped as Other, mostly older games launched before Aug 22 — so the Other row is not a real genre and should be ignored in comparisons.</span>
+  </p>
+</main>
+
+<script src="data/meta.js"></script>
+<script src="data/genres.js"></script>
+<script src="data/catalog.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  const G = window.GENRES || [];
+  const M = window.META || {};
+  const total = (window.CATALOG || []).length;
+  let sortBy = 'plays', q = '';
+
+  const T = (en, zh) => I18N.t(en, zh);
+  const real = G.filter(g => g.name !== 'Other');
+
+  function renderHead() {
+    document.getElementById('metaTop').textContent = T('Updated ', '数据更新 ') + (M.updated || '—');
+    document.getElementById('sub').innerHTML =
+      '<b>' + real.length + '</b> ' + T('official genres', '个官方类型') + ' · ' +
+      T('identified ', '已识别 ') + real.reduce((s, g) => s + g.games, 0) + ' ' + T('titles', '款') +
+      ' · ' + T('genre coverage ', '类型覆盖 ') + (M.coverage_genre || 0) + '%';
+    document.getElementById('cov').textContent = M.coverage_genre || 0;
+    document.getElementById('other').textContent = (G.find(g => g.name === 'Other') || {}).games || 0;
+  }
+  renderHead();
+
+  const maxGames = Math.max(...G.map(g => g.games));
+
+  function render() {
+    let list = G.filter(g => !q || g.name.toLowerCase().includes(q));
+    list = [...list].sort((a, b) => (a.name === 'Other' ? 1 : b.name === 'Other' ? -1 : b[sortBy] - a[sortBy]));
+    document.getElementById('rows').innerHTML = list.map((g, i) => `
+      <tr${g.name === 'Other' ? ' style="opacity:.45"' : ''}>
+        <td class="num" style="color:var(--dim)">${i + 1}</td>
+        <td><span class="gname">${UI.genreLabel(g.name)}</span></td>
+        <td class="num">${g.games}</td>
+        <td><div class="bar"><i style="width:${(g.games / maxGames * 100).toFixed(0)}%"></i></div></td>
+        <td class="num">${g.name === 'Other' ? '—' : UI.fmtPlays(g.plays)}</td>
+        <td class="num ${g.ppd_8d > 0 && g.name !== 'Other' ? 'up' : ''}">${g.ppd_8d > 0 && g.name !== 'Other' ? '+' + UI.fmtPlays(g.ppd_8d) + T('/day', '/天') : '—'}</td>
+        <td class="num">${g.name === 'Other' ? '—' : UI.fmtPlays(g.top_plays)}</td>
+      </tr>`).join('') || ('<tr><td colspan="7" class="empty">' + T('No results.', '没有匹配结果') + '</td></tr>');
+  }
+
+  document.getElementById('sort').addEventListener('click', e => {
+    const b = e.target.closest('.tab'); if (!b) return;
+    sortBy = b.dataset.s;
+    document.querySelectorAll('#sort .tab').forEach(x => x.classList.toggle('active', x === b));
+    render();
+  });
+  UI.initSearch(v => { q = v; render(); });
+  render();
+  window.addEventListener('langchange', () => { renderHead(); render(); });
+})();
+</script>
+</body>
+</html>
