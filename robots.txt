@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /data.html
+Disallow: /weekly.html
+
+Sitemap: https://goviraltrend.com/sitemap.xml
