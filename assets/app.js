@@ -66,31 +66,34 @@
     return `<div class="ph">${ch}</div>`;
   };
 
-  const rankBadge = (g, m) => {
+  const rankBadge = (g, m, idx) => {
+    const pos = typeof idx === 'number' ? idx + 1 : g.rank;
+    const medal = pos === 1 ? ' gold' : pos === 2 ? ' silver' : pos === 3 ? ' bronze' : '';
+    const crown = pos === 1 ? '👑 ' : '';
     const d = m ? m.rank_delta : 0;
-    let arrow = '';
-    if (d > 0) arrow = `<span class="up">↑${d}</span>`;
-    else if (d < 0) arrow = `<span class="down">↓${Math.abs(d)}</span>`;
-    return `<span class="badge-rank"><span class="rk">#${g.rank}</span>${arrow}</span>`;
+    let deltaPill = '';
+    if (d > 0) deltaPill = `<span class="badge-delta-pill up">↗ ${d.toLocaleString('en-US')}</span>`;
+    else if (d < 0) deltaPill = `<span class="badge-delta-pill down">↘ ${Math.abs(d).toLocaleString('en-US')}</span>`;
+    return `<div class="badge-row-top"><span class="badge-rk-pill${medal}">${crown}#${g.rank}</span>${deltaPill}</div>`;
   };
 
-  const card = (g, key) => {
+  const card = (g, key, idx) => {
     const m = g.movers && g.movers[key];
-    const up = m && m.rank_delta > 0;
+    const up = m && m.rank_delta >= 0;
     const img = g.image
       ? `<img src="${g.image}" alt="" loading="lazy" onerror="this.style.display='none';this.parentNode.insertAdjacentHTML('afterbegin',this.dataset.ph)" data-ph="${encodeURIComponent(ph(g.name))}">`
       : ph(g.name);
     let moveHtml = '';
     if (m) {
       const cls = m.rank_delta >= 0 ? 'up' : 'down';
-      const arr = m.rank_delta >= 0 ? '↑' : '↓';
+      const arr = m.rank_delta >= 0 ? '↗' : '↘';
       const pct = m.pct !== null && g.plays >= 100000 && Math.abs(m.pct) >= 5 ? `<span class="pct">${fmtPct(m.pct)}</span>` : '';
-      moveHtml = `<span class="${cls}">${arr}${Math.abs(m.rank_delta)}</span>${pct}${spark(g.series, up)}`;
+      moveHtml = `<span class="mv-pill ${cls}">${arr} ${Math.abs(m.rank_delta).toLocaleString('en-US')}</span>${pct}${spark(g.series, up)}`;
     } else {
       moveHtml = `<span class="pct">${g.release_date || T('New', '新上架')}</span>`;
     }
     return `<a class="card" href="#" data-gid="${g.id}">
-      <div class="thumb">${img}${rankBadge(g, m)}<span class="badge-plays">${fmtPlays(g.plays)}</span></div>
+      <div class="thumb">${img}${rankBadge(g, m, idx)}<span class="badge-plays"><span class="play-tri">▶</span>${fmtPlays(g.plays)}</span></div>
       <div class="cname">${g.name}</div>
       <div class="cpub">${g.publisher && g.publisher !== 'Unknown' ? g.publisher : genreLabel(g.genre)}</div>
       <div class="cmove">${moveHtml}</div>
@@ -102,7 +105,7 @@
       el.innerHTML = '<div class="empty">' + T('No games match your filters.', '没有匹配的游戏') + '</div>';
       return;
     }
-    el.innerHTML = games.map((g) => card(g, key)).join('');
+    el.innerHTML = games.map((g, idx) => card(g, key, idx)).join('');
   };
 
   const setNav = () => {

@@ -69,6 +69,7 @@
 </main>
 
 <script src="data/meta.js"></script>
+<script src="data/reports_index.js"></script>
 <script src="data/momentum.js"></script>
 <script src="data/weekly.js"></script>
 <script src="assets/i18n.js"></script>
@@ -151,28 +152,30 @@
     };
   });
 
-  const R = weeklyItems.concat([
-    {
-      cat: 'sourcing',
-      cover: 'img/cover-sourcing.svg',
-      title: 'Platform New Releases: What to Port Next',
-      desc: 'Audited 199 recent CrazyGames & Poki launches for rating, vote velocity, HTML5 engine, and Playables overlap. Actionable P0/P1 shortlist.',
-      chips: ['199 audited', '8 P0/P1 picks', '4–8 wk window'],
-      date: '2026-12-06',
-      by: 'Playables Radar',
-      href: 'research/youtube-playables-sourcing-picks-2026-12-06.html',
-    },
-    {
-      cat: 'competitors',
-      cover: 'img/cover-competitors.svg',
-      title: 'Publisher Watch: This Week on Shorts',
-      desc: 'Weekly tracker across 34 competing Playables publishers — Shorts cadence, top-performing clips, and new catalog additions.',
-      chips: ['34 publishers', 'Shorts + Playables', 'Weekly'],
-      date: '2026-12-13',
-      by: 'Playables Radar',
-      href: 'research/youtube-playables-competitor-tracking-2026-12-13.html',
-    },
-  ]).concat(momentumItems);
+  const R = (window.REPORTS_INDEX && window.REPORTS_INDEX.length)
+    ? window.REPORTS_INDEX
+    : weeklyItems.concat([
+        {
+          cat: 'sourcing',
+          cover: 'img/cover-sourcing.svg',
+          title: 'Platform New Releases: What to Port Next',
+          desc: 'Audited 199 recent CrazyGames & Poki launches for rating, vote velocity, HTML5 engine, and Playables overlap. Actionable P0/P1 shortlist.',
+          chips: ['199 audited', '8 P0/P1 picks', '4–8 wk window'],
+          date: '2026-12-06',
+          by: 'Playables Radar',
+          href: 'research/youtube-playables-sourcing-picks-2026-12-06.html',
+        },
+        {
+          cat: 'competitors',
+          cover: 'img/cover-competitors.svg',
+          title: 'Publisher Watch: This Week on Shorts',
+          desc: 'Weekly tracker across 34 competing Playables publishers — Shorts cadence, top-performing clips, and new catalog additions.',
+          chips: ['34 publishers', 'Shorts + Playables', 'Weekly'],
+          date: '2026-12-13',
+          by: 'Playables Radar',
+          href: 'research/youtube-playables-competitor-tracking-2026-12-13.html',
+        },
+      ]).concat(momentumItems);
 
   let cat = 'all', query = '';
 

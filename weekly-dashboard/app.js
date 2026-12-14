@@ -1,0 +1,1622 @@
+(function () {
+  const STORAGE_DATA_KEY = "playables_weekly_custom_data_v1";
+  const STORAGE_ACTIONS_KEY = "playables_weekly_actions_done_v1";
+
+  let DATA = loadData();
+  const FULL = window.FULL_DETAILS || {};
+  const IMG_MAP = window.GAME_IMAGES || { games: {}, shorts: {} };
+  let charts = {};
+
+  function getGameImg(name, altName) {
+    const games = IMG_MAP.games || {};
+    if (!name && !altName) return "";
+    if (name && games[name]) return games[name];
+    if (altName && games[altName]) return games[altName];
+    const clean = (s) => String(s || "").trim().toLowerCase();
+    const n1 = clean(name);
+    const n2 = clean(altName);
+    for (const [k, v] of Object.entries(games)) {
+      const ck = clean(k);
+      if (n1 && (ck === n1 || ck.includes(n1) || n1.includes(ck))) return v;
+      if (n2 && (ck === n2 || ck.includes(n2) || n2.includes(ck))) return v;
+    }
+    return "";
+  }
+
+  function getShortImg(publisherText) {
+    const shorts = IMG_MAP.shorts || {};
+    const t = String(publisherText || "").toLowerCase();
+    for (const [k, v] of Object.entries(shorts)) {
+      if (t.includes(k.toLowerCase())) return v;
+    }
+    return "";
+  }
+
+  function renderThumbHtml(src, caption, cls = "game-thumb") {
+    if (!src) return "";
+    return `<img class="${cls}" src="${escHtml(src)}" alt="${escHtml(caption)}" loading="lazy" data-zoom-src="${escHtml(src)}" data-zoom-cap="${escHtml(caption)}" />`;
+  }
+
+  let portfolioState = { search: "", filter: "all", sortKey: "weeklyNew", sortDir: "desc" };
+  let compSubtab = "pubs";
+  let compSearch = "";
+  let top10Subtab = "long";
+  let top10Search = "";
+  let top10SelectedWeek = "2026-12-06";
+  let listingSubtab = "rejections";
+  let pickPriority = "all";
+  let candidateFilter = "all";
+  let candidateSearch = "";
+  let newGamesSearch = "";
+  let newGamesGenre = "all";
+  let newGamesScope = "weekOnly"; // 默认严格筛选：上一周(12/07-12/13)上线 + 带「新」徽章
+
+  function isLaunchedInPeriod(launchStr) {
+    // Parse "2026年12月9日" or "2026-12-09" against DATA.meta.period ("2026-12-07（周一）— 2026-12-13（周日）")
+    const pDates = String((DATA.meta && DATA.meta.period) || "").match(/\d{4}-\d{2}-\d{2}/g);
+    if (!pDates || pDates.length < 2) return true;
+    const [startStr, endStr] = pDates;
+    let iso = "";
+    const mCn = String(launchStr || "").match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);
+    if (mCn) {
+      iso = `${mCn[1]}-${mCn[2].padStart(2, "0")}-${mCn[3].padStart(2, "0")}`;
+    } else {
+      const mIso = String(launchStr || "").match(/(\d{4}-\d{2}-\d{2})/);
+      if (mIso) iso = mIso[1];
+    }
+    if (!iso) return false;
+    return iso >= startStr && iso <= endStr;
+  }
+
+  const VIEW_TITLES = {
+    overview: "周报总览 · W50 Executive Summary (12-07 ~ 12-13)",
+    newgames: "新游追踪看板 · YouTube Playables · 2026-12-14",
+    portfolio: "我方业务周报 · 18 款全量明细与增长复盘",
+    competitors: "竞品与大盘 · 77 款全站新游 / 37 款池内新游 / 11 条 Shorts",
+    top10: "每周 TOP10 后效 · 50 款长窗口 / 64 款榜外真金 (1.15亿)",
+    listing: "上架 (Listing) 管线 · 8 在审 / 22 款轨迹 / 32 审时",
+    sourcing: "平台新热游选品 (12-14) · 5 款纯 HTML5 标的 & 26 款全表"
+  };
+
+  function loadData() {
+    try {
+      const saved = localStorage.getItem(STORAGE_DATA_KEY);
+      if (saved) return JSON.parse(saved);
+    } catch (e) {
+      console.warn("Failed to parse saved data:", e);
+    }
+    return window.WEEKLY_REPORT_DATA;
+  }
+
+  function loadActionDoneMap() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_ACTIONS_KEY) || "{}");
+    } catch {
+      return {};
+    }
+  }
+
+  function saveActionDoneMap(map) {
+    try {
+      localStorage.setItem(STORAGE_ACTIONS_KEY, JSON.stringify(map));
+    } catch {}
+  }
+
+  function fmtNum(n) {
+    if (n === null || n === undefined || Number.isNaN(n)) return "—";
+    return Number(n).toLocaleString("zh-CN");
+  }
+
+  function fmtWan(n) {
+    if (n === null || n === undefined) return "—";
+    if (n >= 10000) return (n / 10000).toFixed(1) + "万";
+    return fmtNum(n);
+  }
+
+  function parseNumericStr(s) {
+    if (!s) return 0;
+    const cleaned = String(s).replace(/[^\d.]/g, "");
+    return cleaned ? parseFloat(cleaned) : 0;
+  }
+
+  function escHtml(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  function switchView(viewId) {
+    document.querySelectorAll(".view-section").forEach((sec) => {
+      sec.classList.toggle("active", sec.id === "view-" + viewId);
+    });
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.view === viewId);
+    });
+    document.getElementById("viewTitle").textContent = VIEW_TITLES[viewId] || "周报看板";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function destroyCharts() {
+    Object.values(charts).forEach((c) => c && typeof c.destroy === "function" && c.destroy());
+    charts = {};
+  }
+
+  // ---- Meta ----
+  function renderMeta() {
+    document.getElementById("weekLabelText").textContent = DATA.meta.weekLabel;
+    document.getElementById("dataNotesText").textContent = `${DATA.meta.period} · ${DATA.meta.dataNotes}`;
+    const link = document.getElementById("sourceUrlLink");
+    if (DATA.meta.sourceUrl) link.href = DATA.meta.sourceUrl;
+  }
+
+  // ---- VIEW 1: Overview ----
+  function renderOverview() {
+    const grid = document.getElementById("execKpiGrid");
+    grid.innerHTML = DATA.executiveKpis
+      .map(
+        (k) => `
+      <div class="kpi-card" data-jump="${k.tab}">
+        <div class="kpi-top">
+          <span class="kpi-label">${k.label}</span>
+          <span class="kpi-source">${k.source}</span>
+        </div>
+        <div class="kpi-value">${k.value}</div>
+        <div class="kpi-bottom">
+          <span class="delta-pill delta-${k.deltaType}">${k.delta}</span>
+          <span>${k.sub}</span>
+        </div>
+      </div>`
+      )
+      .join("");
+
+    grid.querySelectorAll(".kpi-card").forEach((card) => {
+      card.addEventListener("click", () => switchView(card.dataset.jump));
+    });
+
+    document.getElementById("winsList").innerHTML = DATA.executiveHighlights.wins
+      .map(
+        (w) => `
+      <div class="insight-item win">
+        <div class="insight-head">
+          <span class="insight-title">${w.title}</span>
+          <span class="tag tag-green">${w.tag}</span>
+        </div>
+        <div class="insight-body">${w.detail}</div>
+      </div>`
+      )
+      .join("");
+
+    document.getElementById("risksList").innerHTML = DATA.executiveHighlights.risks
+      .map(
+        (r) => `
+      <div class="insight-item risk-${r.severity}">
+        <div class="insight-head">
+          <span class="insight-title">${r.title}</span>
+          <span class="tag ${r.severity === "high" ? "tag-red" : "tag-amber"}">${r.tag}</span>
+        </div>
+        <div class="insight-body">${r.detail}</div>
+      </div>`
+      )
+      .join("");
+
+    renderActionItems();
+
+    if (typeof Chart !== "undefined") {
+      const dauData = DATA.portfolio.dailyDau;
+      const maxDau = Math.max(...dauData.map((d) => d.dau));
+      charts.dailyDau = new Chart(document.getElementById("chartDailyDau"), {
+        type: "bar",
+        data: {
+          labels: dauData.map((d) => `${d.date} (${d.label.replace(" (峰值)", "")})`),
+          datasets: [
+            {
+              label: "每日 DAU 合计",
+              data: dauData.map((d) => d.dau),
+              backgroundColor: dauData.map((d) => (d.dau === maxDau ? "#2563eb" : "#93c5fd")),
+              borderRadius: 6,
+              maxBarThickness: 46
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: (ctx) => ` DAU: ${fmtNum(ctx.raw)}` } }
+          },
+          scales: {
+            y: { beginAtZero: true, grid: { color: "#f1f5f9" }, ticks: { callback: (v) => (v / 10000).toFixed(0) + "万" } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+
+      const gamesSorted = [...DATA.portfolio.games].sort((a, b) => b.weeklyNew - a.weeklyNew);
+      const top5 = gamesSorted.slice(0, 5);
+      const othersSum = gamesSorted.slice(5).reduce((acc, g) => acc + g.weeklyNew, 0);
+      charts.contribution = new Chart(document.getElementById("chartContribution"), {
+        type: "doughnut",
+        data: {
+          labels: [...top5.map((g) => g.name), "其余 10 款合计"],
+          datasets: [
+            {
+              data: [...top5.map((g) => g.weeklyNew), othersSum],
+              backgroundColor: ["#2563eb", "#7c3aed", "#059669", "#f59e0b", "#0ea5e9", "#cbd5e1"],
+              borderWidth: 2,
+              borderColor: "#ffffff"
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "62%",
+          plugins: {
+            legend: { position: "right", labels: { boxWidth: 11, font: { size: 11.5 } } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                  return ` ${fmtNum(ctx.raw)} (${((ctx.raw / total) * 100).toFixed(1)}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+  }
+
+  function renderActionItems() {
+    const doneMap = loadActionDoneMap();
+    const list = document.getElementById("actionList");
+    const items = DATA.actionItems;
+    const doneCount = items.filter((i) => doneMap[i.id]).length;
+    document.getElementById("actionProgressTag").textContent = `${doneCount} / ${items.length} 已完成`;
+
+    list.innerHTML = items
+      .map((item) => {
+        const isDone = !!doneMap[item.id];
+        const pClass = item.priority === "P0" ? "tag-red" : item.priority === "P1" ? "tag-amber" : "tag-blue";
+        return `
+        <div class="action-row ${isDone ? "done" : ""}">
+          <input type="checkbox" class="action-check" data-aid="${item.id}" ${isDone ? "checked" : ""} />
+          <span class="tag ${pClass}">${item.priority}</span>
+          <span class="tag tag-slate">${item.owner}</span>
+          <span class="action-text">${item.title}</span>
+          <span class="kpi-source">${item.source}</span>
+        </div>`;
+      })
+      .join("");
+
+    list.querySelectorAll(".action-check").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const map = loadActionDoneMap();
+        map[cb.dataset.aid] = cb.checked;
+        saveActionDoneMap(map);
+        renderActionItems();
+      });
+    });
+  }
+
+  // ---- VIEW 1.5: Dedicated New Games Tracking Dashboard (2026-12-06) ----
+  function renderNewGames() {
+    const m = DATA.marketAndCompetitors.marketSnapshot;
+    const all81 = (FULL.landing && FULL.landing.weeklyNew81) || [];
+    const cross10 = (FULL.landing && FULL.landing.crossPlatform10) || [];
+
+    // 6 KPI cards matching original 新游追踪看板
+    const netDelta = m.weeklyAdded - m.weeklyRemoved;
+    const netLabel = `净变化 ${netDelta >= 0 ? "+" : ""}${netDelta} 款`;
+    document.getElementById("newGamesKpiGrid").innerHTML = [
+      { label: "全量游戏数", val: fmtNum(m.totalGames), badge: "Playables 全量", type: "neutral" },
+      { label: "新游累计 (8/22后·带新徽章)", val: fmtNum(m.newGamesSinceAug22) + " 款", badge: "持续追踪池", type: "neutral" },
+      { label: "本周新增", val: "+" + m.weeklyAdded, badge: `${DATA.meta.generatedAt} 快照`, type: "up" },
+      { label: "本周下架", val: "-" + m.weeklyRemoved, badge: netLabel, type: netDelta >= 0 ? "up" : "down" },
+      { label: "全榜最高", val: m.allTimeTop.plays, badge: `${m.allTimeTop.name} · ${m.allTimeTop.genre}`, type: "warn" },
+      { label: "新上线最高", val: m.newTop.plays, badge: `${m.newTop.name} · ${m.newTop.genre}`, type: "up" }
+    ]
+      .map(
+        (x) => `
+      <div class="kpi-card" style="cursor:default;">
+        <div class="kpi-label">${x.label}</div>
+        <div class="kpi-value">${x.val}</div>
+        <div class="kpi-bottom"><span class="delta-pill delta-${x.type}">${x.badge}</span></div>
+      </div>`
+      )
+      .join("");
+
+    // TOP 10 Visual Cover Cards (respects weekOnly vs allAdded scope)
+    const scopedGames = newGamesScope === "weekOnly" ? all81.filter((g) => isLaunchedInPeriod(g.launch)) : all81;
+    const scopeSub = document.getElementById("top10ScopeSub");
+    if (scopeSub) {
+      scopeSub.textContent =
+        newGamesScope === "weekOnly"
+          ? `严格口径：12/07–12/13 真实上线 + 左上角带「新」徽章（共 ${scopedGames.length} 款）· 按游玩流量排 TOP 10`
+          : `入库新增口径：2026-12-14 快照首次入名单 + 带「新」徽章（共 ${all81.length} 款，含延迟浮现老游）· TOP 10`;
+    }
+    const top10 = scopedGames.slice(0, 10);
+    document.getElementById("newGamesTop10Cards").innerHTML = top10
+      .map((g, i) => {
+        const img = getGameImg(g.game);
+        return `
+        <div class="top10-card">
+          <div class="top10-thumb-wrap">
+            ${img ? `<img src="${escHtml(img)}" alt="${escHtml(g.game)}" loading="lazy" data-zoom-src="${escHtml(img)}" data-zoom-cap="#${i + 1} ${escHtml(g.game)} (${escHtml(g.plays)})" />` : ""}
+            <span class="rank-badge ${i < 3 ? "top3" : ""}">#${i + 1}</span>
+            <span class="plays-badge">${escHtml(g.plays)}</span>
+          </div>
+          <div class="top10-card-body">
+            <div class="top10-card-title">${escHtml(g.game)}</div>
+            <div class="top10-card-meta">
+              <span class="tag tag-slate">${escHtml(g.genre)}</span>
+              <span>${escHtml(g.publisher || "—")}</span>
+            </div>
+            <div style="font-size:11px;color:var(--text-muted);">上线：${escHtml(g.launch)}</div>
+          </div>
+        </div>`;
+      })
+      .join("");
+
+    // Cross-platform 10 table + dynamic summary subtitle
+    const cSame = cross10.filter((g) => (g.matchStatus || "").includes("✓")).length;
+    const cFirst = cross10.filter((g) => (g.matchStatus || "").includes("★")).length;
+    const cNone = cross10.filter((g) => (g.matchStatus || "").includes("✗")).length;
+    const cUnv = cross10.length - cSame - cFirst - cNone;
+    const cExist = cSame + cFirst;
+    const cPct = cross10.length ? Math.round((cExist / cross10.length) * 100) : 0;
+    const crossSubEl = document.getElementById("newGamesCrossSub");
+    if (crossSubEl) {
+      crossSubEl.textContent = `✓有跨平台同款 ${cSame} 款 · ★自研自发 ${cFirst} 款 · ✗未见同款 ${cNone} 款 · ?疑似待核 ${cUnv} 款（已确认存在他平台 ${cExist} 款，占 ${cPct}%）`;
+    }
+    document.getElementById("newGamesCrossWrap").innerHTML = `
+      <table>
+        <thead><tr><th>#</th><th>游戏 / 发行商</th><th>类型</th><th class="num">Playables游玩</th><th>其他平台同款</th><th>他平台上线与检索说明</th><th>流量/热度</th></tr></thead>
+        <tbody>
+          ${cross10
+            .map(
+              (g) => `
+            <tr>
+              <td>${escHtml(g.rank)}</td>
+              <td><div class="game-cell-flex">${renderThumbHtml(getGameImg(g.game), g.game)}<div><div class="game-name">${escHtml(g.game)}</div><div class="game-en">${escHtml(g.publisher)}</div></div></div></td>
+              <td><span class="tag tag-slate">${escHtml(g.genre)}</span></td>
+              <td class="num">${escHtml(g.plays)}</td>
+              <td><span class="tag ${g.matchStatus.includes("✓") ? "tag-green" : g.matchStatus.includes("★") ? "tag-violet" : "tag-slate"}">${escHtml(g.matchStatus)}</span></td>
+              <td style="font-size:12px;max-width:300px;">${escHtml(g.otherLaunch).replace(/\n/g, "<br/>")}</td>
+              <td style="font-size:12px;">${escHtml(g.otherTraffic)}</td>
+            </tr>`
+            )
+            .join("")}
+        </tbody>
+      </table>`;
+
+    // Genre Doughnut Chart
+    if (typeof Chart !== "undefined") {
+      const genres = DATA.marketAndCompetitors.weeklyGenreDistribution;
+      charts.newGamesGenre = new Chart(document.getElementById("chartNewGamesGenre"), {
+        type: "doughnut",
+        data: {
+          labels: genres.map((g) => `${g.genre} (${g.count}款 · ${g.pct}%)`),
+          datasets: [
+            {
+              data: genres.map((g) => g.count),
+              backgroundColor: ["#2563eb", "#7c3aed", "#059669", "#f59e0b", "#0ea5e9", "#ec4899", "#64748b", "#cbd5e1"],
+              borderWidth: 2,
+              borderColor: "#ffffff"
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "56%",
+          plugins: { legend: { position: "bottom", labels: { boxWidth: 11, font: { size: 11.5 } } } }
+        }
+      });
+    }
+
+    // Genre filter pills for scoped new games list
+    const genreCounts = {};
+    scopedGames.forEach((g) => {
+      const k = g.genre || "其他";
+      genreCounts[k] = (genreCounts[k] || 0) + 1;
+    });
+    const sortedGenres = Object.entries(genreCounts).sort((a, b) => b[1] - a[1]);
+    const filterEl = document.getElementById("newGamesGenreFilter");
+    filterEl.innerHTML =
+      `<button class="pill-btn ${newGamesGenre === "all" ? "active" : ""}" data-ng="all">全部 (${scopedGames.length})</button>` +
+      sortedGenres
+        .map(([g, cnt]) => `<button class="pill-btn ${newGamesGenre === g ? "active" : ""}" data-ng="${escHtml(g)}">${escHtml(g)} (${cnt})</button>`)
+        .join("");
+
+    filterEl.querySelectorAll(".pill-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        newGamesGenre = b.dataset.ng;
+        filterEl.querySelectorAll(".pill-btn").forEach((x) => x.classList.toggle("active", x.dataset.ng === newGamesGenre));
+        renderNewGamesFullList();
+      });
+    });
+
+    renderNewGamesFullList();
+  }
+
+  function renderNewGamesFullList() {
+    const all81 = (FULL.landing && FULL.landing.weeklyNew81) || [];
+    const baseList = newGamesScope === "weekOnly" ? all81.filter((g) => isLaunchedInPeriod(g.launch)) : all81;
+    const q = newGamesSearch.trim().toLowerCase();
+    const list = baseList.filter((g) => {
+      if (newGamesGenre !== "all" && g.genre !== newGamesGenre) return false;
+      if (q && !((g.game || "").toLowerCase().includes(q) || (g.publisher || "").toLowerCase().includes(q))) return false;
+      return true;
+    });
+    document.getElementById("newGamesListCount").textContent = `显示 ${list.length} / ${baseList.length} 款`;
+    document.getElementById("newGamesFullListWrap").innerHTML = `
+      <table>
+        <thead><tr><th>#</th><th>游戏名称 (含封面)</th><th>类型</th><th class="num">游玩次数</th><th>上线时间</th><th>入名单周次</th><th>发行 / 研发</th></tr></thead>
+        <tbody>
+          ${list
+            .map((g) => {
+              const isUs = (g.publisher || "").includes("FutureBright");
+              return `
+              <tr class="${isUs ? "highlight-us" : ""}">
+                <td>${escHtml(g.rank)}</td>
+                <td><div class="game-cell-flex">${renderThumbHtml(getGameImg(g.game), g.game)}<div><strong>${escHtml(g.game)}</strong> ${isUs ? '<span class="tag tag-blue">我方</span>' : ""}</div></div></td>
+                <td><span class="tag tag-slate">${escHtml(g.genre)}</span></td>
+                <td class="num"><strong>${escHtml(g.plays)}</strong></td>
+                <td>${escHtml(g.launch)}</td>
+                <td>${escHtml(g.week)}</td>
+                <td>${escHtml(g.publisher)}</td>
+              </tr>`;
+            })
+            .join("")}
+        </tbody>
+      </table>`;
+  }
+
+  // ---- VIEW 2: Portfolio ----
+  function renderPortfolio() {
+    if (typeof Chart !== "undefined") {
+      const top8 = [...DATA.portfolio.games].sort((a, b) => b.avgDau - a.avgDau).slice(0, 8);
+      charts.gameDau = new Chart(document.getElementById("chartGameDau"), {
+        type: "bar",
+        data: {
+          labels: top8.map((g) => g.name),
+          datasets: [
+            {
+              label: "日均 DAU",
+              data: top8.map((g) => g.avgDau),
+              backgroundColor: top8.map((g) => (g.crashRate > 2.5 ? "#e11d48" : "#2563eb")),
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: (ctx) => ` 日均 DAU: ${fmtNum(ctx.raw)}` } }
+          },
+          scales: {
+            x: { grid: { color: "#f1f5f9" }, ticks: { callback: (v) => (v / 10000).toFixed(0) + "万" } },
+            y: { grid: { display: false } }
+          }
+        }
+      });
+
+      const chef = DATA.portfolio.chefSeries;
+      charts.chefCurve = new Chart(document.getElementById("chartChefCurve"), {
+        type: "bar",
+        data: {
+          labels: chef.map((c) => `${c.name} (峰值${c.peakDay})`),
+          datasets: [
+            { label: "D1 试量", data: chef.map((c) => c.d1), backgroundColor: "#93c5fd", borderRadius: 4 },
+            { label: "第二波峰值", data: chef.map((c) => c.peak), backgroundColor: "#2563eb", borderRadius: 4 },
+            { label: "末3日均留存", data: chef.map((c) => c.last3Avg), backgroundColor: "#10b981", borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "top", labels: { boxWidth: 12, font: { size: 11.5 } } },
+            tooltip: { callbacks: { label: (ctx) => ` ${ctx.dataset.label}: ${fmtNum(ctx.raw)}` } }
+          },
+          scales: {
+            y: { type: "logarithmic", grid: { color: "#f1f5f9" }, ticks: { callback: (v) => (v >= 10000 ? v / 10000 + "万" : v) } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    renderPortfolioTable();
+    renderDailyMatrix();
+    renderChefDetails();
+
+    document.getElementById("verifiedRules").innerHTML = DATA.portfolio.mechanismInsights.verified
+      .map((t, i) => `<div class="insight-item win"><div class="insight-body"><strong>${i + 1}.</strong> ${t}</div></div>`)
+      .join("");
+
+    document.getElementById("refutedRules").innerHTML = DATA.portfolio.mechanismInsights.refuted
+      .map((t, i) => `<div class="insight-item"><div class="insight-body"><strong>${i + 1}.</strong> ${t}</div></div>`)
+      .join("");
+  }
+
+  function renderPortfolioTable() {
+    const tbody = document.getElementById("portfolioTableBody");
+    const extraList = (FULL.weekly && FULL.weekly.gamesFull15) || [];
+    const q = portfolioState.search.trim().toLowerCase();
+
+    let list = DATA.portfolio.games.map((g) => {
+      const match = extraList.find((e) => e.game && (e.game.includes(g.name) || e.game.includes(g.en)));
+      return {
+        ...g,
+        weekGrowth: match ? match.weekGrowth : "—",
+        lastWeekNew: match ? match.lastWeekNew : "—"
+      };
+    });
+
+    list = list.filter((g) => {
+      if (q && !(g.name.toLowerCase().includes(q) || g.en.toLowerCase().includes(q))) return false;
+      if (portfolioState.filter === "new") return g.tag === "本周新游";
+      if (portfolioState.filter === "crash") return g.crashRate > 2.5;
+      if (portfolioState.filter === "drop") return g.wowPct !== null && g.wowPct < 0;
+      return true;
+    });
+
+    const { sortKey, sortDir } = portfolioState;
+    list.sort((a, b) => {
+      const av = a[sortKey] ?? -999999;
+      const bv = b[sortKey] ?? -999999;
+      return sortDir === "asc" ? av - bv : bv - av;
+    });
+
+    tbody.innerHTML = list
+      .map((g) => {
+        const wowHtml =
+          g.wowPct === null
+            ? `<span class="tag tag-violet">新游</span>`
+            : `<span class="delta-pill ${g.wowPct >= 0 ? "delta-up" : "delta-down"}">${g.wowPct >= 0 ? "+" : ""}${g.wowPct.toFixed(1)}%</span>`;
+        const crashClass = g.crashRate === null || g.crashRate === undefined ? "tag-slate" : g.crashRate >= 4 ? "tag-red" : g.crashRate >= 2.5 ? "tag-amber" : "tag-slate";
+        const crashText = g.crashRate === null || g.crashRate === undefined ? "—" : g.crashRate.toFixed(2) + "%";
+        const peakHtml = g.peakDau !== null && g.peakDau !== undefined ? `${fmtNum(g.peakDau)} ${g.peakDate ? `<span style="font-size:10.5px;color:var(--text-muted);font-weight:400;">(${g.peakDate})</span>` : ""}` : "—";
+        const imgSrc = getGameImg(g.name, g.en);
+        return `
+        <tr>
+          <td>
+            <div class="game-cell-flex">
+              ${renderThumbHtml(imgSrc, g.name)}
+              <div>
+                <div class="game-name">${g.name}</div>
+                <div class="game-en">${g.en}</div>
+              </div>
+            </div>
+          </td>
+          <td>${g.launch}</td>
+          <td class="num">${fmtNum(g.totalPlays)}</td>
+          <td class="num">${fmtNum(g.weeklyNew)}</td>
+          <td class="num">${g.weekGrowth}</td>
+          <td class="num">${g.sharePct.toFixed(1)}%</td>
+          <td class="num">${g.lastWeekNew}</td>
+          <td class="num">${wowHtml}</td>
+          <td class="num">${fmtNum(g.avgDau)}</td>
+          <td class="num">${peakHtml}</td>
+          <td class="num">${g.hours !== null ? fmtNum(g.hours) : "—"}</td>
+          <td class="num">${g.avgMin !== null ? g.avgMin.toFixed(2) + "m" : "—"}</td>
+          <td class="num">${g.sessions !== null && g.sessions !== undefined ? g.sessions.toFixed(2) : "—"}</td>
+          <td class="num"><span class="tag ${crashClass}">${crashText}</span></td>
+        </tr>`;
+      })
+      .join("");
+  }
+
+  function renderDailyMatrix() {
+    const wrap = document.getElementById("dailyMatrixWrap");
+    const headers = (FULL.weekly && FULL.weekly.dailyHeaders) || ["游戏", "11-30", "12-01", "12-02", "12-03", "12-04", "12-05"];
+    const rows = (FULL.weekly && FULL.weekly.dailyMatrix15) || [];
+    if (!rows.length) {
+      wrap.innerHTML = `<div style="padding:14px;color:var(--text-muted);">暂无每日矩阵数据</div>`;
+      return;
+    }
+
+    wrap.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            ${headers.map((h, idx) => `<th class="${idx > 0 ? "num" : ""}">${escHtml(h)}</th>`).join("")}
+          </tr>
+        </thead>
+        <tbody>
+          ${rows
+            .map((r) => {
+              const vals = r.days.map((d) => parseNumericStr(d.dau));
+              const maxV = Math.max(...vals, 1);
+              return `
+              <tr>
+                <td><strong>${escHtml(r.game)}</strong></td>
+                ${r.days
+                  .map((d, idx) => {
+                    const ratio = vals[idx] / maxV;
+                    const bg = vals[idx] > 0 ? `rgba(37, 99, 235, ${(0.04 + ratio * 0.22).toFixed(2)})` : "transparent";
+                    return `
+                    <td class="heat-cell" style="background:${bg};">
+                      <div class="heat-dau">${escHtml(d.dau || "—")}</div>
+                      <div class="heat-plays">${d.plays ? escHtml(d.plays) + " plays" : ""}</div>
+                    </td>`;
+                  })
+                  .join("")}
+              </tr>`;
+            })
+            .join("")}
+        </tbody>
+      </table>`;
+  }
+
+  function renderChefDetails() {
+    const wrap = document.getElementById("chefTableWrap");
+    const rows = (FULL.weekly && FULL.weekly.chefTable) || [];
+    if (!rows.length) return;
+    const head = rows[0];
+    const body = rows.slice(1);
+    wrap.innerHTML = `
+      <table>
+        <thead><tr>${head.map((h, i) => `<th class="${i > 0 ? "num" : ""}">${escHtml(h)}</th>`).join("")}</tr></thead>
+        <tbody>
+          ${body.map((r) => `<tr>${r.map((c, i) => `<td class="${i > 0 ? "num" : ""}">${escHtml(c)}</td>`).join("")}</tr>`).join("")}
+        </tbody>
+      </table>`;
+  }
+
+  // ---- VIEW 3: Competitors & Market ----
+  function renderCompetitors() {
+    const m = DATA.marketAndCompetitors.marketSnapshot;
+    const c = DATA.marketAndCompetitors.summaryKpis;
+
+    document.getElementById("marketKpiGrid").innerHTML = [
+      { label: "Playables 全量游戏", val: fmtNum(m.totalGames), badge: `新游累计 ${fmtNum(m.newGamesSinceAug22)}`, type: "neutral" },
+      { label: "本周全站新增 / 下架", val: `+${m.weeklyAdded} / -${m.weeklyRemoved}`, badge: "净变化 -64 款", type: "warn" },
+      { label: "34家追踪池在架合计", val: fmtNum(c.poolLiveGames), badge: `本周池内上新 +${c.poolWeeklyAdded}`, type: "up" },
+      { label: "本周竞品 Shorts", val: `${c.totalShorts} 条`, badge: `总播放 ${c.totalShortsViews}`, type: "neutral" }
+    ]
+      .map(
+        (x) => `
+      <div class="kpi-card" style="cursor:default;">
+        <div class="kpi-label">${x.label}</div>
+        <div class="kpi-value">${x.val}</div>
+        <div class="kpi-bottom"><span class="delta-pill delta-${x.type}">${x.badge}</span></div>
+      </div>`
+      )
+      .join("");
+
+    const pubs = DATA.marketAndCompetitors.publishers;
+    if (typeof Chart !== "undefined") {
+      const topPubs = pubs.filter((p) => p.liveGames > 0 || p.isUs).slice(0, 12);
+      charts.competitors = new Chart(document.getElementById("chartCompetitors"), {
+        type: "bar",
+        data: {
+          labels: topPubs.map((p) => p.name),
+          datasets: [
+            { label: "在架游戏数", data: topPubs.map((p) => p.liveGames), backgroundColor: topPubs.map((p) => (p.isUs ? "#2563eb" : "#94a3b8")), borderRadius: 4 },
+            { label: "本周新上架", data: topPubs.map((p) => p.weeklyNew), backgroundColor: "#f59e0b", borderRadius: 4 }
+          ]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "top" } },
+          scales: { x: { grid: { color: "#f1f5f9" } }, y: { grid: { display: false } } }
+        }
+      });
+
+      const genres = DATA.marketAndCompetitors.weeklyGenreDistribution;
+      charts.genreDist = new Chart(document.getElementById("chartGenreDist"), {
+        type: "doughnut",
+        data: {
+          labels: genres.map((g) => `${g.genre} (${g.count}款)`),
+          datasets: [
+            {
+              data: genres.map((g) => g.count),
+              backgroundColor: ["#2563eb", "#7c3aed", "#059669", "#f59e0b", "#0ea5e9", "#ec4899", "#64748b", "#cbd5e1"],
+              borderWidth: 2,
+              borderColor: "#ffffff"
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "58%",
+          plugins: { legend: { position: "right", labels: { boxWidth: 11, font: { size: 11.5 } } } }
+        }
+      });
+    }
+
+    renderCompSubtab();
+  }
+
+  function renderCompSubtab() {
+    const box = document.getElementById("compSubtabContent");
+    const searchBar = document.getElementById("compSearchBar");
+    const countEl = document.getElementById("compTabCount");
+    const hintEl = document.getElementById("compFilterHint");
+    const q = compSearch.trim().toLowerCase();
+
+    if (compSubtab === "pubs") {
+      searchBar.style.display = "none";
+      const pubs = DATA.marketAndCompetitors.publishers;
+      const og = (FULL.competitor && FULL.competitor.otherGroups) || {};
+      countEl.textContent = `${pubs.length} 家活跃 + 5 家新增池`;
+      box.innerHTML = `
+        <div class="table-wrap" style="margin-bottom:16px;">
+          <table>
+            <thead>
+              <tr>
+                <th>发行商</th><th class="num">在架游戏</th><th class="num">本周新增</th>
+                <th class="num">本周 Shorts</th><th class="num">Shorts 总播放</th><th class="num">单条最高</th><th>最近发布 / 备注</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${pubs
+                .map(
+                  (p) => `
+                <tr class="${p.isUs ? "highlight-us" : ""}">
+                  <td><strong>${p.name}</strong> ${p.isUs ? '<span class="tag tag-blue">我方</span>' : ""}</td>
+                  <td class="num">${p.liveGames ? fmtNum(p.liveGames) : "—"}</td>
+                  <td class="num">${p.weeklyNew > 0 ? `<span class="tag tag-green">+${p.weeklyNew}</span>` : "0"}</td>
+                  <td class="num">${p.shortsLabel}</td>
+                  <td class="num">${p.views ? fmtWan(p.views) : "—"}</td>
+                  <td class="num">${p.maxView ? fmtWan(p.maxView) : "—"}</td>
+                  <td style="font-size:12px;color:var(--text-secondary);">${p.latestShort} · ${p.bestShortTitle}</td>
+                </tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>
+        <div class="muted-box" style="margin-bottom:16px;">
+          ${og.unverifiedChannels ? `<div>${escHtml(og.unverifiedChannels)}</div>` : ""}
+          ${og.noUpdatesThisWeek ? `<div>${escHtml(og.noUpdatesThisWeek)}</div>` : ""}
+          ${og.rssEmpty ? `<div>${escHtml(og.rssEmpty)}</div>` : ""}
+        </div>
+        <div style="font-size:13.5px;font-weight:700;margin-bottom:8px;">🆕 01b 新增追踪池 (由榜外真金反查补入 5 家)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>发行商</th><th class="num">库内 / 在架</th><th>最高爆款</th><th>发行风格</th></tr></thead>
+            <tbody>
+              ${DATA.marketAndCompetitors.newWatchlistPool
+                .map(
+                  (w) => `
+                <tr>
+                  <td><strong>${w.name}</strong></td>
+                  <td class="num">${w.inLib} / ${w.live}</td>
+                  <td>${w.topGame}</td>
+                  <td style="font-size:12px;color:var(--text-secondary);">${w.style}</td>
+                </tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>`;
+    } else if (compSubtab === "shorts") {
+      searchBar.style.display = "none";
+      const shorts = (FULL.competitor && FULL.competitor.bestShorts12) || [];
+      countEl.textContent = `共 ${shorts.length} 家最佳 Shorts`;
+      box.innerHTML = `
+        <div class="shorts-grid">
+          ${shorts
+            .map((s) => {
+              const sImg = getShortImg(s.publisher);
+              return `
+            <div class="short-card">
+              ${renderThumbHtml(sImg, s.publisher + " · " + s.title, "short-thumb")}
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <strong style="font-size:13px;">${escHtml(s.publisher)}</strong>
+                <span class="tag tag-blue">${escHtml(s.views)}</span>
+              </div>
+              <div class="short-title">${escHtml(s.title)}</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px;">
+                <span style="font-size:11.5px;color:var(--text-muted);">${escHtml(s.meta)}</span>
+                ${s.url ? `<a class="ext-link" href="${escHtml(s.url)}" target="_blank" rel="noopener">观看 ↗</a>` : ""}
+              </div>
+            </div>`;
+            })
+            .join("")}
+        </div>`;
+    } else if (compSubtab === "pool38") {
+      searchBar.style.display = "flex";
+      const all = (FULL.competitor && FULL.competitor.poolGames38) || [];
+      const list = all.filter(
+        (g) => !q || g.game.toLowerCase().includes(q) || g.publisher.toLowerCase().includes(q) || g.stat.toLowerCase().includes(q)
+      );
+      countEl.textContent = `显示 ${list.length} / ${all.length} 款`;
+      hintEl.textContent = "按游玩数排序 · 34家追踪池本周新上架";
+      box.innerHTML = `
+        <div class="table-wrap table-scroll-tall">
+          <table>
+            <thead><tr><th>#</th><th>游戏名称</th><th>类型</th><th class="num">游玩量</th><th>发行商</th><th>上架日期</th></tr></thead>
+            <tbody>
+              ${list
+                .map((g, idx) => {
+                  const isUs = g.publisher.includes("FutureBright");
+                  const gImg = getGameImg(g.game);
+                  const m = String(g.stat || "").match(/^([^\d<—]+?)\s*([<\d.,]+万?.*?)?(?:游玩)?$/);
+                  const genre = m && m[1] ? m[1].trim() : "—";
+                  const plays = m && m[2] ? m[2].replace(/游玩$/, "").trim() : String(g.stat || "—");
+                  return `
+                  <tr class="${isUs ? "highlight-us" : ""}">
+                    <td>${idx + 1}</td>
+                    <td><div class="game-cell-flex">${renderThumbHtml(gImg, g.game)}<div><strong>${escHtml(g.game)}</strong> ${isUs ? '<span class="tag tag-blue">我方</span>' : ""}</div></div></td>
+                    <td><span class="tag tag-slate">${escHtml(genre)}</span></td>
+                    <td class="num"><strong>${escHtml(plays)}</strong></td>
+                    <td>${escHtml(g.publisher)}</td>
+                    <td>${escHtml(g.date)}</td>
+                  </tr>`;
+                })
+                .join("")}
+            </tbody>
+          </table>
+        </div>`;
+    } else if (compSubtab === "market81") {
+      searchBar.style.display = "flex";
+      const all = (FULL.landing && FULL.landing.weeklyNew81) || [];
+      const list = all.filter(
+        (g) => !q || g.game.toLowerCase().includes(q) || g.publisher.toLowerCase().includes(q) || g.genre.toLowerCase().includes(q)
+      );
+      countEl.textContent = `显示 ${list.length} / ${all.length} 款`;
+      hintEl.textContent = "Playables 全站 2026-12-06 快照本周全部新游清单";
+      box.innerHTML = `
+        <div class="table-wrap table-scroll-tall">
+          <table>
+            <thead><tr><th>#</th><th>游戏名称</th><th>类型</th><th class="num">游玩次数</th><th>上线时间</th><th>入名单周次</th><th>发行/研发</th></tr></thead>
+            <tbody>
+              ${list
+                .map((g) => {
+                  const isUs = (g.publisher || "").includes("FutureBright");
+                  const gImg = getGameImg(g.game);
+                  return `
+                  <tr class="${isUs ? "highlight-us" : ""}">
+                    <td>${escHtml(g.rank)}</td>
+                    <td><div class="game-cell-flex">${renderThumbHtml(gImg, g.game)}<div><strong>${escHtml(g.game)}</strong> ${isUs ? '<span class="tag tag-blue">我方</span>' : ""}</div></div></td>
+                    <td><span class="tag tag-slate">${escHtml(g.genre)}</span></td>
+                    <td class="num">${escHtml(g.plays)}</td>
+                    <td>${escHtml(g.launch)}</td>
+                    <td>${escHtml(g.week)}</td>
+                    <td>${escHtml(g.publisher)}</td>
+                  </tr>`;
+                })
+                .join("")}
+            </tbody>
+          </table>
+        </div>`;
+    } else if (compSubtab === "cross10") {
+      searchBar.style.display = "none";
+      const list = (FULL.landing && FULL.landing.crossPlatform10) || [];
+      countEl.textContent = `共 ${list.length} 款跨平台核查`;
+      box.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>游戏 / 发行商</th><th>类型</th><th class="num">Playables游玩</th><th>其他平台同款</th><th>他平台上线与检索说明</th><th>平台流量/热度</th></tr></thead>
+            <tbody>
+              ${list
+                .map(
+                  (g) => `
+                <tr>
+                  <td>${escHtml(g.rank)}</td>
+                  <td><div class="game-cell-flex">${renderThumbHtml(getGameImg(g.game), g.game)}<div><div class="game-name">${escHtml(g.game)}</div><div class="game-en">${escHtml(g.publisher)}</div></div></div></td>
+                  <td><span class="tag tag-slate">${escHtml(g.genre)}</span></td>
+                  <td class="num">${escHtml(g.plays)}</td>
+                  <td><span class="tag ${g.matchStatus.includes("✓") ? "tag-green" : g.matchStatus.includes("★") ? "tag-violet" : "tag-slate"}">${escHtml(g.matchStatus)}</span></td>
+                  <td style="font-size:12px;max-width:340px;">${escHtml(g.otherLaunch).replace(/\n/g, "<br/>")}</td>
+                  <td style="font-size:12px;">${escHtml(g.otherTraffic)}</td>
+                </tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>`;
+    }
+  }
+
+  // ---- VIEW 4: TOP10 Tracker ----
+  function renderTop10() {
+    const t = DATA.top10Tracker;
+    document.getElementById("top10KpiGrid").innerHTML = [
+      { label: "近6期进榜去重款数", val: t.kpis.totalEntered, badge: `仍在架 ${t.kpis.stillLive} (下架率 ${t.kpis.removalRate})`, type: "neutral" },
+      { label: "累计增量王", val: "413万", badge: "ASMR清洁大师 (×138.7)", type: "up" },
+      { label: "日均增速王", val: "27.5万/天", badge: "快去厕所！ (×56.0)", type: "up" },
+      { label: "榜外真金 (漏网 50万+)", val: `${t.kpis.hiddenGemsCount} 款`, badge: `合计 ${t.kpis.hiddenGemsTotalPlays} · 占爆款61%`, type: "warn" }
+    ]
+      .map(
+        (x) => `
+      <div class="kpi-card" style="cursor:default;">
+        <div class="kpi-label">${x.label}</div>
+        <div class="kpi-value">${x.val}</div>
+        <div class="kpi-bottom"><span class="delta-pill delta-${x.type}">${x.badge}</span></div>
+      </div>`
+      )
+      .join("");
+
+    if (typeof Chart !== "undefined") {
+      charts.top10Speed = new Chart(document.getElementById("chartTop10Speed"), {
+        type: "bar",
+        data: {
+          labels: t.longWindowTop.map((g) => g.name),
+          datasets: [
+            {
+              label: "日均增量 (万/天)",
+              data: t.longWindowTop.map((g) => g.dailyAvg),
+              backgroundColor: t.longWindowTop.map((g) => (g.isUs ? "#2563eb" : g.status.includes("下架") ? "#e11d48" : "#10b981")),
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx) => ` 日均增量: ${ctx.raw} 万/天` } } },
+          scales: { x: { grid: { color: "#f1f5f9" }, ticks: { callback: (v) => v + "万" } }, y: { grid: { display: false } } }
+        }
+      });
+
+      charts.blindspot = new Chart(document.getElementById("chartBlindspot"), {
+        type: "doughnut",
+        data: {
+          labels: ["进入周 TOP10 (28款 · 39%)", "榜外真金漏网 (44款 · 61%)"],
+          datasets: [{ data: [t.kpis.top10CoveredOver500k, t.kpis.hiddenGemsCount], backgroundColor: ["#2563eb", "#f59e0b"], borderWidth: 2, borderColor: "#ffffff" }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, cutout: "60%", plugins: { legend: { position: "bottom" } } }
+      });
+    }
+
+    // Build Week Picker buttons for history subtab
+    const histObj = (FULL.top10 && FULL.top10.weeklyHistory6) || {};
+    const weeks = Object.keys(histObj).sort().reverse();
+    if (weeks.length && !histObj[top10SelectedWeek]) top10SelectedWeek = weeks[0];
+    const picker = document.getElementById("top10WeekPicker");
+    picker.innerHTML = weeks
+      .map((w) => `<button class="pill-btn ${w === top10SelectedWeek ? "active" : ""}" data-wk="${w}">${w}</button>`)
+      .join("");
+    picker.querySelectorAll(".pill-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        top10SelectedWeek = b.dataset.wk;
+        picker.querySelectorAll(".pill-btn").forEach((x) => x.classList.toggle("active", x.dataset.wk === top10SelectedWeek));
+        renderTop10Subtab();
+      });
+    });
+
+    renderTop10Subtab();
+
+    document.getElementById("top10Observations").innerHTML = t.observations
+      .map((obs, i) => `<div class="insight-item"><div class="insight-body"><strong>观察 ${i + 1}：</strong>${obs}</div></div>`)
+      .join("");
+  }
+
+  function renderTop10Subtab() {
+    const container = document.getElementById("top10TableContainer");
+    const countEl = document.getElementById("top10RowCount");
+    const picker = document.getElementById("top10WeekPicker");
+    const q = top10Search.trim().toLowerCase();
+
+    picker.style.display = top10Subtab === "history" ? "flex" : "none";
+
+    if (top10Subtab === "long") {
+      const all = (FULL.top10 && FULL.top10.longWindow50) || [];
+      const list = all.filter(
+        (g) => !q || g.game.toLowerCase().includes(q) || g.publisher.toLowerCase().includes(q) || g.genre.toLowerCase().includes(q)
+      );
+      countEl.textContent = `显示 ${list.length} / ${all.length} 款`;
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>期次</th><th>游戏 / 发行商</th><th>类型</th>
+              <th class="num">当时</th><th class="num">现在(12-06)</th><th class="num">增量</th><th class="num">倍数</th>
+              <th>窗口</th><th class="num">日均增量</th><th>全站排名 / 状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list
+              .map((g, idx) => {
+                const isUs = (g.publisher || "").includes("FutureBright");
+                return `
+                <tr class="${isUs ? "highlight-us" : ""}">
+                  <td>${idx + 1}</td>
+                  <td>${escHtml(g.week)}</td>
+                  <td><div class="game-name">${escHtml(g.game)} ${isUs ? '<span class="tag tag-blue">我方</span>' : ""}</div><div class="game-en">${escHtml(g.publisher)}</div></td>
+                  <td><span class="tag tag-slate">${escHtml(g.genre)}</span></td>
+                  <td class="num">${escHtml(g.initial)}</td>
+                  <td class="num">${escHtml(g.current)}</td>
+                  <td class="num">${escHtml(g.delta)}</td>
+                  <td class="num"><span class="tag tag-green">${escHtml(g.mult)}</span></td>
+                  <td>${escHtml(g.window)}</td>
+                  <td class="num"><strong>${escHtml(g.dailyAvg)}</strong></td>
+                  <td><span class="tag ${g.status === "在架" ? "tag-green" : "tag-red"}">${escHtml(g.siteRank)} · ${escHtml(g.status)}</span></td>
+                </tr>`;
+              })
+              .join("")}
+          </tbody>
+        </table>`;
+    } else if (top10Subtab === "gems") {
+      const all = (FULL.top10 && FULL.top10.hiddenGems44) || [];
+      const list = all.filter(
+        (g) => !q || g.game.toLowerCase().includes(q) || g.publisher.toLowerCase().includes(q) || g.genre.toLowerCase().includes(q)
+      );
+      countEl.textContent = `显示 ${list.length} / ${all.length} 款`;
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr><th>#</th><th>榜外真金游戏 (从未进周TOP10)</th><th class="num">累计游玩</th><th class="num">日均起量</th><th>类型</th><th>上线</th><th>在架天数</th><th>发行方</th></tr>
+          </thead>
+          <tbody>
+            ${list
+              .map((g) => {
+                const isUs = (g.publisher || "").includes("FutureBright");
+                return `
+                <tr class="${isUs ? "highlight-us" : ""}">
+                  <td>${escHtml(g.rank)}</td>
+                  <td><strong>${escHtml(g.game)}</strong> ${isUs ? '<span class="tag tag-blue">我方</span>' : ""}</td>
+                  <td class="num"><strong>${escHtml(g.plays)}</strong></td>
+                  <td class="num"><span class="tag tag-amber">${escHtml(g.dailyAvg)}</span></td>
+                  <td><span class="tag tag-slate">${escHtml(g.genre)}</span></td>
+                  <td>${escHtml(g.launch)}</td>
+                  <td>${escHtml(g.liveDays)}</td>
+                  <td>${escHtml(g.publisher)}</td>
+                </tr>`;
+              })
+              .join("")}
+          </tbody>
+        </table>`;
+    } else if (top10Subtab === "history") {
+      const histObj = (FULL.top10 && FULL.top10.weeklyHistory6) || {};
+      const all = histObj[top10SelectedWeek] || [];
+      const list = all.filter(
+        (g) => !q || g.game.toLowerCase().includes(q) || g.publisher.toLowerCase().includes(q) || g.genre.toLowerCase().includes(q)
+      );
+      countEl.textContent = `${top10SelectedWeek} 期 · ${list.length} 款`;
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr><th>#</th><th>游戏 / 发行商</th><th>类型</th><th class="num">当时</th><th class="num">现在(12-06)</th><th class="num">增量</th><th class="num">倍数</th><th>窗口</th><th class="num">日均增量</th><th>排名 / 状态</th></tr>
+          </thead>
+          <tbody>
+            ${list
+              .map((g) => {
+                const isUs = (g.publisher || "").includes("FutureBright");
+                return `
+                <tr class="${isUs ? "highlight-us" : ""}">
+                  <td>${escHtml(g.rank)}</td>
+                  <td><div class="game-name">${escHtml(g.game)} ${isUs ? '<span class="tag tag-blue">我方</span>' : ""}</div><div class="game-en">${escHtml(g.publisher)}</div></td>
+                  <td><span class="tag tag-slate">${escHtml(g.genre)}</span></td>
+                  <td class="num">${escHtml(g.initial)}</td>
+                  <td class="num">${escHtml(g.current)}</td>
+                  <td class="num">${escHtml(g.delta)}</td>
+                  <td class="num"><span class="tag tag-green">${escHtml(g.mult)}</span></td>
+                  <td>${escHtml(g.window)}</td>
+                  <td class="num">${escHtml(g.dailyAvg)}</td>
+                  <td><span class="tag ${g.status === "在架" ? "tag-green" : "tag-red"}">${escHtml(g.siteRank)} · ${escHtml(g.status)}</span></td>
+                </tr>`;
+              })
+              .join("")}
+          </tbody>
+        </table>`;
+    } else {
+      const all = (FULL.top10 && FULL.top10.baseline10) || [];
+      const list = all.filter(
+        (g) => !q || g.game.toLowerCase().includes(q) || g.publisher.toLowerCase().includes(q) || g.genre.toLowerCase().includes(q)
+      );
+      countEl.textContent = `本期基线 ${list.length} 款`;
+      container.innerHTML = `
+        <table>
+          <thead><tr><th>#</th><th>本期新游 (12-06 基线)</th><th>发行商</th><th>类型</th><th class="num">当前游玩</th><th>全站排名 / 状态</th></tr></thead>
+          <tbody>
+            ${list
+              .map(
+                (g, i) => `
+              <tr>
+                <td>#${i + 1}</td>
+                <td><div class="game-cell-flex">${renderThumbHtml(getGameImg(g.game), g.game)}<strong>${escHtml(g.game)}</strong></div></td>
+                <td>${escHtml(g.publisher)}</td>
+                <td><span class="tag tag-slate">${escHtml(g.genre)}</span></td>
+                <td class="num">${escHtml(g.current)}</td>
+                <td><span class="tag tag-green">${escHtml(g.siteRank)} · ${escHtml(g.status)}</span></td>
+              </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>`;
+    }
+  }
+
+  // ---- VIEW 5: Listing Pipeline ----
+  function renderListing() {
+    const l = DATA.listing;
+    document.getElementById("listingKpiGrid").innerHTML = [
+      { label: "已上线游戏", val: `${l.liveCount} 款`, badge: `总追踪 ${l.totalGames} 款 / ${l.totalVersions} 版本`, type: "up" },
+      { label: "审核中版本", val: `${l.inReviewCount} 个`, badge: `${l.inReviewGames} 款游戏等待中 (4首版+4更新)`, type: "neutral" },
+      { label: "已驳回待重提", val: `${l.rejectedPendingCount} 款`, badge: "连续 12 天零驳回 · Coffee Bar 已重提", type: "up" },
+      { label: "净审核中位时长", val: `首${l.medianFirstReview}天 / 更${l.medianUpdateReview}天`, badge: `慢线统一按 ${l.slowLineDays} 天排期`, type: "warn" }
+    ]
+      .map(
+        (x) => `
+      <div class="kpi-card" style="cursor:default;">
+        <div class="kpi-label">${x.label}</div>
+        <div class="kpi-value">${x.val}</div>
+        <div class="kpi-bottom"><span class="delta-pill delta-${x.type}">${x.badge}</span></div>
+      </div>`
+      )
+      .join("");
+
+    document.getElementById("listingQueueList").innerHTML = l.queue
+      .map((item) => {
+        const pct = Math.min(100, Math.round((item.waited / l.slowLineDays) * 100));
+        const isSoon = item.status === "即将过审";
+        const barColor = isSoon ? "#10b981" : "#2563eb";
+        return `
+        <div style="border:1px solid var(--border);border-radius:10px;padding:11px 14px;background:#fcfdff;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <div>
+              <strong>${item.game}</strong>
+              <span class="tag ${item.version.includes("首版") ? "tag-violet" : "tag-blue"}" style="margin-left:6px;">${item.version}</span>
+              <span class="tag tag-slate" style="margin-left:4px;">${item.purpose}</span>
+            </div>
+            <span class="tag ${isSoon ? "tag-green" : "tag-slate"}">${item.status} · 预计 ${item.eta}</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${barColor};"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-muted);margin-top:5px;">
+            <span>提审：${item.submitted} · 已等 ${item.waited} 天 / 慢线 ${l.slowLineDays} 天</span>
+            <span>${item.bucket}</span>
+          </div>
+        </div>`;
+      })
+      .join("");
+
+    document.getElementById("recentLaunchesList").innerHTML = l.recentLaunches
+      .map(
+        (g) => `
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.8px;padding:7px 10px;background:var(--emerald-soft);border-radius:8px;">
+        <strong>${g.game}</strong>
+        <span style="color:var(--emerald);font-weight:600;">${g.date} 上线 · 净审 ${g.netDays} 天</span>
+      </div>`
+      )
+      .join("");
+
+    document.getElementById("listingTakeaways").innerHTML = l.keyTakeaways
+      .map((t, i) => `<div class="insight-item"><div class="insight-body"><strong>${i + 1}.</strong> ${t}</div></div>`)
+      .join("");
+
+    renderListingSubtab();
+  }
+
+  function renderListingSubtab() {
+    const box = document.getElementById("listingSubtabContent");
+    const countEl = document.getElementById("listingTabCount");
+    const fl = FULL.listing || {};
+
+    if (listingSubtab === "rejections") {
+      const list = fl.rejections12 || [];
+      countEl.textContent = `全部 ${list.length} 条历史驳回与重提记录`;
+      box.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>游戏 / 版本</th><th>驳回日</th><th>重提日</th><th class="num">原始→净(天)</th><th>结果</th></tr></thead>
+            <tbody>
+              ${list
+                .map((r) => {
+                  const isBad = (r.result || "").includes("驳") || (r.result || "").includes("待");
+                  return `
+                  <tr class="${isBad ? "highlight-us" : ""}">
+                    <td><strong>${escHtml(r.game).replace(/\n/g, " · ")}</strong></td>
+                    <td>${escHtml(r.rejectDate)}</td>
+                    <td>${escHtml(r.resubmitDate)}</td>
+                    <td class="num">${escHtml(r.daysCompare)}</td>
+                    <td><span class="tag ${isBad ? "tag-red" : "tag-green"}">${escHtml(r.result)}</span></td>
+                  </tr>`;
+                })
+                .join("")}
+            </tbody>
+          </table>
+        </div>`;
+    } else if (listingSubtab === "status21") {
+      const list = fl.status21 || [];
+      countEl.textContent = `全部 ${list.length} 款游戏版本轨迹`;
+      box.innerHTML = `
+        <div class="table-wrap table-scroll-tall">
+          <table>
+            <thead><tr><th>#</th><th>游戏</th><th>当前状态</th><th>最近上线</th><th>完整版本轨迹</th></tr></thead>
+            <tbody>
+              ${list
+                .map(
+                  (g, i) => `
+                <tr>
+                  <td>${i + 1}</td>
+                  <td><strong>${escHtml(g.game).replace(/\n/g, " · ")}</strong></td>
+                  <td>${escHtml(g.status)}</td>
+                  <td>${escHtml(g.latestLaunch)}</td>
+                  <td style="font-size:12px;color:var(--text-secondary);">${escHtml(g.trajectory)}</td>
+                </tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>`;
+    } else {
+      const list = fl.netDurations29 || [];
+      countEl.textContent = `全部 ${list.length} 个过审版本 (紫=新游首版 / 蓝=版本更新)`;
+      box.innerHTML = `
+        <div style="max-height:520px;overflow-y:auto;padding-right:6px;">
+          ${list
+            .map((d) => {
+              const isFirst = (d.versionType || "").includes("首版");
+              const color = isFirst ? "#7c3aed" : "#2563eb";
+              return `
+              <div class="dur-row">
+                <div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escHtml(d.label)}">
+                  ${escHtml(d.label)}
+                </div>
+                <div class="dur-bar-bg">
+                  <div class="dur-bar-fill" style="${escHtml(d.widthStyle || "width:50%")};background:${color};"></div>
+                </div>
+                <div style="text-align:right;font-variant-numeric:tabular-nums;">
+                  <span class="tag ${isFirst ? "tag-violet" : "tag-blue"}" style="margin-right:4px;">${isFirst ? "首版" : "更新"}</span>
+                  <strong>${escHtml(d.valText)}</strong>
+                </div>
+              </div>`;
+            })
+            .join("")}
+        </div>`;
+    }
+  }
+
+  // ---- VIEW 6: Sourcing ----
+  function renderSourcing() {
+    const s = DATA.sourcing;
+    document.getElementById("tracksGrid").innerHTML = s.tracks
+      .map(
+        (tr) => `
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+          <span class="tag tag-${tr.color}">赛道 ${tr.num}</span>
+          <strong style="font-size:14px;">${tr.title}</strong>
+        </div>
+        <div style="font-size:12.5px;color:var(--text-secondary);">${tr.ref}</div>
+      </div>`
+      )
+      .join("");
+
+    renderFeaturedPicks();
+    renderCandidatesTable();
+
+    document.getElementById("avoidListContainer").innerHTML = s.avoidList
+      .map(
+        (a) => `
+      <div class="insight-item risk-high">
+        <div class="insight-head">
+          <span class="insight-title">${a.type}</span>
+          <span class="tag tag-red">避开</span>
+        </div>
+        <div class="insight-body">代表：${a.example}<br/>原因：${a.reason}</div>
+      </div>`
+      )
+      .join("");
+  }
+
+  function renderFeaturedPicks() {
+    const rawFeatured = (FULL.sourcing && FULL.sourcing.featured8) || [];
+    const list = DATA.sourcing.featuredPicks.filter((p) => pickPriority === "all" || p.priority === pickPriority);
+    document.getElementById("featuredPicksGrid").innerHTML = list
+      .map((p) => {
+        const pTag = p.priority === "P0" ? "tag-red" : p.priority === "P1" ? "tag-blue" : "tag-slate";
+        const match = rawFeatured.find((rf) => rf.text && rf.text.toLowerCase().includes(p.name.toLowerCase()));
+        const url = match ? match.url : "";
+        const cover = getGameImg(p.name);
+        return `
+        <div class="pick-card ${p.priority === "P0" ? "p0" : ""}">
+          ${renderThumbHtml(cover, p.name + " (" + p.track + ")", "pick-cover")}
+          <div class="pick-head">
+            <strong style="font-size:14.5px;">${p.name}</strong>
+            <span class="tag ${pTag}">${p.priority}</span>
+          </div>
+          <div class="pick-meta">
+            <span>${p.platform}</span><span>·</span><strong>${p.rating}</strong><span>(${p.votes} 票)</span>
+            <span class="tag ${p.engine === "HTML5" ? "tag-green" : "tag-amber"}">${p.engine}</span>
+          </div>
+          <div style="font-size:12px;color:var(--primary);font-weight:600;">${p.track} · ${p.fit}</div>
+          <div class="pick-reason">${p.reason}</div>
+          ${url ? `<div style="margin-top:auto;padding-top:4px;"><a class="ext-link" href="${escHtml(url)}" target="_blank" rel="noopener">打开原游戏 ↗</a></div>` : ""}
+        </div>`;
+      })
+      .join("");
+  }
+
+  function renderCandidatesTable() {
+    const all = (FULL.sourcing && FULL.sourcing.candidates26) || [];
+    const q = candidateSearch.trim().toLowerCase();
+    const list = all.filter((c) => {
+      if (q && !(c.game.toLowerCase().includes(q) || c.engine.toLowerCase().includes(q))) return false;
+      if (candidateFilter === "all") return true;
+      if (candidateFilter === "HTML5") return (c.engine || "").toUpperCase().includes("HTML5");
+      return c.source === candidateFilter;
+    });
+    document.getElementById("candidatesTableBody").innerHTML = list
+      .map(
+        (c) => `
+      <tr>
+        <td>${escHtml(c.rank)}</td>
+        <td><strong>${escHtml(c.game)}</strong></td>
+        <td class="num">${escHtml(c.rating)}</td>
+        <td class="num">${escHtml(c.votes)}</td>
+        <td><span class="tag ${c.source === "CG" ? "tag-violet" : "tag-blue"}">${escHtml(c.source)}</span></td>
+        <td style="font-size:12px;color:var(--text-secondary);">${escHtml(c.launch)}</td>
+        <td><span class="tag ${(c.engine || "").includes("HTML5") ? "tag-green" : "tag-slate"}">${escHtml(c.engine)}</span></td>
+        <td><span class="tag ${c.inPlayables === "否" ? "tag-green" : "tag-amber"}">${escHtml(c.inPlayables)}</span></td>
+      </tr>`
+      )
+      .join("");
+  }
+
+  // ---- Markdown Weekly Summary Export ----
+  function generateWeeklyMarkdown() {
+    const m = DATA.meta;
+    const kpis = DATA.executiveKpis.map((k) => `- **${k.label}**：${k.value}（${k.delta}｜${k.sub}）`).join("\n");
+    const wins = DATA.executiveHighlights.wins.map((w) => `- **${w.title}**：${w.detail}`).join("\n");
+    const risks = DATA.executiveHighlights.risks.map((r) => `- **${r.title}**：${r.detail}`).join("\n");
+    const actions = DATA.actionItems.map((a) => `- [${a.priority}] (${a.owner}) ${a.title}`).join("\n");
+    return `# YouTube Playables 周报汇总 (${m.weekLabel})
+
+> 统计周期：${m.period}
+> 口径说明：${m.dataNotes}
+
+## 一、核心经营指标
+${kpis}
+
+## 二、本周核心亮点
+${wins}
+
+## 三、风险与阻断预警
+${risks}
+
+## 四、下周重点待办 (Action Items)
+${actions}
+`;
+  }
+
+  function renderAll() {
+    destroyCharts();
+    renderMeta();
+    renderOverview();
+    renderNewGames();
+    renderPortfolio();
+    renderCompetitors();
+    renderTop10();
+    renderListing();
+    renderSourcing();
+  }
+
+  // ---- Wire Events ----
+  document.querySelectorAll(".nav-btn").forEach((btn) => {
+    btn.addEventListener("click", () => switchView(btn.dataset.view));
+  });
+
+  document.querySelectorAll("#newGamesScopeToggle .pill-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#newGamesScopeToggle .pill-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      newGamesScope = btn.dataset.scope;
+      newGamesGenre = "all";
+      if (charts.newGamesGenre) {
+        charts.newGamesGenre.destroy();
+        charts.newGamesGenre = null;
+      }
+      renderNewGames();
+    });
+  });
+
+  document.getElementById("newGamesSearch").addEventListener("input", (e) => {
+    newGamesSearch = e.target.value;
+    renderNewGamesFullList();
+  });
+
+  document.getElementById("portfolioSearch").addEventListener("input", (e) => {
+    portfolioState.search = e.target.value;
+    renderPortfolioTable();
+  });
+
+  document.querySelectorAll("#portfolioFilters .pill-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#portfolioFilters .pill-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      portfolioState.filter = btn.dataset.filter;
+      renderPortfolioTable();
+    });
+  });
+
+  document.querySelectorAll("thead th.sortable").forEach((th) => {
+    th.addEventListener("click", () => {
+      const key = th.dataset.sort;
+      if (portfolioState.sortKey === key) {
+        portfolioState.sortDir = portfolioState.sortDir === "desc" ? "asc" : "desc";
+      } else {
+        portfolioState.sortKey = key;
+        portfolioState.sortDir = "desc";
+      }
+      renderPortfolioTable();
+    });
+  });
+
+  document.querySelectorAll("#compSubtabPills .pill-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#compSubtabPills .pill-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      compSubtab = btn.dataset.ctab;
+      compSearch = "";
+      document.getElementById("compDetailSearch").value = "";
+      renderCompSubtab();
+    });
+  });
+
+  document.getElementById("compDetailSearch").addEventListener("input", (e) => {
+    compSearch = e.target.value;
+    renderCompSubtab();
+  });
+
+  document.querySelectorAll("#top10TabPills .pill-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#top10TabPills .pill-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      top10Subtab = btn.dataset.subtab;
+      renderTop10Subtab();
+    });
+  });
+
+  document.getElementById("top10Search").addEventListener("input", (e) => {
+    top10Search = e.target.value;
+    renderTop10Subtab();
+  });
+
+  document.querySelectorAll("#listingSubtabPills .pill-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#listingSubtabPills .pill-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      listingSubtab = btn.dataset.ltab;
+      renderListingSubtab();
+    });
+  });
+
+  document.querySelectorAll("#pickPriorityFilter .pill-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#pickPriorityFilter .pill-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      pickPriority = btn.dataset.p;
+      renderFeaturedPicks();
+    });
+  });
+
+  document.querySelectorAll("#candidatePlatformFilter .pill-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#candidatePlatformFilter .pill-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      candidateFilter = btn.dataset.plat;
+      renderCandidatesTable();
+    });
+  });
+
+  document.getElementById("candidateSearch").addEventListener("input", (e) => {
+    candidateSearch = e.target.value;
+    renderCandidatesTable();
+  });
+
+  document.getElementById("copySummaryBtn").addEventListener("click", async () => {
+    const md = generateWeeklyMarkdown();
+    try {
+      await navigator.clipboard.writeText(md);
+      showToast("✅ 已复制周报 Markdown 纪要到剪贴板");
+    } catch {
+      const modal = document.getElementById("importModal");
+      document.getElementById("jsonInputArea").value = md;
+      modal.classList.add("open");
+      showToast("请从文本框手动复制周报纪要");
+    }
+  });
+
+  const modal = document.getElementById("importModal");
+  document.getElementById("openImportBtn").addEventListener("click", () => {
+    document.getElementById("jsonInputArea").value = "";
+    modal.classList.add("open");
+  });
+  document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.classList.remove("open");
+  });
+
+  document.getElementById("downloadTemplateBtn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(DATA, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `playables-weekly-data-${DATA.meta.generatedAt || "template"}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("⬇️ 已下载当前周报 JSON 模板");
+  });
+
+  document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+    localStorage.removeItem(STORAGE_DATA_KEY);
+    DATA = window.WEEKLY_REPORT_DATA;
+    // Image click-to-zoom lightbox
+  const lightbox = document.getElementById("imgLightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCap = document.getElementById("lightboxCaption");
+  document.addEventListener("click", (e) => {
+    const img = e.target.closest("img[data-zoom-src]");
+    if (img) {
+      lightboxImg.src = img.dataset.zoomSrc;
+      lightboxCap.textContent = img.dataset.zoomCap || "";
+      lightbox.classList.add("open");
+    }
+  });
+  lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+
+  renderAll();
+    modal.classList.remove("open");
+    showToast("↺ 已恢复内置 W49 数据");
+  });
+
+  document.getElementById("applyJsonBtn").addEventListener("click", () => {
+    try {
+      const parsed = JSON.parse(document.getElementById("jsonInputArea").value);
+      if (!parsed.meta || !parsed.executiveKpis) throw new Error("缺少 meta 或 executiveKpis 字段");
+      localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(parsed));
+      DATA = parsed;
+      // Image click-to-zoom lightbox
+  const lightbox = document.getElementById("imgLightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCap = document.getElementById("lightboxCaption");
+  document.addEventListener("click", (e) => {
+    const img = e.target.closest("img[data-zoom-src]");
+    if (img) {
+      lightboxImg.src = img.dataset.zoomSrc;
+      lightboxCap.textContent = img.dataset.zoomCap || "";
+      lightbox.classList.add("open");
+    }
+  });
+  lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+
+  renderAll();
+      modal.classList.remove("open");
+      showToast("✅ 已成功更新周报看板数据");
+    } catch (err) {
+      alert("JSON 格式有误：" + err.message);
+    }
+  });
+
+  // Image click-to-zoom lightbox
+  const lightbox = document.getElementById("imgLightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCap = document.getElementById("lightboxCaption");
+  document.addEventListener("click", (e) => {
+    const img = e.target.closest("img[data-zoom-src]");
+    if (img) {
+      lightboxImg.src = img.dataset.zoomSrc;
+      lightboxCap.textContent = img.dataset.zoomCap || "";
+      lightbox.classList.add("open");
+    }
+  });
+  lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+
+  renderAll();
+})();

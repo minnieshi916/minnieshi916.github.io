@@ -30,8 +30,8 @@
     var b = document.getElementById('langToggle');
     if (!b) return;
     b.innerHTML = lang === 'zh'
-      ? '<span class="lang-on">中</span><span class="lang-sep">/</span><span class="lang-off">EN</span>'
-      : '<span class="lang-off">中</span><span class="lang-sep">/</span><span class="lang-on">EN</span>';
+      ? '<span class="lang-off">EN</span><span class="lang-sep">/</span><span class="lang-on">中</span>'
+      : '<span class="lang-on">EN</span><span class="lang-sep">/</span><span class="lang-off">中</span>';
     b.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
     b.title = lang === 'zh' ? 'Switch to English' : '切换到中文';
   }

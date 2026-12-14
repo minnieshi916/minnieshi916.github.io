@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>YouTube Playables 周报汇总分析看板 (全量明细版)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-row">
+          <div class="brand-logo">P</div>
+          <div>
+            <div class="brand-title">Playables 周报看板</div>
+            <div class="brand-sub">五合一汇总 · 全量明细无省略</div>
+          </div>
+        </div>
+        <div class="week-pill" id="weekPill">
+          <span class="dot"></span>
+          <span id="weekLabelText">2026 W50 · 12-07 ~ 12-13</span>
+        </div>
+      </div>
+
+      <div class="nav-section-label">分析视图</div>
+      <ul class="nav-list" id="navList">
+        <li>
+          <button class="nav-btn active" data-view="overview">
+            <span class="nav-icon">📋</span>
+            <span>周报总览</span>
+            <span class="nav-badge">汇总</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="newgames">
+            <span class="nav-icon">🆕</span>
+            <span>新游追踪看板</span>
+            <span class="nav-badge">77款</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="portfolio">
+            <span class="nav-icon">🎮</span>
+            <span>我方业务周报</span>
+            <span class="nav-badge">18款</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="competitors">
+            <span class="nav-icon">📊</span>
+            <span>竞品与大盘</span>
+            <span class="nav-badge">77+37</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="top10">
+            <span class="nav-icon">📈</span>
+            <span>TOP10 后效</span>
+            <span class="nav-badge">50+64</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="listing">
+            <span class="nav-icon">🏷️</span>
+            <span>上架管线</span>
+            <span class="nav-badge">22款/0驳回</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="sourcing">
+            <span class="nav-icon">🎯</span>
+            <span>新热游选品</span>
+            <span class="nav-badge">26款全表</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div>已整合 6 页全量数据 · 0 省略</div>
+        <a class="source-link" id="sourceUrlLink" href="https://playables-0920.app.workbuddy.host/?sharecode=NF2FYGKEIF" target="_blank" rel="noopener">
+          ↗ 打开原始 WorkBuddy 报告
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-title-group">
+          <h1 id="viewTitle">周报总览 · Executive Summary</h1>
+          <div class="topbar-sub" id="dataNotesText">加载中...</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-primary" id="copySummaryBtn">📋 复制周报纪要</button>
+          <button class="btn" id="openImportBtn">📥 更新周报数据</button>
+          <button class="btn" onclick="window.print()">🖨️ 导出 PDF</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- VIEW 1: Executive Overview -->
+        <section class="view-section active" id="view-overview">
+          <div class="kpi-grid" id="execKpiGrid"></div>
+
+          <div class="grid-60-40">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">📈 我方账户每日 DAU 趋势</div>
+                  <div class="card-sub">W50 (12-07 ~ 12-11) 后台已出数 5 天 · 12-11 达峰值 137,759</div>
+                </div>
+                <span class="tag tag-amber">日均 114,264 (▼27.7%)</span>
+              </div>
+              <div class="chart-box">
+                <canvas id="chartDailyDau"></canvas>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">🍩 本周新增游玩贡献结构</div>
+                  <div class="card-sub">W50 合计 95.4 万次 · 牛排馆占 61.9%</div>
+                </div>
+                <span class="tag tag-amber">集中度偏高</span>
+              </div>
+              <div class="chart-box">
+                <canvas id="chartContribution"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">✅ 本周核心亮点与突破</div>
+                <span class="tag tag-green">4 项正向结论</span>
+              </div>
+              <div class="insight-list" id="winsList"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">⚠️ 风险预警与阻断点</div>
+                <span class="tag tag-red">需本周响应</span>
+              </div>
+              <div class="insight-list" id="risksList"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🎯 下周跨团队行动清单 (Action Items)</div>
+                <div class="card-sub">已打通 5 份报告待办 · 可直接勾选跟踪，状态保存在本地浏览器</div>
+              </div>
+              <span class="tag tag-blue" id="actionProgressTag">0 / 8 已完成</span>
+            </div>
+            <div class="action-list" id="actionList"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 1.5: Dedicated New Games Tracking Dashboard (2026-12-06 Landing Page) -->
+        <section class="view-section" id="view-newgames">
+          <div class="kpi-grid" id="newGamesKpiGrid"></div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🔥 本周新游 TOP 10 (按游玩次数 · 点击封面查看大图)</div>
+                <div class="card-sub" id="top10ScopeSub">严格筛选：12/07–12/13 上线 + 左上角带「新」徽章 · 按流量排 TOP 10</div>
+              </div>
+              <div class="filter-pills" id="newGamesScopeToggle">
+                <button class="pill-btn active" data-scope="weekOnly">本周上线 12/07–12/13 (55)</button>
+                <button class="pill-btn" data-scope="allAdded">全部入库新增 (77)</button>
+              </div>
+            </div>
+            <div class="top10-card-grid" id="newGamesTop10Cards"></div>
+          </div>
+
+          <div class="grid-60-40">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">🌐 本周新游 TOP 10 · 跨平台同款与流量 (12/07–12/13 核实版)</div>
+                  <div class="card-sub" id="newGamesCrossSub">统计计算中...</div>
+                </div>
+              </div>
+              <div class="table-wrap table-scroll-tall" id="newGamesCrossWrap"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">🍩 本周新游类型分布 (81 款)</div>
+                  <div class="card-sub">模拟 37.0% / 街机 17.3% / 益智 16.0% / 动作 14.8%</div>
+                </div>
+              </div>
+              <div class="chart-box-tall">
+                <canvas id="chartNewGamesGenre"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">📋 本周新游完整清单 <span class="count-badge" id="newGamesListCount">81 款</span></div>
+                <div class="card-sub">Playables 2026-12-06 快照全量 81 款新游 · 含封面图、类型筛选与实时搜索</div>
+              </div>
+            </div>
+            <div class="table-controls">
+              <input type="text" class="search-input" id="newGamesSearch" placeholder="搜索游戏名或发行/研发商..." />
+              <div class="filter-pills" id="newGamesGenreFilter"></div>
+            </div>
+            <div class="table-wrap table-scroll-tall" id="newGamesFullListWrap"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: Our Portfolio (Full 15-col table + 15x6 daily heatmap + rankings + Chef) -->
+        <section class="view-section" id="view-portfolio">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">📊 分游戏日均 DAU TOP 8</div>
+                  <div class="card-sub">主厨牛排馆 + 披萨角 + 追逐大亨占总 DAU 86%</div>
+                </div>
+              </div>
+              <div class="chart-box">
+                <canvas id="chartGameDau"></canvas>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">🚀 Chef 系列「三段式起量」对比</div>
+                  <div class="card-sub">同 IP 系列可将第二波爆发提前约一周（土耳其厨房 D9 起量）</div>
+                </div>
+              </div>
+              <div class="chart-box">
+                <canvas id="chartChefCurve"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Complete 15-col Game Weekly Table -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">📋 ① 全部 18 款在架游戏完整周报明细 (2026-12-14 最新)</div>
+                <div class="card-sub">含上周新增、周增幅、占本周新增、环比 · 点击表头排序</div>
+              </div>
+            </div>
+            <div class="table-controls">
+              <input type="text" class="search-input" id="portfolioSearch" placeholder="搜索游戏中文/英文名..." />
+              <div class="filter-pills" id="portfolioFilters">
+                <button class="pill-btn active" data-filter="all">全部 (18)</button>
+                <button class="pill-btn" data-filter="new">本周新游 (3)</button>
+                <button class="pill-btn" data-filter="crash">崩溃预警 (&gt;2.5%)</button>
+                <button class="pill-btn" data-filter="drop">环比下跌</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>游戏</th>
+                    <th>上线</th>
+                    <th class="sortable num" data-sort="totalPlays">累计游玩 ⇅</th>
+                    <th class="sortable num" data-sort="weeklyNew">本周新增 ⇅</th>
+                    <th class="num">周增幅</th>
+                    <th class="num">占新增</th>
+                    <th class="num">上周新增</th>
+                    <th class="sortable num" data-sort="wowPct">新增环比 ⇅</th>
+                    <th class="sortable num" data-sort="avgDau">日均DAU ⇅</th>
+                    <th class="sortable num" data-sort="peakDau">峰值DAU ⇅</th>
+                    <th class="sortable num" data-sort="hours">周时长(h) ⇅</th>
+                    <th class="sortable num" data-sort="avgMin">人均时长 ⇅</th>
+                    <th class="num">人均次数</th>
+                    <th class="sortable num" data-sort="crashRate">崩溃率 ⇅</th>
+                  </tr>
+                </thead>
+                <tbody id="portfolioTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 15 x 6 Daily Heatmap Matrix -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🗓️ ③ 每日明细热力矩阵 (15 款后台已出数游戏 × 12-07 ~ 12-11)</div>
+                <div class="card-sub">每格上方加粗为当日 DAU，下方灰色为当日 Plays · 颜色越深代表该游戏当日量级越高</div>
+              </div>
+            </div>
+            <div class="table-wrap" id="dailyMatrixWrap"></div>
+          </div>
+
+          <!-- Chef Details + Verified/Refuted -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🔬 ⑥ Chef 系列起量节奏明细与推荐机制复盘</div>
+                <div class="card-sub">已剔除外部导量样本《追逐大亨》</div>
+              </div>
+            </div>
+            <div class="table-wrap" id="chefTableWrap" style="margin-bottom:16px;"></div>
+            <div class="grid-2" style="margin-bottom:0;">
+              <div>
+                <div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--emerald);">✅ 已验证规律 (4条)</div>
+                <div class="insight-list" id="verifiedRules"></div>
+              </div>
+              <div>
+                <div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--text-secondary);">❌ 已推翻假设 (2条)</div>
+                <div class="insight-list" id="refutedRules"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: Competitors & Market (Full 15 pubs + 12 Shorts + 38 pool games + 81 market new games + 10 cross-platform) -->
+        <section class="view-section" id="view-competitors">
+          <div class="kpi-grid" id="marketKpiGrid"></div>
+
+          <div class="grid-60-40">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">🏢 竞品发行商在架规模 vs 本周上新</div>
+                  <div class="card-sub">34 家追踪池合计在架 1,085 款 · 本周新上 37 款（含我方台账核实 3 款）</div>
+                </div>
+                <span class="tag tag-blue">蓝条高亮我方 FutureBright</span>
+              </div>
+              <div class="chart-box-tall">
+                <canvas id="chartCompetitors"></canvas>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">🍩 本周全站新游类型分布 (77款)</div>
+                  <div class="card-sub">模拟占比 39.0% 稳居第一</div>
+                </div>
+              </div>
+              <div class="chart-box-tall">
+                <canvas id="chartGenreDist"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-tabs for full competitor & market details -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">📂 竞品与大盘全量明细 <span class="count-badge" id="compTabCount"></span></div>
+                <div class="card-sub">切换标签查看全部 14 家活跃发行商、11 条最佳 Shorts、37 款竞品池新游、77 款全站本周新游及 TOP10 跨平台核查</div>
+              </div>
+              <div class="filter-pills" id="compSubtabPills">
+                <button class="pill-btn active" data-ctab="pubs">活跃发行商 (14+池)</button>
+                <button class="pill-btn" data-ctab="shorts">最佳 Shorts (11)</button>
+                <button class="pill-btn" data-ctab="pool38">34家池本周新游 (37)</button>
+                <button class="pill-btn" data-ctab="market81">全站本周新游清单 (77)</button>
+                <button class="pill-btn" data-ctab="cross10">TOP10 跨平台同款 (10)</button>
+              </div>
+            </div>
+
+            <div class="table-controls" id="compSearchBar" style="display:none;">
+              <input type="text" class="search-input" id="compDetailSearch" placeholder="搜索游戏名、发行商或类型..." />
+              <span class="card-sub" id="compFilterHint"></span>
+            </div>
+
+            <div id="compSubtabContent"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: TOP10 Post-Launch & Hidden Gems (50 long + 44 gems + 60 weekly history + 10 baseline) -->
+        <section class="view-section" id="view-top10">
+          <div class="callout-banner">
+            <div style="font-size:20px;">💡</div>
+            <div>
+              <strong>核心洞察：</strong>近 6 周超过 50 万游玩的 72 款新游中，周 TOP10 仅覆盖 <strong>39% (28款)</strong>，其余 <strong>44 款「榜外真金」合计 6,636 万播放</strong>（模拟占 22 款，Mediacube 占 14 款）。真正的大爆款往往从榜尾 3–4 万起步（ASMR清洁大师 ×139 倍）。
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="top10KpiGrid"></div>
+
+          <div class="grid-60-40">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">🚀 长窗口日均增量 TOP 对比 (万/天)</div>
+                  <div class="card-sub">11-01 ~ 11-29 共 5 期长窗口追踪 · 含我方披萨角对比</div>
+                </div>
+              </div>
+              <div class="chart-box">
+                <canvas id="chartTop10Speed"></canvas>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">🧭 爆款发现盲区：周榜 vs 榜外真金</div>
+                  <div class="card-sub">过 50 万播放新游分布 (n=72)</div>
+                </div>
+              </div>
+              <div class="chart-box">
+                <canvas id="chartBlindspot"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">📋 后效追踪全量明细 <span class="count-badge" id="top10RowCount"></span></div>
+                <div class="card-sub">全部 50 款长窗口 + 44 款榜外真金 + 6 期历史周榜 (60款) + 本期基线 (10款)</div>
+              </div>
+              <div class="filter-pills" id="top10TabPills">
+                <button class="pill-btn active" data-subtab="long">长窗口全榜 (50)</button>
+                <button class="pill-btn" data-subtab="gems">榜外真金全榜 (64)</button>
+                <button class="pill-btn" data-subtab="history">分周历史明细 (6期·60)</button>
+                <button class="pill-btn" data-subtab="baseline">本期基线 12-14 (10)</button>
+              </div>
+            </div>
+            <div class="table-controls">
+              <input type="text" class="search-input" id="top10Search" placeholder="搜索游戏名、发行商或类型..." />
+              <div class="filter-pills" id="top10WeekPicker" style="display:none;"></div>
+            </div>
+            <div class="table-wrap table-scroll-tall" id="top10TableContainer"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📝 关键观察总结</div>
+            </div>
+            <div class="insight-list" id="top10Observations"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: Listing Pipeline (7 queue + 12 rejections + 21 game statuses + 29 net durations) -->
+        <section class="view-section" id="view-listing">
+          <div class="kpi-grid" id="listingKpiGrid"></div>
+
+          <div class="grid-60-40">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">⏳ ① 当前审核队列 (全部 8 个版本 · 8 款游戏)</div>
+                  <div class="card-sub">进度条基准：首版/更新慢线统一 14 天 · 数据截至 2026/12/14</div>
+                </div>
+                <span class="tag tag-amber">1 款超预计日 · 连续 12 天零驳回</span>
+              </div>
+              <div id="listingQueueList" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">🎉 本周已上线 (3 款) &amp; 两周预测</div>
+                </div>
+              </div>
+              <div id="recentLaunchesList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;"></div>
+              <div style="font-size:13px;font-weight:700;margin-bottom:8px;">📌 排期与风控规律</div>
+              <div class="insight-list" id="listingTakeaways"></div>
+            </div>
+          </div>
+
+          <!-- Full 12 Rejections + 21 Game Status + 29 Net Durations -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">📂 上架全量台账 <span class="count-badge" id="listingTabCount"></span></div>
+                <div class="card-sub">切换查看全部 12 条驳回→重提记录、21 款游戏完整版本轨迹、29 个历史过审版本净审核时长</div>
+              </div>
+              <div class="filter-pills" id="listingSubtabPills">
+                <button class="pill-btn active" data-ltab="rejections">③ 驳回→重提台账 (12)</button>
+                <button class="pill-btn" data-ltab="status21">④ 全部游戏状态总览 (21)</button>
+                <button class="pill-btn" data-ltab="durations29">⑤ 净审核时长明细 (29)</button>
+              </div>
+            </div>
+            <div id="listingSubtabContent"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: Sourcing & Picks (8 full cards with links + 26 full candidates) -->
+        <section class="view-section" id="view-sourcing">
+          <div class="callout-banner">
+            <div style="font-size:20px;">⏱️</div>
+            <div>
+              <strong>抢跑窗口提醒：</strong>扫描 CrazyGames (70款) + Poki (129款) 共 <strong>199 款新游</strong>，仅 <strong>2 款</strong>已进 Playables，<strong>197 款尚未搬运</strong>。P0/P1 纯 HTML5 标的大概率在 <strong>4–8 周内</strong>被 Playgama / Mediacube 搬走，需尽快立项抢位。
+            </div>
+          </div>
+
+          <div class="grid-3" id="tracksGrid"></div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">⭐ 重点推荐标的 (2026-12-14 最新 5 款 · 均纯 HTML5)</div>
+                <div class="card-sub">按优先级与移植性价比排序 · 附原游戏直达链接</div>
+              </div>
+              <div class="filter-pills" id="pickPriorityFilter">
+                <button class="pill-btn active" data-p="all">全部 (5)</button>
+                <button class="pill-btn" data-p="P0">P0 (1)</button>
+                <button class="pill-btn" data-p="P1">P1 (3)</button>
+                <button class="pill-btn" data-p="P2">P2 (1)</button>
+              </div>
+            </div>
+            <div class="pick-grid" id="featuredPicksGrid"></div>
+          </div>
+
+          <div class="grid-60-40">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">📋 本批全部深挖候选明细 (完整 26 款)</div>
+                  <div class="card-sub">CrazyGames 20 款 + Poki 6 款 · 支持搜索与筛选</div>
+                </div>
+              </div>
+              <div class="table-controls">
+                <input type="text" class="search-input" id="candidateSearch" placeholder="搜索游戏名或引擎..." />
+                <div class="filter-pills" id="candidatePlatformFilter">
+                  <button class="pill-btn active" data-plat="all">全部 (26)</button>
+                  <button class="pill-btn" data-plat="CG">CrazyGames (20)</button>
+                  <button class="pill-btn" data-plat="Poki">Poki (6)</button>
+                  <button class="pill-btn" data-plat="HTML5">仅 HTML5</button>
+                </div>
+              </div>
+              <div class="table-wrap table-scroll-tall">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>游戏名称</th>
+                      <th class="num">评分</th>
+                      <th class="num">票数</th>
+                      <th>来源</th>
+                      <th>上线时间</th>
+                      <th>移植判断</th>
+                      <th>已进Playables</th>
+                    </tr>
+                  </thead>
+                  <tbody id="candidatesTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">🚫 明确避开的三类题材/技术</div>
+              </div>
+              <div class="insight-list" id="avoidListContainer"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Import / Update JSON Modal -->
+  <div class="modal-backdrop" id="importModal">
+    <div class="modal">
+      <h3>📥 更新本周周报数据 (JSON)</h3>
+      <p style="font-size:12.5px;color:var(--text-secondary);">
+        每周出新报告后，可先导出当前模板 JSON，替换数据后粘贴到下方点击「应用并刷新」，或直接替换本地 <code>data/weekly-data.js</code> 与 <code>data/full-details.js</code> 文件。
+      </p>
+      <textarea id="jsonInputArea" placeholder="粘贴符合格式的 JSON 数据..."></textarea>
+      <div class="modal-actions">
+        <button class="btn" id="downloadTemplateBtn">⬇️ 导出当前 JSON 模板</button>
+        <button class="btn" id="resetDefaultBtn">↺ 恢复内置数据</button>
+        <button class="btn" id="closeModalBtn">取消</button>
+        <button class="btn btn-primary" id="applyJsonBtn">应用并刷新</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="imgLightbox">
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data/weekly-data.js"></script>
+  <script src="data/full-details.js"></script>
+  <script src="data/game-images.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
