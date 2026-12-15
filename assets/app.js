@@ -109,10 +109,15 @@
   };
 
   const setNav = () => {
-    const p = location.pathname.split('/').pop() || 'index.html';
+    const path = location.pathname;
+    const p = path.split('/').pop() || 'index.html';
     document.querySelectorAll('.nav-item').forEach((a) => {
       const href = (a.getAttribute('href') || '').replace(/^\//, '').split('?')[0];
-      if (href === p || (p === '' && href === 'index.html')) a.classList.add('active');
+      const isMatch = href === p
+        || (p === '' && href === 'index.html')
+        || (path.startsWith('/blog/') && href === 'blog.html')
+        || (path.startsWith('/research/') && href === 'research.html');
+      if (isMatch) a.classList.add('active');
     });
   };
 
@@ -123,19 +128,23 @@
     ['/publishers.html', '▤', T('Publishers', '发行商')],
     ['/genres.html', '◫', T('Genres', '类型')],
     ['/blog.html', '✎', T('Blog', '博客')],
-    ['/reports.html', '▦', T('Research', '报告')],
+    ['/research.html', '▦', T('Research', '报告')],
   ];
   const buildSidebar = () => {
     const el = document.getElementById('sidebar');
     if (!el) return;
-    const p = location.pathname.split('/').pop() || 'index.html';
+    const path = location.pathname;
+    const p = path.split('/').pop() || 'index.html';
     const items = NAV().map(([href, ico, label]) => {
       const base = href.replace(/^\//, '').split('?')[0];
-      const active = base === p ? ' active' : '';
+      const isMatch = base === p
+        || (path.startsWith('/blog/') && base === 'blog.html')
+        || (path.startsWith('/research/') && base === 'research.html');
+      const active = isMatch ? ' active' : '';
       return `<a class="nav-item${active}" href="${href}"><span class="ico">${ico}</span>${label}</a>`;
     }).join('');
     el.innerHTML = `
-      <a class="logo" href="/index.html"><img class="brand-mark" src="/img/playables-radar-logo.svg" alt="Playables Radar">Playables Radar</a>
+      <a class="logo" href="/index.html"><img class="brand-mark" src="/img/playables-radar-logo.svg" alt="Playables Radar" width="26" height="26">Playables Radar</a>
       <div class="nav-label">${T('Explore', '浏览')}</div>
       ${items}
       <div class="nav-label">${T('Company', '公司')}</div>

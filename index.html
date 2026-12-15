@@ -3,16 +3,117 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rank movers · Playables Radar</title>
+<title>YouTube Playables Leaderboard: Top Games &amp; Daily Movers</title>
 <link rel="icon" type="image/svg+xml" href="/img/playables-radar-logo.svg">
-<meta name="description" content="Independent tracker for YouTube Playables: daily rank movers, fastest growing games, publisher leaderboard and weekly digests.">
-<meta property="og:title" content="Playables Radar"><meta property="og:description" content="Daily rank movers, fastest growing games and publisher data for YouTube Playables."><meta property="og:type" content="website">
+<meta name="description" content="See the YouTube Playables leaderboard for 2,800+ games: fastest-growing titles, most-played games, and daily rank movers. Open the dashboard.">
+<meta property="og:title" content="YouTube Playables Leaderboard: Top Games &amp; Daily Movers">
+<meta property="og:description" content="See the YouTube Playables leaderboard for 2,800+ games: fastest-growing titles, most-played games, and daily rank movers. Open the dashboard.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://goviraltrend.com/">
+<meta property="og:image" content="https://goviraltrend.com/img/playables-radar-logo.svg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="canonical" href="https://goviraltrend.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://goviraltrend.com/#website",
+      "url": "https://goviraltrend.com/",
+      "name": "YouTube Playables Game Radar",
+      "description": "Daily YouTube Playables leaderboard tracking 2,800+ games, rank movers, play-count trends, and publisher rankings.",
+      "inLanguage": "en-US",
+      "publisher": { "@id": "https://goviraltrend.com/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://goviraltrend.com/#organization",
+      "name": "YouTube Playables Game Radar",
+      "url": "https://goviraltrend.com/",
+      "description": "Tracks the YouTube Playables catalogue daily and publishes rank movers, play-count trends, publisher rankings, and porting research.",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "research and porting inquiries",
+        "url": "https://goviraltrend.com/contact.html"
+      },
+      "sameAs": []
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://goviraltrend.com/#webpage",
+      "url": "https://goviraltrend.com/",
+      "name": "YouTube Playables Leaderboard: Top Games & Daily Movers",
+      "description": "See the YouTube Playables leaderboard for 2,800+ games: fastest-growing titles, most-played games, and daily rank movers. Open the dashboard.",
+      "isPartOf": { "@id": "https://goviraltrend.com/#website" },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://goviraltrend.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many games are on the YouTube Playables leaderboard?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "More than 2,800 YouTube Playables titles are tracked right now, and the number moves as new games ship. The new releases page shows what was added most recently."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What makes a game a rank mover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A rank mover is a title whose position changed between two daily snapshots. Each row shows direction (climber or faller) and the size of the move, so small shuffles are easy to tell apart from a genuine breakout."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often does the YouTube Playables leaderboard update?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Once a day. Because rank is measured against the previous snapshot, a title can top the movers list one day and sit flat the next, so check the 5-day and 8-day windows before calling it a trend."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I see which publisher owns a Playables game?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The publishers leaderboard groups the catalogue by studio, and the genre breakdown splits play share by category. The About page documents the methodology."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+.lead-answer{margin:10px 0 0;font-size:13.5px;line-height:1.65;color:#9aa3b2;max-width:860px}
+.seo-sections{margin-top:52px;padding-top:32px;border-top:1px solid #1e212b;display:grid;gap:36px;max-width:980px}
+.seo-sec h2{font-size:20px;font-weight:700;letter-spacing:-.3px;color:#f4f6fa;margin:0 0 12px}
+.seo-sec p{font-size:14px;line-height:1.75;color:#a9b1c0;margin:0 0 14px}
+.seo-sec a{color:#7aa7f7;text-decoration:none}
+.seo-sec a:hover{text-decoration:underline}
+.seo-table-wrap{overflow-x:auto;margin:14px 0 16px;border:1px solid #222633;border-radius:10px;background:#12141b}
+.seo-table{width:100%;border-collapse:collapse;font-size:13.5px;text-align:left}
+.seo-table th{padding:11px 14px;color:#dce2ee;font-weight:600;border-bottom:1px solid #222633;background:#161923}
+.seo-table td{padding:11px 14px;color:#a9b1c0;border-bottom:1px solid #1b1e29;vertical-align:top;line-height:1.6}
+.seo-table tr:last-child td{border-bottom:none}
+.seo-table td:first-child{color:#f1f4f9;font-weight:600;white-space:nowrap}
+.seo-faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:12px}
+.seo-faq-item{background:#12141b;border:1px solid #202432;border-radius:10px;padding:16px 18px}
+.seo-faq-item h3{font-size:14.5px;font-weight:600;color:#f1f4f9;margin:0 0 8px;line-height:1.4}
+.seo-faq-item p{font-size:13.5px;line-height:1.68;color:#9ea7b8;margin:0}
+.seo-hub-list{margin:10px 0 14px;padding-left:20px;display:grid;gap:8px}
+.seo-hub-list li{font-size:14px;line-height:1.68;color:#a9b1c0}
+</style>
 </head>
 <body>
 <aside class="sidebar" id="sidebar">
-  <a class="logo" href="/index.html"><img class="brand-mark" src="/img/playables-radar-logo.svg" alt="Playables Radar">Playables Radar</a>
+  <a class="logo" href="/index.html"><img class="brand-mark" src="/img/playables-radar-logo.svg" alt="Playables Radar" width="26" height="26">Playables Radar</a>
   <div class="nav-label">Explore</div>
   <a class="nav-item" href="/index.html"><span class="ico">⇅</span>Rank movers</a>
   <a class="nav-item" href="/index.html?view=fastest"><span class="ico">↗</span>Fastest growing</a>
@@ -20,7 +121,7 @@
   <a class="nav-item" href="/publishers.html"><span class="ico">▤</span>Publishers</a>
   <a class="nav-item" href="/genres.html"><span class="ico">◫</span>Genres</a>
   <a class="nav-item" href="/blog.html"><span class="ico">✎</span>Blog</a>
-  <a class="nav-item" href="/reports.html"><span class="ico">▦</span>Research</a>
+  <a class="nav-item" href="/research.html"><span class="ico">▦</span>Research</a>
   <div class="nav-label">Company</div>
   <a class="nav-cta" href="/contact.html"><span class="ico">✉</span><span>Contact us</span><span class="cta-arr">→</span></a>
   <div class="sidebar-foot">
@@ -38,7 +139,8 @@
   <div class="chips" id="chips"></div>
 
   <div class="page-head">
-    <h1 id="h1">Rank movers</h1>
+    <h1 id="h1" data-zh="YouTube Playables 每日游戏榜单：排名变化与最多游玩">YouTube Playables Leaderboard: Rank Movers &amp; Most Played Games</h1>
+    <p class="lead-answer" data-zh="YouTube Playables Game Radar 每日追踪超过 2,800 款游戏并展示最新名次变动。可按增速最快、最多游玩、上升榜或下降榜，在 1 天、5 天、8 天与 21 天窗口内筛选。">YouTube Playables Game Radar ranks more than 2,800 games on one daily leaderboard, then shows what moved since yesterday's snapshot. Sort the board by fastest growing, most played, climbers, or fallers across the 1, 5, 8, and 21-day windows.</p>
     <div class="sub" id="sub"></div>
   </div>
 
@@ -64,6 +166,62 @@
   </div>
 
   <div class="grid" id="grid"></div>
+
+  <section class="seo-sections" aria-label="Leaderboard guide and FAQ">
+    <div class="seo-sec">
+      <h2>What the YouTube Playables leaderboard tracks</h2>
+      <p>Every row on this board comes from the same daily snapshot of 2,800+ YouTube Playables titles. The four views answer four different questions:</p>
+      <div class="seo-table-wrap">
+        <table class="seo-table">
+          <thead>
+            <tr><th>View</th><th>What it shows</th><th>Who uses it</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Fastest growing</td><td>Titles with the largest play-count gain over the selected window</td><td>Publishers watching for a breakout before it reaches the front page</td></tr>
+            <tr><td>Most played</td><td>The top of the board by total plays</td><td>Studios benchmarking their own title against the catalogue</td></tr>
+            <tr><td>Climbers</td><td>Games moving up between two daily snapshots</td><td>Developers checking whether a new release is holding</td></tr>
+            <tr><td>Fallers</td><td>Games losing rank</td><td>Teams deciding whether a title has peaked</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Switch between the 1, 5, 8, and 21-day windows to separate a one-day spike from a real trend. Most of the analysis here runs on the 8 and 21-day views, because the 1-day view carries the noisiest rank swings.</p>
+    </div>
+
+    <div class="seo-sec">
+      <h2>YouTube Playables leaderboard FAQ</h2>
+      <div class="seo-faq">
+        <div class="seo-faq-item">
+          <h3>How many games are on the YouTube Playables leaderboard?</h3>
+          <p>More than 2,800 titles are tracked right now, and the number moves as new games ship. The <a href="https://goviraltrend.com/new.html">new releases page</a> shows what was added most recently.</p>
+        </div>
+        <div class="seo-faq-item">
+          <h3>What makes a game a rank mover?</h3>
+          <p>A rank mover is a title whose position changed between two daily snapshots. Each row shows direction (climber or faller) and the size of the move, so a three-place shuffle is easy to tell apart from a genuine breakout.</p>
+        </div>
+        <div class="seo-faq-item">
+          <h3>How often does the leaderboard update?</h3>
+          <p>Once a day. Because rank is measured against the previous snapshot, a title can top the movers list one day and sit flat the next — check the 5-day and 8-day windows before you call it a trend.</p>
+        </div>
+        <div class="seo-faq-item">
+          <h3>Can I see which publisher owns a game?</h3>
+          <p>Yes. The <a href="https://goviraltrend.com/publishers.html">publishers leaderboard</a> groups the catalogue by studio, and the <a href="https://goviraltrend.com/genres.html">genre breakdown</a> splits play share by category. For methodology, read <a href="https://goviraltrend.com/about.html">About</a>; for porting or research requests, <a href="https://goviraltrend.com/contact.html">contact us</a>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="seo-sec">
+      <h2>Browse the board by publisher, genre, and release date</h2>
+      <p>This board is one of several views built on the same dataset:</p>
+      <ul class="seo-hub-list">
+        <li><a href="https://goviraltrend.com/publishers.html">YouTube Playables publisher leaderboard</a> — which studios hold the most titles and the largest share of plays.</li>
+        <li><a href="https://goviraltrend.com/genres.html">Genre breakdown</a> — how play share is distributed across tracked categories.</li>
+        <li><a href="https://goviraltrend.com/new.html">New YouTube Playables games</a> — every recent addition, newest first.</li>
+        <li><a href="https://goviraltrend.com/research.html">Research reports</a> — weekly sourcing, porting, and top-10 follow-up reports built from this data.</li>
+        <li><a href="https://goviraltrend.com/blog.html">Game report blog</a> — dated reports on new releases and catalogue growth.</li>
+      </ul>
+      <p>Porting a title to Playables, or need a slice of the data? <a href="https://goviraltrend.com/contact.html">Contact us</a>.</p>
+    </div>
+  </section>
 <!-- SEO-FOOTER-START -->
 <footer class="seo-foot" style="margin-top:56px;padding-top:22px;border-top:1px solid #1e2028;font-size:12px;color:#788091;display:grid;gap:14px">
   <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
@@ -73,15 +231,19 @@
     <a href="/publishers.html">Publishers</a>
     <a href="/genres.html">Genres</a>
     <a href="/blog.html">Blog</a>
-    <a href="/reports.html">Research hub</a>
-    <a href="/about.html">About</a>
-    <a href="/contact.html">Contact</a>
-    <a href="/privacy.html">Privacy</a>
-    <a href="/terms.html">Terms</a>
+    <a href="/research.html">Research hub</a>
+    <a href="/about.html">About &amp; methodology</a>
+    <a href="/contact.html">Contact us</a>
+    <a href="/privacy.html">Privacy policy</a>
+    <a href="/terms.html">Terms of use</a>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center">
+    <strong style="color:#c9d0dc">Latest game reports:</strong>
+    <a href="/blog/youtube-playables-game-report-2026-12-06.html">YouTube Playables Game Report (Dec 06, 2026): 81 New Games</a>
   </div>
   <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center">
     <strong style="color:#c9d0dc">Latest research:</strong>
-    <a href="/research/youtube-playables-weekly-2026-12-13.html">YouTube Playables weekly recap (Dec 13, 2026): 2,898 games tracked, 83 delisted</a><a href="/research/youtube-playables-weekly-2026-12-06.html">YouTube Playables this week: 81 new games, 145 gone, and a porting window still open</a><a href="/research/youtube-playables-top10-followup-2026-12-13.html">每周新游 TOP10 · 后效追踪（截至 12-13）</a><a href="/research/youtube-playables-top10-followup-2026-12-06.html">每周新游 TOP10 · 后效追踪（截至 12-06）</a><a href="/research/youtube-playables-top10-followup-2026-12-02.html">每周新游 TOP10 · 后效追踪（截至 12-02）</a><a href="/research/youtube-playables-top10-followup-2026-11-29.html">每周新游 TOP10 · 后效追踪（截至 11-29）</a>
+    <a href="/research/youtube-playables-top10-followup-2026-12-14.html">YouTube Playables Top 10 Follow-up Report (Dec 14, 2026)</a><a href="/research/youtube-playables-top10-followup-2026-12-13.html">YouTube Playables Top 10 Follow-up Report (Dec 13, 2026)</a><a href="/research/youtube-playables-top10-followup-2026-12-06.html">YouTube Playables Top 10 Follow-up Report (Dec 06, 2026)</a><a href="/research/youtube-playables-top10-followup-2026-12-02.html">YouTube Playables Top 10 Follow-up Report (Dec 02, 2026)</a><a href="/research/youtube-playables-top10-followup-2026-11-29.html">YouTube Playables Top 10 Follow-up Report (Nov 29, 2026)</a><a href="/research/youtube-playables-top10-followup-2026-11-24.html">YouTube Playables Top 10 Follow-up Report (Nov 24, 2026)</a>
   </div>
 </footer>
 <!-- SEO-FOOTER-END -->
@@ -162,8 +324,6 @@
     UI.renderGrid(document.getElementById('grid'), shown, state.win);
     const dirEl = document.getElementById('dir');
     dirEl.style.display = state.view === 'movers' ? '' : 'none';
-    document.getElementById('h1').textContent =
-      state.view === 'movers' ? 'Rank movers' : state.view === 'fastest' ? 'Fastest growing' : 'Most played';
     document.getElementById('cnt').textContent =
       all.length.toLocaleString('en-US') + T(' games match', ' 款符合条件') +
       (all.length > 120 ? T(' · showing first 120', ' · 显示前 120') : '');
