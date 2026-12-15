@@ -75,7 +75,7 @@
     competitors: "竞品与大盘 · 77 款全站新游 / 37 款池内新游 / 11 条 Shorts",
     top10: "每周 TOP10 后效 · 50 款长窗口 / 64 款榜外真金 (1.15亿)",
     listing: "上架 (Listing) 管线 · 8 在审 / 22 款轨迹 / 32 审时",
-    sourcing: "平台新热游选品 (12-14) · 5 款纯 HTML5 标的 & 26 款全表"
+    sourcing: "平台新热游选品 (Playables 适配优选) · 9 款纯 HTML5 标的 & 26 款评分全表"
   };
 
   function loadData() {
@@ -1324,20 +1324,23 @@
         const match = rawFeatured.find((rf) => rf.text && rf.text.toLowerCase().includes(p.name.toLowerCase()));
         const url = match ? match.url : "";
         const cover = getGameImg(p.name);
+        const scoreHtml = p.fitScore ? `<span class="tag tag-green">适配 ${p.fitScore}分</span>` : "";
         return `
         <div class="pick-card ${p.priority === "P0" ? "p0" : ""}">
           ${renderThumbHtml(cover, p.name + " (" + p.track + ")", "pick-cover")}
           <div class="pick-head">
             <strong style="font-size:14.5px;">${p.name}</strong>
-            <span class="tag ${pTag}">${p.priority}</span>
+            <div style="display:flex;gap:5px;align-items:center;">${scoreHtml}<span class="tag ${pTag}">${p.priority}</span></div>
           </div>
           <div class="pick-meta">
             <span>${p.platform}</span><span>·</span><strong>${p.rating}</strong><span>(${p.votes} 票)</span>
             <span class="tag ${p.engine === "HTML5" ? "tag-green" : "tag-amber"}">${p.engine}</span>
+            <span class="tag ${p.fit.includes("竖屏") || p.fit.includes("双适配") ? "tag-violet" : "tag-slate"}">${p.fit}</span>
           </div>
-          <div style="font-size:12px;color:var(--primary);font-weight:600;">${p.track} · ${p.fit}</div>
+          <div style="font-size:12px;color:var(--primary);font-weight:600;">命中赛道：${p.track}</div>
+          ${p.benchmark ? `<div style="font-size:11.5px;color:var(--emerald);background:var(--emerald-soft);padding:5px 8px;border-radius:6px;">📈 ${escHtml(p.benchmark)}</div>` : ""}
           <div class="pick-reason">${p.reason}</div>
-          ${url ? `<div style="margin-top:auto;padding-top:4px;"><a class="ext-link" href="${escHtml(url)}" target="_blank" rel="noopener">打开原游戏 ↗</a></div>` : ""}
+          ${url ? `<div style="margin-top:auto;padding-top:4px;"><a class="ext-link" href="${escHtml(url)}" target="_blank" rel="noopener">打开原游戏试玩 ↗</a></div>` : ""}
         </div>`;
       })
       .join("");
@@ -1347,25 +1350,30 @@
     const all = (FULL.sourcing && FULL.sourcing.candidates26) || [];
     const q = candidateSearch.trim().toLowerCase();
     const list = all.filter((c) => {
-      if (q && !(c.game.toLowerCase().includes(q) || c.engine.toLowerCase().includes(q))) return false;
+      if (q && !((c.game || "").toLowerCase().includes(q) || (c.engine || "").toLowerCase().includes(q) || (c.track || "").toLowerCase().includes(q))) return false;
       if (candidateFilter === "all") return true;
+      if (candidateFilter === "FIT80") return Number(c.fitScore || 0) >= 80;
       if (candidateFilter === "HTML5") return (c.engine || "").toUpperCase().includes("HTML5");
       return c.source === candidateFilter;
     });
     document.getElementById("candidatesTableBody").innerHTML = list
-      .map(
-        (c) => `
+      .map((c) => {
+        const score = Number(c.fitScore || 0);
+        const sTag = score >= 90 ? "tag-green" : score >= 80 ? "tag-blue" : score >= 60 ? "tag-amber" : "tag-red";
+        const isAvoid = String(c.track || "").includes("🚫");
+        const ori = c.orientation && c.orientation !== "—" ? c.orientation.replace("Landscape / Portrait", "双屏").replace("Portrait", "竖屏").replace("Landscape", "横屏") : "—";
+        const nameHtml = c.url ? `<a class="ext-link" href="${escHtml(c.url)}" target="_blank" rel="noopener">${escHtml(c.game)} ↗</a>` : `<strong>${escHtml(c.game)}</strong>`;
+        return `
       <tr>
         <td>${escHtml(c.rank)}</td>
-        <td><strong>${escHtml(c.game)}</strong></td>
-        <td class="num">${escHtml(c.rating)}</td>
-        <td class="num">${escHtml(c.votes)}</td>
+        <td>${nameHtml}</td>
+        <td class="num"><span class="tag ${sTag}">${score}分</span></td>
+        <td><span class="tag ${isAvoid ? "tag-red" : "tag-slate"}">${escHtml(c.track || "—")}</span></td>
+        <td class="num"><strong>★${escHtml(c.rating)}</strong> <span style="font-size:11px;color:var(--text-muted);">(${escHtml(c.votes)})</span></td>
+        <td><span class="tag ${(c.engine || "").includes("HTML5") ? "tag-green" : "tag-slate"}">${escHtml(c.engine)}</span> <span style="font-size:11px;color:var(--text-muted);">${escHtml(ori)}</span></td>
         <td><span class="tag ${c.source === "CG" ? "tag-violet" : "tag-blue"}">${escHtml(c.source)}</span></td>
-        <td style="font-size:12px;color:var(--text-secondary);">${escHtml(c.launch)}</td>
-        <td><span class="tag ${(c.engine || "").includes("HTML5") ? "tag-green" : "tag-slate"}">${escHtml(c.engine)}</span></td>
-        <td><span class="tag ${c.inPlayables === "否" ? "tag-green" : "tag-amber"}">${escHtml(c.inPlayables)}</span></td>
-      </tr>`
-      )
+      </tr>`;
+      })
       .join("");
   }
 

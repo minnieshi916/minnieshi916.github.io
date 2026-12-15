@@ -135,11 +135,20 @@
     if (!el) return;
     const path = location.pathname;
     const p = path.split('/').pop() || 'index.html';
+    const view = new URLSearchParams(location.search).get('view') || '';
     const items = NAV().map(([href, ico, label]) => {
       const base = href.replace(/^\//, '').split('?')[0];
-      const isMatch = base === p
-        || (path.startsWith('/blog/') && base === 'blog.html')
-        || (path.startsWith('/research/') && base === 'research.html');
+      const isFastestLink = href.includes('view=fastest');
+      let isMatch = false;
+      if (base === 'index.html' && (p === 'index.html' || p === '')) {
+        isMatch = isFastestLink ? (view === 'fastest') : (view !== 'fastest');
+      } else {
+        isMatch = base === p
+          || (path.startsWith('/blog/') && base === 'blog.html')
+          || (path.startsWith('/research/') && base === 'research.html')
+          || (path.startsWith('/publisher/') && base === 'publishers.html')
+          || (path.startsWith('/game/') && base === 'index.html' && !isFastestLink);
+      }
       const active = isMatch ? ' active' : '';
       return `<a class="nav-item${active}" href="${href}"><span class="ico">${ico}</span>${label}</a>`;
     }).join('');

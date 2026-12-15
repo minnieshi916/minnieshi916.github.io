@@ -493,25 +493,25 @@
         <!-- VIEW 6: Sourcing & Picks (8 full cards with links + 26 full candidates) -->
         <section class="view-section" id="view-sourcing">
           <div class="callout-banner">
-            <div style="font-size:20px;">⏱️</div>
+            <div style="font-size:20px;">🎯</div>
             <div>
-              <strong>抢跑窗口提醒：</strong>扫描 CrazyGames (70款) + Poki (129款) 共 <strong>199 款新游</strong>，仅 <strong>2 款</strong>已进 Playables，<strong>197 款尚未搬运</strong>。P0/P1 纯 HTML5 标的大概率在 <strong>4–8 周内</strong>被 Playgama / Mediacube 搬走，需尽快立项抢位。
+              <strong>Playables 选品模型（按「起量快 &amp; 64 款榜外真金 1.15 亿」数据重排）：</strong>从 199 款 CG+Poki 新游中剔除多人/.io/Unity 6，按<strong>赛道命中(38%) + HTML5低移植成本(25%) + 竖屏/双屏适配(15%) + 口碑票数(22%)</strong>打分，新挖出原报告遗漏的 4 款高适配宝藏（<code>Slicely Done!</code> 原生竖屏解压、<code>Junk To Jackpot</code> 修车模拟、<code>Deadly Drive</code> 物理破坏、<code>Doctor Clinic</code> 诊所模拟），共精选 <strong>9 款纯 HTML5 优先标的</strong>。
             </div>
           </div>
 
-          <div class="grid-3" id="tracksGrid"></div>
+          <div class="grid-2" id="tracksGrid"></div>
 
           <div class="card">
             <div class="card-header">
               <div>
-                <div class="card-title">⭐ 重点推荐标的 (2026-12-14 最新 5 款 · 均纯 HTML5)</div>
-                <div class="card-sub">按优先级与移植性价比排序 · 附原游戏直达链接</div>
+                <div class="card-title">⭐ Playables 强适配精选标的 (9 款 · 100% 纯 HTML5 · 附适配分与榜外真金对标)</div>
+                <div class="card-sub">按 Playables 适配分与抢位价值排序 · 点击封面查看大图 / 点击直达原游戏试玩</div>
               </div>
               <div class="filter-pills" id="pickPriorityFilter">
-                <button class="pill-btn active" data-p="all">全部 (5)</button>
-                <button class="pill-btn" data-p="P0">P0 (1)</button>
-                <button class="pill-btn" data-p="P1">P1 (3)</button>
-                <button class="pill-btn" data-p="P2">P2 (1)</button>
+                <button class="pill-btn active" data-p="all">全部 (9)</button>
+                <button class="pill-btn" data-p="P0">P0 立刻抢位 (3)</button>
+                <button class="pill-btn" data-p="P1">P1 重点跟进 (4)</button>
+                <button class="pill-btn" data-p="P2">P2 特色备选 (2)</button>
               </div>
             </div>
             <div class="pick-grid" id="featuredPicksGrid"></div>
@@ -521,17 +521,18 @@
             <div class="card">
               <div class="card-header">
                 <div>
-                  <div class="card-title">📋 本批全部深挖候选明细 (完整 26 款)</div>
-                  <div class="card-sub">CrazyGames 20 款 + Poki 6 款 · 支持搜索与筛选</div>
+                  <div class="card-title">📋 本批全部深挖候选明细 (完整 26 款 · 按 Playables 适配分降序)</div>
+                  <div class="card-sub">CrazyGames 20 款 + Poki 6 款 · 自动标出命中赛道与避坑项</div>
                 </div>
               </div>
               <div class="table-controls">
-                <input type="text" class="search-input" id="candidateSearch" placeholder="搜索游戏名或引擎..." />
+                <input type="text" class="search-input" id="candidateSearch" placeholder="搜索游戏名、赛道或引擎..." />
                 <div class="filter-pills" id="candidatePlatformFilter">
                   <button class="pill-btn active" data-plat="all">全部 (26)</button>
+                  <button class="pill-btn" data-plat="FIT80">高适配 ≥80分</button>
+                  <button class="pill-btn" data-plat="HTML5">仅 HTML5</button>
                   <button class="pill-btn" data-plat="CG">CrazyGames (20)</button>
                   <button class="pill-btn" data-plat="Poki">Poki (6)</button>
-                  <button class="pill-btn" data-plat="HTML5">仅 HTML5</button>
                 </div>
               </div>
               <div class="table-wrap table-scroll-tall">
@@ -540,12 +541,11 @@
                     <tr>
                       <th>#</th>
                       <th>游戏名称</th>
-                      <th class="num">评分</th>
-                      <th class="num">票数</th>
+                      <th class="num">适配分</th>
+                      <th>赛道 / 避坑</th>
+                      <th class="num">评分 / 票数</th>
+                      <th>引擎 / 屏幕</th>
                       <th>来源</th>
-                      <th>上线时间</th>
-                      <th>移植判断</th>
-                      <th>已进Playables</th>
                     </tr>
                   </thead>
                   <tbody id="candidatesTableBody"></tbody>

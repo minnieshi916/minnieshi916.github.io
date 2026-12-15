@@ -75,11 +75,11 @@ window.WEEKLY_REPORT_DATA = {
     },
     {
       id: "sourcing",
-      label: "新热游选品 (12-14)",
-      value: "5 重点标的",
-      delta: "P0: Idle Lava King",
+      label: "新热游选品 (Playables优选)",
+      value: "9 强适配标的",
+      delta: "3 P0 · 纯HTML5",
       deltaType: "up",
-      sub: "26 款深挖候选 · 5款均纯HTML5",
+      sub: "对标64款榜外真金 · 均未进Playables",
       source: "新热游选品",
       tab: "sourcing"
     }
@@ -319,7 +319,7 @@ window.WEEKLY_REPORT_DATA = {
     ]
   },
 
-  // 6. 平台新热游选品 (2026-12-14)
+  // 6. 平台新热游选品 (2026-12-14 · 按「起量快 & 榜外真金」Playables 适配度重排)
   sourcing: {
     scanDate: "2026-12-14",
     totalScanned: 199,
@@ -329,21 +329,26 @@ window.WEEKLY_REPORT_DATA = {
     untapped: 197,
     deepDived: 26,
     tracks: [
-      { num: "01", title: "模拟经营 · 清洁/美化/经营", ref: "模拟占榜外真金大头 · 本期 Airport Tycoon (★9.0, 498票) 命中", color: "blue" },
-      { num: "02", title: "+1 增量 / 点击器", ref: "对标障碍赛+1速度日均34.9万 · 本期 Idle Lava King (★9.4) / Rollworks 命中", color: "violet" },
-      { num: "03", title: "破坏物理沙盒 × +1 增量", ref: "对标汽车碰撞727万/TNT沙盒322万 · 本期 Wall Puncher (★8.8) 双赛道交集", color: "amber" }
+      { num: "01", title: "模拟经营 · 清洁/美容/修车/诊所", ref: "榜外真金 32 款占 50%｜对标：梦幻蛋糕 823万(24.2万/天)、水疗沙龙 778万、犯罪现场ASMR(29.7万/天)、光亮车库 375万(20.8万/天)", color: "blue" },
+      { num: "02", title: "+1 增量 / 点击器 / Obby 爬高", ref: "全站日均增速第一｜对标：障碍赛+1速度 909万(35.0万/天)、+1翅膀逃脱 279万、我方+1肌肉碾墙(+105%, 人均8.4m)", color: "violet" },
+      { num: "03", title: "物理破坏 / 汽车碰撞 / 解压切割", ref: "长尾倍数王 ×166~202倍｜对标：ASMR清洁 607万(×202)、TNT沙盒 498万(×166)、汽车碰撞 727万、快去厕所 556万(25万/天)", color: "amber" },
+      { num: "04", title: "轻度益智 / 脑洞解压（黑马）", ref: "零语言门槛高留存｜对标：疯狂大脑 344万(18.1万/天)、Dig to Dog 286万、小游戏清洁ASMR 227万", color: "green" }
     ],
     avoidList: [
-      { type: "多人 / .io 类", example: "Wobrix.io", reason: "Playables 缺乏强社交联机场景，留存差" },
-      { type: "中重度肉鸽 / 塔防", example: "Runebound Depths / Kingdom War: TD", reason: "不符合 3–10 分钟短会话心智" },
-      { type: "Unity 6 重资产", example: "Indian Bike Driving 3D / Soviet Car Derby", reason: "包体与移植成本过高，性价比低" }
+      { type: "多人 / .io 联机类", example: "Gelly.io / kingsclash.io / Windlings / Ramp Car Chase", reason: "Playables 缺乏强联机社交场景，且冷启动留存差，直接排除" },
+      { type: "Unity 6 重资产 / 3D 射击", example: "CQB: Engagement Warfare / Final Barricade", reason: "包体大、加载慢、移植成本高，不符合 Playables 秒开体验" },
+      { type: "中重度肉鸽 / 长局策略", example: "Runebound Depths / Kingdom War: TD", reason: "违背 3–8 分钟短会话心智，次留与完播率低" }
     ],
     featuredPicks: [
-      { priority: "P0", name: "Idle Lava King", platform: "CrazyGames", rating: "★ 9.4", votes: 161, engine: "HTML5", fit: "桌面/移动全平台 · 横屏", track: "Clicker · Incremental · Idle", reason: "9.4 分、Clicker + Incremental + Idle，正中我们最强的 +1 增量赛道；HTML5 全平台已验证，这批里形态最贴 Playables 的一款。" },
-      { priority: "P1", name: "Wall Puncher", platform: "CrazyGames", rating: "★ 8.8", votes: 111, engine: "HTML5", fit: "全平台 · 横屏", track: "Destroy · Incremental · Idle", reason: "破坏沙盒 × +1 增量双赛道交集，高度贴合我方《+1 肌肉碾墙》(+236%) 验证模型，HTML5 移植成本低。" },
-      { priority: "P1", name: "Airport Tycoon", platform: "CrazyGames", rating: "★ 9.0", votes: 498, engine: "HTML5", fit: "全平台 · 横屏", track: "Simulation · Business · Idle", reason: "9.0 分 / 498 票高口碑验证，模拟经营赛道占榜外真金起量款大头，纯 HTML5 值得抢先搬运。" },
-      { priority: "P1", name: "Rollworks : Dice Clicker", platform: "CrazyGames", rating: "★ 8.7", votes: 130, engine: "HTML5", fit: "全平台 · 横屏", track: "Clicker · Incremental · Collect", reason: "Clicker + Incremental + Idle + Collect，+1 增量赛道叠加骰子题材差异化，HTML5 原生。" },
-      { priority: "P2", name: "Japanese parkour", platform: "CrazyGames", rating: "★ 9.2", votes: 637, engine: "HTML5", fit: "全平台 · 横屏", track: "Action · Obstacle", reason: "9.2 分 / 637 票（本批票数最高），HTML5 跑酷形态成熟，但赛道契合度一般，列为 P2 观察。" }
+      { priority: "P0", fitScore: 97, name: "Airport Tycoon", platform: "CrazyGames", rating: "★ 9.0", votes: 498, engine: "HTML5", fit: "横竖屏双适配", track: "模拟经营/大亨", benchmark: "对标榜外真金 32 款模拟大盘 (梦幻蛋糕 823万 / 我方牛排馆 185万)", reason: "9.0 分 / 498 票高口碑验证，模拟经营+放置循环正中「榜外真金」占比 50% 的第一大品类；纯 HTML5 双屏全适配，抢跑优先级最高。" },
+      { priority: "P0", fitScore: 96, name: "Idle Lava King", platform: "CrazyGames", rating: "★ 9.4", votes: 161, engine: "HTML5", fit: "横竖屏双适配", track: "+1增量/点击", benchmark: "对标全站最快赛道：障碍赛+1速度 (日均 35.0万/天)", reason: "9.4 分本批最高口碑，Clicker + Incremental + Idle 数值爽感极强；纯 HTML5 横竖屏全适配，4–8 周内极易被 Playgama/Mediacube 搬走。" },
+      { priority: "P0", fitScore: 93, name: "Slicely Done!", platform: "CrazyGames", rating: "★ 8.6", votes: 347, engine: "HTML5", fit: "原生竖屏 Portrait", track: "物理切割/ASMR解压", benchmark: "对标 ASMR清洁大师 (607万, ×202倍) / 犯罪现场ASMR (29.7万/天)", reason: "原报告漏掉的宝藏！原生竖屏 HTML5 + 物理切割解压（Relaxing·Physics·Puzzle），347 票验证，零语言门槛，天然契合 Playables 竖屏单指与 Shorts 前 3 秒钩子。" },
+      { priority: "P1", fitScore: 91, name: "Deadly Drive", platform: "CrazyGames", rating: "★ 9.2", votes: 316, engine: "HTML5", fit: "横屏 Landscape", track: "物理汽车破坏", benchmark: "对标汽车碰撞沙盒 (727万) / TNT沙盒 (498万, ×166倍)", reason: "9.2 超高分 / 316 票，纯 HTML5 物理驾驶破坏题材；碰撞/飞车反馈在 Playables 与 Shorts 上极易起量。" },
+      { priority: "P1", fitScore: 90, name: "Junk To Jackpot: Car Dealer Sim", platform: "CrazyGames", rating: "★ 9.0", votes: 252, engine: "HTML5", fit: "横屏 Landscape", track: "修车/车商模拟", benchmark: "对标光亮车库-汽车ASMR (375万, 20.8万/天) / 重型建筑模拟 (346万)", reason: "原报告漏掉的高分模拟！9.0 分 / 252 票纯 HTML5，“废车翻新→交易暴富”自带强爽感与视觉反差，精准命中汽车模拟榜外真金赛道。" },
+      { priority: "P1", fitScore: 90, name: "Rollworks : Dice Clicker", platform: "CrazyGames", rating: "★ 8.7", votes: 130, engine: "HTML5", fit: "横竖屏双适配", track: "+1增量/骰子点击", benchmark: "对标 +1 增量点击赛道 (日均 11万~35万/天)", reason: "纯 HTML5 横竖屏双适配，Clicker + Incremental + Collect 叠加骰子随机爽感，差异化强、移植成本极低。" },
+      { priority: "P1", fitScore: 87, name: "Wall Puncher", platform: "CrazyGames", rating: "★ 8.8", votes: 111, engine: "HTML5", fit: "横屏 Landscape", track: "破坏×+1增量", benchmark: "直接对标我方《+1 肌肉，可碾碎墙壁》(本周 +105%, 人均 8.4m)", reason: "破坏沙盒 × +1 增量双赛道交集，玩法与我方已验证起量的《+1 肌肉碾墙》高度同源，团队复用经验最快。" },
+      { priority: "P2", fitScore: 84, name: "Doctor Clinic Emergency", platform: "CrazyGames", rating: "★ 8.4", votes: 244, engine: "HTML5", fit: "横屏 Landscape", track: "诊所/医疗模拟", benchmark: "对标 Foot Doctor (W49 #1, 87万) / Zoo Dentist (W50 #3, 63万)", reason: "医疗/诊所模拟连续两周杀入 Playables 周榜 TOP 3（足疗/牙医），纯 HTML5 244 票验证，适合作为快铺测试款。" },
+      { priority: "P2", fitScore: 82, name: "Happy Catch", platform: "CrazyGames", rating: "★ 8.8", votes: 90, engine: "HTML5", fit: "横竖屏双适配", track: "解压收集/放置", benchmark: "对标时尚贴纸 (227万) / 解压收集轻街机", reason: "8.8 分纯 HTML5 双屏全适配，猫咪+解压收集画风讨喜，适合补充轻度休闲梯队。" }
     ]
   }
 };
