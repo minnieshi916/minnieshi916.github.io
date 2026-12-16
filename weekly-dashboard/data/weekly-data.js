@@ -7,7 +7,7 @@ window.WEEKLY_REPORT_DATA = {
     weekLabel: "2026 W50 · 12-07 ~ 12-13",
     period: "2026-12-07（周一）— 2026-12-13（周日）",
     generatedAt: "2026-12-14",
-    dataNotes: "全量 6 份报告（新游追踪 / 我方18款周报 / 竞品追踪 / TOP10后效 / 上架管线 / 新热游选品）均已同步至 W50 (12-07 ~ 12-13)；缺数据列按铁律标「—」不补0。",
+    dataNotes: "全量 6 份报告均已同步至 W50 (12-07 ~ 12-13)；我方 18 款业务明细已于 12-16 补抓完整 7 天后台 DAU/时长/崩溃率（含 3 款最新上线新游）。",
     sourceUrl: "https://playables-0920.app.workbuddy.host/?sharecode=NF2FYGKEIF",
     historyArchives: [
       { category: "Playables 周报", count: 5, latest: "2026-12-14", dates: ["2026-12-14", "2026-11-30", "2026-11-29", "2026-11-23", "2026-11-16"] },
@@ -22,35 +22,35 @@ window.WEEKLY_REPORT_DATA = {
   executiveKpis: [
     {
       id: "newPlays",
-      label: "我方本周新增游玩",
-      value: "95.4万",
-      raw: 954000,
-      delta: "占总累计 19.7%",
+      label: "我方本周新增游玩 (7天后台)",
+      value: "95.9万",
+      raw: 959359,
+      delta: "18款全出数",
       deltaType: "up",
-      sub: "全系累计 483.5万 (+104万)",
-      source: "Playables 周报",
+      sub: "全系累计 488.9万 · 周时长 5.04万h",
+      source: "Playables 后台 12-16",
       tab: "portfolio"
     },
     {
       id: "liveGames",
-      label: "我方在架游戏数",
-      value: "18 款",
-      raw: 18,
-      delta: "本周 +3 新游",
-      deltaType: "up",
-      sub: "连续 12 天零驳回",
-      source: "Playables 周报",
+      label: "账户日均 DAU (7天)",
+      value: "116,304",
+      raw: 116304,
+      delta: "▼22.8% 环比",
+      deltaType: "warn",
+      sub: "12-11 峰值 137,759 · 18款在架",
+      source: "Playables 后台 12-16",
       tab: "portfolio"
     },
     {
       id: "topGrowth",
-      label: "本周爆发增长王",
-      value: "+235.7%",
-      raw: 235.7,
-      delta: "+1 肌肉碾墙 4.1万",
+      label: "新游时长王 (+1拍击)",
+      value: "10.33 分钟",
+      raw: 10.33,
+      delta: "崩溃仅 0.86%",
       deltaType: "up",
-      sub: "城市要塞 +192.3% · 土耳其 +96.7%",
-      source: "Playables 周报",
+      sub: "+1肌肉碾墙 8.53m (+136%) · 土耳其 +129%",
+      source: "Playables 后台 12-16",
       tab: "portfolio"
     },
     {
@@ -149,34 +149,36 @@ window.WEEKLY_REPORT_DATA = {
     { id: "w50-a8", priority: "P2", owner: "产品", title: "复盘《+1 肌肉》(+236%) 与《城市要塞》(+192%) 起量因子，复制到后续立项", source: "Playables 周报", status: "todo" }
   ],
 
-  // 2. 我方业务周报 (W50 真实后台 12-07 ~ 12-11 已出数 5 天 + 3 款本周新游公开口径)
+  // 2. 我方业务周报 (W50 完整 7 天后台 12-07 ~ 12-13 + 3 款新游 12-16 实时后台补抓)
   portfolio: {
     dailyDau: [
       { date: "12-07", label: "周一", dau: 119575 },
       { date: "12-08", label: "周二", dau: 106081 },
       { date: "12-09", label: "周三", dau: 122621 },
       { date: "12-10", label: "周四", dau: 85284 },
-      { date: "12-11", label: "周五 (峰值)", dau: 137759 }
+      { date: "12-11", label: "周五 (峰值)", dau: 137759 },
+      { date: "12-12", label: "周六", dau: 135274 },
+      { date: "12-13", label: "周日", dau: 107531 }
     ],
     games: [
-      { name: "主厨请——牛排馆", en: "Chef Please - Steak House", launch: "11-16", totalPlays: 1702519, weeklyNew: 417819, wowPct: -19.0, sharePct: 64.5, avgDau: 74275, peakDau: 86724, peakDate: "12-07", hours: 19144, avgMin: 4.95, sessions: 1.13, crashRate: 1.64, tag: "核心主力" },
-      { name: "厨师请——披萨角", en: "Chef Please - Pizza Corner", launch: "11-18", totalPlays: 359778, weeklyNew: 68779, wowPct: -65.3, sharePct: 10.6, avgDau: 12134, peakDau: 17694, peakDate: "12-09", hours: 2805, avgMin: 4.45, sessions: 1.13, crashRate: 1.15, tag: "回落关注" },
-      { name: "请主厨——土耳其厨房", en: "Chef Please - Turkish Kitchen", launch: "11-27", totalPlays: 84842, weeklyNew: 42150, wowPct: 176.5, sharePct: 6.5, avgDau: 7468, peakDau: 14937, peakDate: "12-11", hours: 1321, avgMin: 4.62, sessions: 1.13, crashRate: 1.82, tag: "高增长" },
-      { name: "城市要塞", en: "City Fortress", launch: "11-24", totalPlays: 63903, weeklyNew: 33702, wowPct: 137.7, sharePct: 5.2, avgDau: 5316, peakDau: 12641, peakDate: "12-08", hours: 1968, avgMin: 6.07, sessions: 1.27, crashRate: 5.93, tag: "爆发/高崩溃" },
-      { name: "+1 肌肉，可碾碎墙壁", en: "+1 Muscle to Crush Walls", launch: "12-01", totalPlays: 44917, weeklyNew: 27126, wowPct: 105.2, sharePct: 4.2, avgDau: 4736, peakDau: 6460, peakDate: "12-07", hours: 2066, avgMin: 8.41, sessions: 1.15, crashRate: 1.88, tag: "爆发增长" },
-      { name: "追逐大亨", en: "Chase Tycoon", launch: "09-16", totalPlays: 521321, weeklyNew: 21321, wowPct: -68.3, sharePct: 3.3, avgDau: 3894, peakDau: 6115, peakDate: "12-11", hours: 453, avgMin: 2.92, sessions: 1.10, crashRate: 1.10, tag: "回落关注" },
-      { name: "弹跳推动器", en: "Bounce Pusher", launch: "10-15", totalPlays: 520120, weeklyNew: 20120, wowPct: -14.4, sharePct: 3.1, avgDau: 3552, peakDau: 5086, peakDate: "12-09", hours: 968, avgMin: 5.22, sessions: 1.13, crashRate: 1.23, tag: "稳态" },
-      { name: "Copperline Rally", en: "Copperline Rally", launch: "12-08", totalPlays: 14000, weeklyNew: 14000, wowPct: null, sharePct: 1.5, avgDau: null, peakDau: null, peakDate: "", hours: null, avgMin: null, sessions: null, crashRate: null, tag: "本周新游" },
-      { name: "物理球", en: "Physics Ball", launch: "08-22", totalPlays: 972808, weeklyNew: 12808, wowPct: -45.0, sharePct: 2.0, avgDau: 2191, peakDau: 4546, peakDate: "12-11", hours: 495, avgMin: 6.36, sessions: 1.17, crashRate: 1.46, tag: "下滑预警" },
-      { name: "+1 Muscle Power Slap", en: "+1 Muscle Power Slap", launch: "12-10", totalPlays: 10000, weeklyNew: 10000, wowPct: null, sharePct: 1.0, avgDau: null, peakDau: null, peakDate: "", hours: null, avgMin: null, sessions: null, crashRate: null, tag: "本周新游" },
-      { name: "Obby: Puffy Keycaps", en: "Obby: Puffy Keycaps", launch: "12-09", totalPlays: 10000, weeklyNew: 10000, wowPct: null, sharePct: 1.0, avgDau: null, peakDau: null, peakDate: "", hours: null, avgMin: null, sessions: null, crashRate: null, tag: "本周新游" },
-      { name: "阁楼主", en: "Loft Master", launch: "10-21", totalPlays: 161710, weeklyNew: 1710, wowPct: -35.9, sharePct: 0.3, avgDau: 302, peakDau: 389, peakDate: "12-11", hours: 65, avgMin: 4.50, sessions: 1.13, crashRate: 4.22, tag: "高崩溃" },
-      { name: "突袭战", en: "Raid Battle", launch: "10-21", totalPlays: 111036, weeklyNew: 1036, wowPct: -91.0, sharePct: 0.2, avgDau: 171, peakDau: 228, peakDate: "12-07", hours: 55, avgMin: 6.04, sessions: 1.21, crashRate: 1.60, tag: "下滑预警" },
-      { name: "黏糊糊大餐：黏液盛宴", en: "Goo Gobble: Slime Feast", launch: "12-04", totalPlays: 6022, weeklyNew: 426, wowPct: -83.8, sharePct: 0.1, avgDau: 75, peakDau: 113, peakDate: "12-07", hours: 17, avgMin: 4.18, sessions: 1.13, crashRate: 1.69, tag: "下滑预警" },
-      { name: "我的鱼", en: "My Fish", launch: "11-10", totalPlays: 7660, weeklyNew: 367, wowPct: -33.4, sharePct: 0.1, avgDau: 64, peakDau: 84, peakDate: "12-11", hours: 19, avgMin: 6.30, sessions: 1.15, crashRate: 3.77, tag: "高崩溃" },
-      { name: "喷气农场大亨", en: "Jet Farm Tycoon", launch: "11-26", totalPlays: 6339, weeklyNew: 257, wowPct: -53.0, sharePct: 0.0, avgDau: 48, peakDau: 69, peakDate: "12-07", hours: 3, avgMin: 1.24, sessions: 1.06, crashRate: 1.72, tag: "长尾" },
-      { name: "泡泡链接：数字合并", en: "Bubble Link: Number Merge", launch: "12-03", totalPlays: 2094, weeklyNew: 195, wowPct: -89.1, sharePct: 0.0, avgDau: 23, peakDau: 31, peakDate: "12-09", hours: 11, avgMin: 7.77, sessions: 1.67, crashRate: 0.41, tag: "下滑预警" },
-      { name: "电路工匠：拼图", en: "Circuit Craftsman: Puzzle", launch: "11-09", totalPlays: 3785, weeklyNew: 72, wowPct: -44.2, sharePct: 0.0, avgDau: 14, peakDau: 20, peakDate: "12-08", hours: 2, avgMin: 3.05, sessions: 1.01, crashRate: 1.82, tag: "长尾" }
+      { name: "主厨请——牛排馆", en: "Chef Please - Steak House", launch: "11-16", totalPlays: 1871955, weeklyNew: 587255, wowPct: -17.2, sharePct: 61.2, avgDau: 74637, peakDau: 87015, peakDate: "12-12", hours: 30916, avgMin: 4.99, sessions: 1.12, crashRate: 1.63, tag: "核心主力" },
+      { name: "厨师请——披萨角", en: "Chef Please - Pizza Corner", launch: "11-18", totalPlays: 390653, weeklyNew: 99654, wowPct: -55.6, sharePct: 10.4, avgDau: 12576, peakDau: 17694, peakDate: "12-09", hours: 4625, avgMin: 4.57, sessions: 1.13, crashRate: 1.28, tag: "回落关注" },
+      { name: "请主厨——土耳其厨房", en: "Chef Please - Turkish Kitchen", launch: "11-27", totalPlays: 118029, weeklyNew: 75337, wowPct: 129.4, sharePct: 7.9, avgDau: 9524, peakDau: 17963, peakDate: "12-12", hours: 2824, avgMin: 4.54, sessions: 1.13, crashRate: 1.79, tag: "爆发增长" },
+      { name: "+1 肌肉，可碾碎墙壁", en: "+1 Muscle to Crush Walls", launch: "12-01", totalPlays: 59843, weeklyNew: 42052, wowPct: 136.4, sharePct: 4.4, avgDau: 5181, peakDau: 7518, peakDate: "12-13", hours: 3366, avgMin: 8.53, sessions: 1.16, crashRate: 2.14, tag: "爆发/高时长" },
+      { name: "城市要塞", en: "City Fortress", launch: "11-24", totalPlays: 68176, weeklyNew: 37975, wowPct: 84.6, sharePct: 4.0, avgDau: 4267, peakDau: 12641, peakDate: "12-08", hours: 2831, avgMin: 6.39, sessions: 1.27, crashRate: 6.04, tag: "爆发/高崩溃" },
+      { name: "追逐大亨", en: "Chase Tycoon", launch: "09-16", totalPlays: 532193, weeklyNew: 32193, wowPct: -63.9, sharePct: 3.4, avgDau: 4211, peakDau: 6487, peakDate: "12-12", hours: 892, avgMin: 2.75, sessions: 1.09, crashRate: 1.11, tag: "回落关注" },
+      { name: "弹跳推动器", en: "Bounce Pusher", launch: "10-15", totalPlays: 527997, weeklyNew: 27997, wowPct: -10.0, sharePct: 2.9, avgDau: 3513, peakDau: 5086, peakDate: "12-09", hours: 1575, avgMin: 5.32, sessions: 1.14, crashRate: 1.25, tag: "稳态" },
+      { name: "Copperline Rally", en: "Copperline Rally", launch: "12-08", totalPlays: 20041, weeklyNew: 15470, wowPct: null, sharePct: 1.6, avgDau: 1940, peakDau: 5826, peakDate: "12-08", hours: 694, avgMin: 4.30, sessions: 1.14, crashRate: 1.22, tag: "本周新游" },
+      { name: "物理球", en: "Physics Ball", launch: "08-22", totalPlays: 974194, weeklyNew: 14194, wowPct: -63.7, sharePct: 1.5, avgDau: 1702, peakDau: 4546, peakDate: "12-11", hours: 884, avgMin: 4.84, sessions: 1.19, crashRate: 1.16, tag: "下滑预警" },
+      { name: "+1 Muscle Power Slap", en: "+1 Muscle Power Slap", launch: "12-10", totalPlays: 13568, weeklyNew: 11397, wowPct: null, sharePct: 1.2, avgDau: 2353, peakDau: 3353, peakDate: "12-10", hours: 1037, avgMin: 10.33, sessions: 1.21, crashRate: 0.86, tag: "本周新游" },
+      { name: "Obby: Puffy Keycaps", en: "Obby: Puffy Keycaps", launch: "12-09", totalPlays: 11872, weeklyNew: 10201, wowPct: null, sharePct: 1.1, avgDau: 1500, peakDau: 4626, peakDate: "12-09", hours: 472, avgMin: 3.33, sessions: 1.13, crashRate: 1.34, tag: "本周新游" },
+      { name: "阁楼主", en: "Loft Master", launch: "10-21", totalPlays: 162449, weeklyNew: 2449, wowPct: -30.7, sharePct: 0.3, avgDau: 309, peakDau: 389, peakDate: "12-11", hours: 113, avgMin: 4.48, sessions: 1.13, crashRate: 4.15, tag: "高崩溃" },
+      { name: "突袭战", en: "Raid Battle", launch: "10-21", totalPlays: 111369, weeklyNew: 1369, wowPct: -90.2, sharePct: 0.1, avgDau: 161, peakDau: 228, peakDate: "12-07", hours: 86, avgMin: 6.01, sessions: 1.21, crashRate: 2.07, tag: "下滑预警" },
+      { name: "我的鱼", en: "My Fish", launch: "11-10", totalPlays: 7849, weeklyNew: 556, wowPct: -23.3, sharePct: 0.1, avgDau: 68, peakDau: 86, peakDate: "12-12", hours: 32, avgMin: 5.92, sessions: 1.17, crashRate: 3.74, tag: "高崩溃" },
+      { name: "黏糊糊大餐：黏液盛宴", en: "Goo Gobble: Slime Feast", launch: "12-04", totalPlays: 6139, weeklyNew: 543, wowPct: -90.3, sharePct: 0.1, avgDau: 69, peakDau: 113, peakDate: "12-07", hours: 24, avgMin: 3.77, sessions: 1.12, crashRate: 1.21, tag: "下滑预警" },
+      { name: "喷气农场大亨", en: "Jet Farm Tycoon", launch: "11-26", totalPlays: 6427, weeklyNew: 345, wowPct: -45.8, sharePct: 0.0, avgDau: 46, peakDau: 69, peakDate: "12-07", hours: 6, avgMin: 1.36, sessions: 1.06, crashRate: 2.30, tag: "长尾" },
+      { name: "泡泡链接：数字合并", en: "Bubble Link: Number Merge", launch: "12-03", totalPlays: 2155, weeklyNew: 256, wowPct: -86.5, sharePct: 0.0, avgDau: 22, peakDau: 31, peakDate: "12-09", hours: 16, avgMin: 7.94, sessions: 1.68, crashRate: 0.29, tag: "高时长/长尾" },
+      { name: "电路工匠：拼图", en: "Circuit Craftsman: Puzzle", launch: "11-09", totalPlays: 3829, weeklyNew: 116, wowPct: -27.5, sharePct: 0.0, avgDau: 16, peakDau: 25, peakDate: "12-13", hours: 3, avgMin: 2.75, sessions: 1.02, crashRate: 1.30, tag: "长尾" }
     ],
     chefSeries: [
       { name: "牛排馆 (11-16)", d1: 3758, trough: 352, troughDay: "D3", peak: 223940, peakDay: "D12", multiplier: "25.6x", postWindowRetain: "46%", last3Avg: 93115 },
