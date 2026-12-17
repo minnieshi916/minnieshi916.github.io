@@ -3,8 +3,10 @@
   const STORAGE_ACTIONS_KEY = "playables_weekly_actions_done_v1";
 
   let DATA = loadData();
-  const FULL = window.FULL_DETAILS || {};
+  let FULL = window.FULL_DETAILS || {};
   const IMG_MAP = window.GAME_IMAGES || { games: {}, shorts: {} };
+  const ARCHIVE_INDEX = window.WEEKLY_ARCHIVE_INDEX || [];
+  let currentWeekId = ARCHIVE_INDEX.length ? ARCHIVE_INDEX[0].id : "latest";
   let charts = {};
 
   function getGameImg(name, altName) {
@@ -153,10 +155,79 @@
 
   // ---- Meta ----
   function renderMeta() {
-    document.getElementById("weekLabelText").textContent = DATA.meta.weekLabel;
+    const wl = document.getElementById("weekLabelText");
+    if (wl) wl.textContent = DATA.meta.weekLabel;
     document.getElementById("dataNotesText").textContent = `${DATA.meta.period} · ${DATA.meta.dataNotes}`;
     const link = document.getElementById("sourceUrlLink");
     if (DATA.meta.sourceUrl) link.href = DATA.meta.sourceUrl;
+  }
+
+  function loadArchiveScript(fileUrl) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = fileUrl + "?t=" + Date.now();
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error("无法加载历史归档：" + fileUrl));
+      document.head.appendChild(s);
+    });
+  }
+
+  async function switchWeek(weekId) {
+    const entry = ARCHIVE_INDEX.find((w) => w.id === weekId);
+    if (!entry) return;
+    currentWeekId = weekId;
+    const banner = document.getElementById("archiveBanner");
+    const bannerText = document.getElementById("archiveBannerText");
+
+    if (entry.isLatest) {
+      DATA = loadData();
+      FULL = window.FULL_DETAILS || {};
+      if (banner) banner.style.display = "none";
+      renderAll();
+      showToast(`📅 已切回最新一期：${DATA.meta.weekLabel}`);
+      return;
+    }
+
+    try {
+      window.WEEKLY_ARCHIVES = window.WEEKLY_ARCHIVES || {};
+      if (!window.WEEKLY_ARCHIVES[weekId]) {
+        await loadArchiveScript(entry.file);
+      }
+      const snap = window.WEEKLY_ARCHIVES[weekId];
+      if (!snap || !snap.weeklyData) throw new Error("归档内容为空");
+      DATA = snap.weeklyData;
+      FULL = snap.fullDetails || {};
+      if (banner && bannerText) {
+        bannerText.textContent = `🕰️ 当前正在查看历史归档：${DATA.meta.weekLabel}（${DATA.meta.period}）`;
+        banner.style.display = "flex";
+      }
+      renderAll();
+      showToast(`📅 已切换至历史归档：${DATA.meta.weekLabel}`);
+    } catch (err) {
+      showToast("⚠️ " + err.message);
+    }
+  }
+
+  function initWeekSelector() {
+    const sel = document.getElementById("weekSelector");
+    if (!sel) return;
+    if (!ARCHIVE_INDEX.length) {
+      sel.innerHTML = `<option value="latest">${escHtml(DATA.meta.weekLabel)}</option>`;
+      return;
+    }
+    sel.innerHTML = ARCHIVE_INDEX.map((w) => `<option value="${escHtml(w.id)}">${escHtml(w.label)}</option>`).join("");
+    sel.value = currentWeekId;
+    sel.addEventListener("change", () => switchWeek(sel.value));
+    const backBtn = document.getElementById("backToLatestBtn");
+    if (backBtn) {
+      backBtn.addEventListener("click", () => {
+        const latest = ARCHIVE_INDEX.find((w) => w.isLatest) || ARCHIVE_INDEX[0];
+        if (latest) {
+          sel.value = latest.id;
+          switchWeek(latest.id);
+        }
+      });
+    }
   }
 
   // ---- VIEW 1: Overview ----
@@ -1626,5 +1697,6 @@ ${actions}
   });
   lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
 
+  initWeekSelector();
   renderAll();
 })();

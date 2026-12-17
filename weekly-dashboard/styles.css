@@ -1153,3 +1153,50 @@ tbody tr.highlight-us:hover {
   gap: 6px;
   margin-top: auto;
 }
+
+/* Historical Week Selector & Archive Banner */
+.week-select-wrap {
+  margin-top: 12px;
+}
+
+.week-select-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  display: block;
+}
+
+.week-select {
+  width: 100%;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  border-radius: 8px;
+  cursor: pointer;
+  outline: none;
+  font-family: inherit;
+}
+
+.week-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.archive-banner {
+  background: var(--amber-soft);
+  border: 1px solid #fcd34d;
+  color: #92400e;
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}

@@ -20,9 +20,9 @@
             <div class="brand-sub">五合一汇总 · 全量明细无省略</div>
           </div>
         </div>
-        <div class="week-pill" id="weekPill">
-          <span class="dot"></span>
-          <span id="weekLabelText">2026 W50 · 12-07 ~ 12-13</span>
+        <div class="week-select-wrap">
+          <label class="week-select-label" for="weekSelector">📅 切换周报期次（含历史归档）</label>
+          <select id="weekSelector" class="week-select"></select>
         </div>
       </div>
 
@@ -80,9 +80,12 @@
       </ul>
 
       <div class="sidebar-footer">
-        <div>已整合 6 页全量数据 · 0 省略</div>
+        <div>已整合 6 页全量数据 · 自动归档</div>
         <a class="source-link" id="sourceUrlLink" href="https://playables-0920.app.workbuddy.host/?sharecode=NF2FYGKEIF" target="_blank" rel="noopener">
           ↗ 打开原始 WorkBuddy 报告
+        </a>
+        <a class="source-link" href="https://playables-0920.app.workbuddy.host/archive.html?sharecode=NF2FYGKEIF" target="_blank" rel="noopener">
+          🗂️ 原始历史归档索引 (15+期)
         </a>
       </div>
     </aside>
@@ -102,6 +105,10 @@
       </header>
 
       <main class="content">
+        <div id="archiveBanner" class="archive-banner" style="display:none;">
+          <span id="archiveBannerText">🕰️ 当前正在查看历史归档</span>
+          <button class="btn" id="backToLatestBtn" style="padding:4px 10px;font-size:12px;">↩ 返回最新一期</button>
+        </div>
         <!-- VIEW 1: Executive Overview -->
         <section class="view-section active" id="view-overview">
           <div class="kpi-grid" id="execKpiGrid"></div>
@@ -592,6 +599,7 @@
   <script src="data/weekly-data.js"></script>
   <script src="data/full-details.js"></script>
   <script src="data/game-images.js"></script>
+  <script src="data/archive/index.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
