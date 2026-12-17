@@ -118,9 +118,9 @@
               <div class="card-header">
                 <div>
                   <div class="card-title">📈 我方账户每日 DAU 趋势</div>
-                  <div class="card-sub">W50 (12-07 ~ 12-13) 完整 7 天后台数据 · 12-11 达峰值 137,759</div>
+                  <div class="card-sub" id="dauTrendSub">W50 (12-07 ~ 12-13) 完整 7 天后台数据 · 12-11 达峰值 137,759</div>
                 </div>
-                <span class="tag tag-amber">日均 116,304 (▼22.8%)</span>
+                <span class="tag tag-amber" id="dauTrendBadge">日均 116,304 (▼22.8%)</span>
               </div>
               <div class="chart-box">
                 <canvas id="chartDailyDau"></canvas>
@@ -131,12 +131,41 @@
               <div class="card-header">
                 <div>
                   <div class="card-title">🍩 本周新增游玩贡献结构</div>
-                  <div class="card-sub">W50 合计 95.4 万次 · 牛排馆占 61.9%</div>
+                  <div class="card-sub" id="contribSub">W50 合计 95.9 万次 · 牛排馆占 61.2%</div>
                 </div>
                 <span class="tag tag-amber">集中度偏高</span>
               </div>
               <div class="chart-box">
                 <canvas id="chartContribution"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cross-Week Comparison & WoW Movers -->
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">🔄 跨周核心大盘对比（W49 vs W50）</div>
+                  <div class="card-sub">同屏对比上周 (11-30~12-06) 与本周 (12-07~12-13) 经营与市场变化</div>
+                </div>
+                <span class="tag tag-blue">多周趋势对比</span>
+              </div>
+              <div class="compare-strip" id="crossWeekStrip"></div>
+              <div class="chart-box" style="height:210px;">
+                <canvas id="chartCrossWeek"></canvas>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">📊 单游戏周环比涨跌榜 (WoW %)</div>
+                  <div class="card-sub">绿色向右 = 起量爆发 · 红色向左 = 环比回落（已剔除刚上线无基数新游）</div>
+                </div>
+              </div>
+              <div class="chart-box-tall">
+                <canvas id="chartWowMovers"></canvas>
               </div>
             </div>
           </div>
@@ -216,9 +245,10 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <div class="card-title">📋 本周新游完整清单 <span class="count-badge" id="newGamesListCount">81 款</span></div>
-                <div class="card-sub">Playables 2026-12-06 快照全量 81 款新游 · 含封面图、类型筛选与实时搜索</div>
+                <div class="card-title">📋 本周新游完整清单 <span class="count-badge" id="newGamesListCount">77 款</span></div>
+                <div class="card-sub">Playables 快照全量新游 · 含封面图、数据条、类型筛选与实时搜索</div>
               </div>
+              <button class="btn btn-sm" id="exportNewGamesCsv">⬇️ 导出 CSV</button>
             </div>
             <div class="table-controls">
               <input type="text" class="search-input" id="newGamesSearch" placeholder="搜索游戏名或发行/研发商..." />
@@ -256,13 +286,32 @@
             </div>
           </div>
 
+          <!-- 4-Quadrant Portfolio Health Bubble Chart -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🎯 我方 18 款游戏「健康度四象限气泡图」（人均时长 × 日均 DAU × 崩溃率）</div>
+                <div class="card-sub">横轴 = 粘性(人均分钟) · 纵轴 = 规模(日均DAU 对数轴) · 气泡大小 = 本周新增 · 悬停查看研发/发行动作建议</div>
+              </div>
+              <div class="quad-legend">
+                <span><i class="quad-dot" style="background:#059669;"></i>健康 (&lt;2%)</span>
+                <span><i class="quad-dot" style="background:#d97706;"></i>关注 (2–4%)</span>
+                <span><i class="quad-dot" style="background:#e11d48;"></i>急修 (&gt;4%)</span>
+              </div>
+            </div>
+            <div class="chart-box-tall">
+              <canvas id="chartHealthQuadrant"></canvas>
+            </div>
+          </div>
+
           <!-- Complete 15-col Game Weekly Table -->
           <div class="card">
             <div class="card-header">
               <div>
-                <div class="card-title">📋 ① 全部 18 款在架游戏完整周报明细 (2026-12-14 最新)</div>
+                <div class="card-title">📋 ① 全部 18 款在架游戏完整周报明细 (含数据条)</div>
                 <div class="card-sub">含上周新增、周增幅、占本周新增、环比 · 点击表头排序</div>
               </div>
+              <button class="btn btn-sm" id="exportPortfolioCsv">⬇️ 导出 CSV</button>
             </div>
             <div class="table-controls">
               <input type="text" class="search-input" id="portfolioSearch" placeholder="搜索游戏中文/英文名..." />
@@ -428,13 +477,16 @@
             <div class="card-header">
               <div>
                 <div class="card-title">📋 后效追踪全量明细 <span class="count-badge" id="top10RowCount"></span></div>
-                <div class="card-sub">全部 50 款长窗口 + 44 款榜外真金 + 6 期历史周榜 (60款) + 本期基线 (10款)</div>
+                <div class="card-sub">全部 50 款长窗口 + 64 款榜外真金 + 6 期历史周榜 (60款) + 本期基线 (10款)</div>
               </div>
-              <div class="filter-pills" id="top10TabPills">
-                <button class="pill-btn active" data-subtab="long">长窗口全榜 (50)</button>
-                <button class="pill-btn" data-subtab="gems">榜外真金全榜 (64)</button>
-                <button class="pill-btn" data-subtab="history">分周历史明细 (6期·60)</button>
-                <button class="pill-btn" data-subtab="baseline">本期基线 12-14 (10)</button>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <button class="btn btn-sm" id="exportTop10Csv">⬇️ 导出当前表 CSV</button>
+                <div class="filter-pills" id="top10TabPills">
+                  <button class="pill-btn active" data-subtab="long">长窗口全榜 (50)</button>
+                  <button class="pill-btn" data-subtab="gems">榜外真金全榜 (64)</button>
+                  <button class="pill-btn" data-subtab="history">分周历史明细 (6期·60)</button>
+                  <button class="pill-btn" data-subtab="baseline">本期基线 12-14 (10)</button>
+                </div>
               </div>
             </div>
             <div class="table-controls">
@@ -508,6 +560,20 @@
 
           <div class="grid-2" id="tracksGrid"></div>
 
+          <!-- Supply vs Hidden Gems Genre Opportunity Chart -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">⚖️ 市场「新游供给 vs 榜外真金」品类红蓝海对比 (%)</div>
+                <div class="card-sub">蓝柱 = 本周全站新游供给占比（大家在做什么）· 橙柱 = 64 款榜外真金占比（什么真正在起量）· 橙高于蓝 = 高胜率蓝海</div>
+              </div>
+              <span class="tag tag-green">模拟胜率最高 (50%真金 vs 39%供给)</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="chartSupplyDemand"></canvas>
+            </div>
+          </div>
+
           <div class="card">
             <div class="card-header">
               <div>
@@ -531,6 +597,7 @@
                   <div class="card-title">📋 本批全部深挖候选明细 (完整 26 款 · 按 Playables 适配分降序)</div>
                   <div class="card-sub">CrazyGames 20 款 + Poki 6 款 · 自动标出命中赛道与避坑项</div>
                 </div>
+                <button class="btn btn-sm" id="exportCandidatesCsv">⬇️ 导出 CSV</button>
               </div>
               <div class="table-controls">
                 <input type="text" class="search-input" id="candidateSearch" placeholder="搜索游戏名、赛道或引擎..." />

@@ -366,19 +366,33 @@ h1, h2, h3, h4 { color: #0f172a !important; }
   color: #dc2626 !important;
   border-color: #fecaca !important;
 }
-.up, .g { color: #059669 !important; }
+.up { color: #059669 !important; }
+.g {
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+  border: 1px solid #bfdbfe !important;
+  border-radius: 6px !important;
+  font-weight: 500 !important;
+}
 .bw, .bar, .bar-bg, .bar-track { background: #e2e8f0 !important; }
 .bw i, .bar > span, .bar > div { background: #2563eb !important; }
 td > div[style*="background:#1"] { background: #e2e8f0 !important; }
 details {
   background: #ffffff !important;
   border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 details summary {
-  color: #334155 !important;
+  color: #0f172a !important;
   background: #f8fafc !important;
+  font-weight: 600 !important;
 }
-details summary:hover { color: #0f172a !important; }
+details summary:hover { color: #2563eb !important; }
+details[open] summary { border-bottom: 1px solid #e2e8f0 !important; }
+details table, details .tbl, table {
+  background: #ffffff !important;
+  color: #1e293b !important;
+}
 .rk, .wk, .num { color: #334155 !important; font-variant-numeric: tabular-nums; }
 table a, td a, .tbl a {
   color: #0f172a !important;

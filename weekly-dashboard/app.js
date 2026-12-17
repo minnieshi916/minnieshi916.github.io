@@ -39,6 +39,35 @@
     return `<img class="${cls}" src="${escHtml(src)}" alt="${escHtml(caption)}" loading="lazy" data-zoom-src="${escHtml(src)}" data-zoom-cap="${escHtml(caption)}" />`;
   }
 
+  function parseWanNum(str) {
+    if (typeof str === "number") return str;
+    const s = String(str || "").replace(/[,+]/g, "").trim();
+    const m = s.match(/([\d.]+)\s*(亿|万)?/);
+    if (!m) return 0;
+    let v = parseFloat(m[1]);
+    if (m[2] === "亿") v *= 100000000;
+    else if (m[2] === "万") v *= 10000;
+    return v;
+  }
+
+  function renderDataBarCell(displayHtml, val, maxVal, color = "rgba(37,99,235,0.13)") {
+    const pct = maxVal > 0 && val > 0 ? Math.min(92, Math.max(4, Math.round((val / maxVal) * 90))) : 0;
+    return `<td class="data-bar-cell">${pct > 0 ? `<div class="data-bar-bg" style="width:${pct}%;background:${color};"></div>` : ""}${displayHtml}</td>`;
+  }
+
+  function downloadCsv(filename, headers, rows) {
+    const esc = (v) => `"${String(v ?? "").replace(/"/g, '""').replace(/\r?\n/g, " ")}"`;
+    const csv = "\uFEFF" + [headers.map(esc).join(","), ...rows.map((r) => r.map(esc).join(","))].join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast(`⬇️ 已导出 ${filename} (${rows.length} 行)`);
+  }
+
   let portfolioState = { search: "", filter: "all", sortKey: "weeklyNew", sortDir: "desc" };
   let compSubtab = "pubs";
   let compSearch = "";
@@ -285,6 +314,15 @@
     if (typeof Chart !== "undefined") {
       const dauData = DATA.portfolio.dailyDau;
       const maxDau = Math.max(...dauData.map((d) => d.dau));
+      const peakItem = dauData.find((d) => d.dau === maxDau) || dauData[0];
+      const avgDauCalc = Math.round(dauData.reduce((a, b) => a + b.dau, 0) / Math.max(1, dauData.length));
+      const dauSub = document.getElementById("dauTrendSub");
+      const dauBadge = document.getElementById("dauTrendBadge");
+      if (dauSub && dauData.length) {
+        dauSub.textContent = `${DATA.meta.weekLabel} (${dauData[0].date} ~ ${dauData[dauData.length - 1].date}) 已出数 ${dauData.length} 天 · ${peakItem.date} 峰值 ${fmtNum(maxDau)}`;
+      }
+      if (dauBadge) dauBadge.textContent = `日均 ${fmtNum(avgDauCalc)}`;
+
       charts.dailyDau = new Chart(document.getElementById("chartDailyDau"), {
         type: "bar",
         data: {
@@ -314,12 +352,18 @@
       });
 
       const gamesSorted = [...DATA.portfolio.games].sort((a, b) => b.weeklyNew - a.weeklyNew);
+      const totalNewCalc = gamesSorted.reduce((acc, g) => acc + (g.weeklyNew || 0), 0);
+      const top1Share = totalNewCalc > 0 && gamesSorted[0] ? ((gamesSorted[0].weeklyNew / totalNewCalc) * 100).toFixed(1) : "0";
+      const contribSub = document.getElementById("contribSub");
+      if (contribSub && gamesSorted[0]) {
+        contribSub.textContent = `合计 ${fmtWan(totalNewCalc)} 次 · ${gamesSorted[0].name} 占 ${top1Share}%`;
+      }
       const top5 = gamesSorted.slice(0, 5);
       const othersSum = gamesSorted.slice(5).reduce((acc, g) => acc + g.weeklyNew, 0);
       charts.contribution = new Chart(document.getElementById("chartContribution"), {
         type: "doughnut",
         data: {
-          labels: [...top5.map((g) => g.name), "其余 10 款合计"],
+          labels: [...top5.map((g) => g.name), `其余 ${Math.max(0, gamesSorted.length - 5)} 款合计`],
           datasets: [
             {
               data: [...top5.map((g) => g.weeklyNew), othersSum],
@@ -346,6 +390,87 @@
           }
         }
       });
+
+      // Cross-Week Comparison (W49 vs W50)
+      const cmpItems = [
+        { label: "账户日均 DAU", old: "15.59万", cur: "11.63万", delta: "-25.4%", type: "down" },
+        { label: "周新增游玩", old: "105.6万", cur: "95.9万", delta: "-9.2%", type: "warn" },
+        { label: "周播放时长", old: "4.93万h", cur: "5.04万h", delta: "+2.3%", type: "up" },
+        { label: "我方在架数", old: "15款", cur: "18款", delta: "+3款", type: "up" },
+        { label: "榜外真金数", old: "44款", cur: "64款", delta: "+45.5%", type: "warn" },
+        { label: "竞品 Shorts", old: "23.3万", cur: "27.7万", delta: "+18.9%", type: "up" }
+      ];
+      const stripEl = document.getElementById("crossWeekStrip");
+      if (stripEl) {
+        stripEl.innerHTML = cmpItems
+          .map(
+            (c) => `
+          <div class="compare-mini">
+            <div class="compare-mini-label">${c.label}</div>
+            <div class="compare-mini-vals">
+              <span class="compare-old">${c.old}</span>
+              <span class="compare-new">${c.cur}</span>
+              <span class="delta-pill delta-${c.type}">${c.delta}</span>
+            </div>
+          </div>`
+          )
+          .join("");
+      }
+
+      const cwCanvas = document.getElementById("chartCrossWeek");
+      if (cwCanvas) {
+        charts.crossWeek = new Chart(cwCanvas, {
+          type: "bar",
+          data: {
+            labels: ["日均DAU(万)", "周新增(十万)", "周时长(万h)", "在架游戏(款)", "榜外真金(款)", "竞品Shorts(万)"],
+            datasets: [
+              { label: "W49 (11-30~12-06)", data: [15.59, 10.56, 4.93, 15, 44, 23.3], backgroundColor: "#cbd5e1", borderRadius: 4 },
+              { label: "W50 (12-07~12-13)", data: [11.63, 9.59, 5.04, 18, 64, 27.7], backgroundColor: "#2563eb", borderRadius: 4 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: "top", labels: { boxWidth: 11, font: { size: 11.5 } } } },
+            scales: { y: { beginAtZero: true, grid: { color: "#f1f5f9" } }, x: { grid: { display: false } } }
+          }
+        });
+      }
+
+      // Diverging WoW Movers Bar Chart
+      const movers = DATA.portfolio.games
+        .filter((g) => g.wowPct !== null && g.wowPct !== undefined)
+        .sort((a, b) => b.wowPct - a.wowPct);
+      const moversCanvas = document.getElementById("chartWowMovers");
+      if (moversCanvas && movers.length) {
+        charts.wowMovers = new Chart(moversCanvas, {
+          type: "bar",
+          data: {
+            labels: movers.map((g) => g.name),
+            datasets: [
+              {
+                label: "周新增环比 (%)",
+                data: movers.map((g) => g.wowPct),
+                backgroundColor: movers.map((g) => (g.wowPct >= 0 ? "#10b981" : "#f43f5e")),
+                borderRadius: 4
+              }
+            ]
+          },
+          options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: (ctx) => ` 环比: ${ctx.raw >= 0 ? "+" : ""}${ctx.raw}%` } }
+            },
+            scales: {
+              x: { grid: { color: "#f1f5f9" }, ticks: { callback: (v) => (v > 0 ? "+" : "") + v + "%" } },
+              y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+            }
+          }
+        });
+      }
     }
   }
 
@@ -532,6 +657,7 @@
       return true;
     });
     document.getElementById("newGamesListCount").textContent = `显示 ${list.length} / ${baseList.length} 款`;
+    const maxPlays = Math.max(...list.map((g) => parseWanNum(g.plays)), 1);
     document.getElementById("newGamesFullListWrap").innerHTML = `
       <table>
         <thead><tr><th>#</th><th>游戏名称 (含封面)</th><th>类型</th><th class="num">游玩次数</th><th>上线时间</th><th>入名单周次</th><th>发行 / 研发</th></tr></thead>
@@ -544,7 +670,7 @@
                 <td>${escHtml(g.rank)}</td>
                 <td><div class="game-cell-flex">${renderThumbHtml(getGameImg(g.game), g.game)}<div><strong>${escHtml(g.game)}</strong> ${isUs ? '<span class="tag tag-blue">我方</span>' : ""}</div></div></td>
                 <td><span class="tag tag-slate">${escHtml(g.genre)}</span></td>
-                <td class="num"><strong>${escHtml(g.plays)}</strong></td>
+                ${renderDataBarCell(`<strong>${escHtml(g.plays)}</strong>`, parseWanNum(g.plays), maxPlays, "rgba(37,99,235,0.14)")}
                 <td>${escHtml(g.launch)}</td>
                 <td>${escHtml(g.week)}</td>
                 <td>${escHtml(g.publisher)}</td>
@@ -611,6 +737,60 @@
           }
         }
       });
+
+      // 4-Quadrant Portfolio Health Bubble Chart (Avg Min x Avg DAU x Crash Rate)
+      const qCanvas = document.getElementById("chartHealthQuadrant");
+      if (qCanvas) {
+        const qGames = DATA.portfolio.games.filter((g) => g.avgMin !== null && g.avgDau !== null && g.avgDau > 0);
+        const pts = qGames.map((g) => {
+          const cr = g.crashRate ?? 0;
+          const color = cr > 4 ? "rgba(225,29,72,0.78)" : cr >= 2 ? "rgba(217,119,6,0.78)" : "rgba(5,150,105,0.78)";
+          const r = Math.max(7, Math.min(24, Math.sqrt((g.weeklyNew || 500) / 1000) * 1.4 + 6));
+          let advice = "观察 / 长尾";
+          if (cr > 4) advice = "🔧 崩溃率过高，研发优先热修";
+          else if (g.avgMin >= 5 && g.avgDau < 5000) advice = "🚀 高粘性待爆，紧盯 D9–D14 窗口";
+          else if (g.avgDau >= 5000) advice = "💎 核心主力，保稳定扩系列";
+          return { x: g.avgMin, y: g.avgDau, r, name: g.name, weeklyNew: g.weeklyNew, crashRate: cr, advice, bg: color };
+        });
+        charts.healthQuad = new Chart(qCanvas, {
+          type: "bubble",
+          data: {
+            datasets: [
+              {
+                label: "我方在架游戏",
+                data: pts,
+                backgroundColor: pts.map((p) => p.bg),
+                borderColor: "#ffffff",
+                borderWidth: 1.5
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => {
+                    const p = ctx.raw;
+                    return [
+                      ` ${p.name}`,
+                      ` 人均时长: ${p.x.toFixed(2)}m | 日均DAU: ${fmtNum(p.y)}`,
+                      ` 本周新增: ${fmtNum(p.weeklyNew)} | 崩溃率: ${p.crashRate.toFixed(2)}%`,
+                      ` 建议: ${p.advice}`
+                    ];
+                  }
+                }
+              }
+            },
+            scales: {
+              x: { title: { display: true, text: "人均游玩时长（分钟 · 越右粘性越高）", font: { size: 12, weight: "600" } }, grid: { color: "#f1f5f9" }, min: 0 },
+              y: { type: "logarithmic", title: { display: true, text: "日均 DAU（对数轴 · 越高量级越大）", font: { size: 12, weight: "600" } }, grid: { color: "#f1f5f9" }, ticks: { callback: (v) => (v >= 10000 ? v / 10000 + "万" : v) } }
+            }
+          }
+        });
+      }
     }
 
     renderPortfolioTable();
@@ -655,6 +835,8 @@
       return sortDir === "asc" ? av - bv : bv - av;
     });
 
+    const maxNew = Math.max(...list.map((g) => g.weeklyNew || 0), 1);
+    const maxDauP = Math.max(...list.map((g) => g.avgDau || 0), 1);
     tbody.innerHTML = list
       .map((g) => {
         const wowHtml =
@@ -678,12 +860,12 @@
           </td>
           <td>${g.launch}</td>
           <td class="num">${fmtNum(g.totalPlays)}</td>
-          <td class="num">${fmtNum(g.weeklyNew)}</td>
+          ${renderDataBarCell(fmtNum(g.weeklyNew), g.weeklyNew || 0, maxNew, "rgba(37,99,235,0.14)")}
           <td class="num">${g.weekGrowth}</td>
           <td class="num">${g.sharePct.toFixed(1)}%</td>
           <td class="num">${g.lastWeekNew}</td>
           <td class="num">${wowHtml}</td>
-          <td class="num">${fmtNum(g.avgDau)}</td>
+          ${renderDataBarCell(fmtNum(g.avgDau), g.avgDau || 0, maxDauP, "rgba(16,185,129,0.16)")}
           <td class="num">${peakHtml}</td>
           <td class="num">${g.hours !== null ? fmtNum(g.hours) : "—"}</td>
           <td class="num">${g.avgMin !== null ? g.avgMin.toFixed(2) + "m" : "—"}</td>
@@ -1091,12 +1273,13 @@
         (g) => !q || g.game.toLowerCase().includes(q) || g.publisher.toLowerCase().includes(q) || g.genre.toLowerCase().includes(q)
       );
       countEl.textContent = `显示 ${list.length} / ${all.length} 款`;
+      const maxDaily = Math.max(...list.map((g) => parseWanNum(g.dailyAvg)), 1);
       container.innerHTML = `
         <table>
           <thead>
             <tr>
               <th>#</th><th>期次</th><th>游戏 / 发行商</th><th>类型</th>
-              <th class="num">当时</th><th class="num">现在(12-06)</th><th class="num">增量</th><th class="num">倍数</th>
+              <th class="num">当时</th><th class="num">现在</th><th class="num">增量</th><th class="num">倍数</th>
               <th>窗口</th><th class="num">日均增量</th><th>全站排名 / 状态</th>
             </tr>
           </thead>
@@ -1115,7 +1298,7 @@
                   <td class="num">${escHtml(g.delta)}</td>
                   <td class="num"><span class="tag tag-green">${escHtml(g.mult)}</span></td>
                   <td>${escHtml(g.window)}</td>
-                  <td class="num"><strong>${escHtml(g.dailyAvg)}</strong></td>
+                  ${renderDataBarCell(`<strong>${escHtml(g.dailyAvg)}</strong>`, parseWanNum(g.dailyAvg), maxDaily, "rgba(16,185,129,0.18)")}
                   <td><span class="tag ${g.status === "在架" ? "tag-green" : "tag-red"}">${escHtml(g.siteRank)} · ${escHtml(g.status)}</span></td>
                 </tr>`;
               })
@@ -1128,6 +1311,7 @@
         (g) => !q || g.game.toLowerCase().includes(q) || g.publisher.toLowerCase().includes(q) || g.genre.toLowerCase().includes(q)
       );
       countEl.textContent = `显示 ${list.length} / ${all.length} 款`;
+      const maxGemPlays = Math.max(...list.map((g) => parseWanNum(g.plays)), 1);
       container.innerHTML = `
         <table>
           <thead>
@@ -1141,7 +1325,7 @@
                 <tr class="${isUs ? "highlight-us" : ""}">
                   <td>${escHtml(g.rank)}</td>
                   <td><strong>${escHtml(g.game)}</strong> ${isUs ? '<span class="tag tag-blue">我方</span>' : ""}</td>
-                  <td class="num"><strong>${escHtml(g.plays)}</strong></td>
+                  ${renderDataBarCell(`<strong>${escHtml(g.plays)}</strong>`, parseWanNum(g.plays), maxGemPlays, "rgba(245,158,11,0.20)")}
                   <td class="num"><span class="tag tag-amber">${escHtml(g.dailyAvg)}</span></td>
                   <td><span class="tag tag-slate">${escHtml(g.genre)}</span></td>
                   <td>${escHtml(g.launch)}</td>
@@ -1371,6 +1555,47 @@
 
     renderFeaturedPicks();
     renderCandidatesTable();
+
+    // Supply vs Hidden Gems Genre Comparison Chart
+    if (typeof Chart !== "undefined") {
+      const sdCanvas = document.getElementById("chartSupplyDemand");
+      if (sdCanvas) {
+        const genresList = ["模拟", "街机", "动作", "益智", "竞速", "RPG/策略"];
+        const supplyDist = DATA.marketAndCompetitors.weeklyGenreDistribution || [];
+        const gemsAll = (FULL.top10 && FULL.top10.hiddenGems44) || [];
+        const gemsTotal = Math.max(1, gemsAll.length);
+        const supplyPcts = genresList.map((gn) => {
+          const hit = supplyDist.find((x) => x.genre === gn || (gn === "RPG/策略" && x.genre.includes("策略")));
+          return hit ? hit.pct : 0;
+        });
+        const gemPcts = genresList.map((gn) => {
+          const cnt = gemsAll.filter((x) => x.genre === gn || (gn === "RPG/策略" && (x.genre || "").includes("策略"))).length;
+          return Number(((cnt / gemsTotal) * 100).toFixed(1));
+        });
+        charts.supplyDemand = new Chart(sdCanvas, {
+          type: "bar",
+          data: {
+            labels: genresList,
+            datasets: [
+              { label: "全站新游供给占比 (%)", data: supplyPcts, backgroundColor: "#93c5fd", borderRadius: 5 },
+              { label: `榜外真金起量占比 (${gemsAll.length}款 %)`, data: gemPcts, backgroundColor: "#f59e0b", borderRadius: 5 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: "top" },
+              tooltip: { callbacks: { label: (ctx) => ` ${ctx.dataset.label}: ${ctx.raw}%` } }
+            },
+            scales: {
+              y: { beginAtZero: true, grid: { color: "#f1f5f9" }, ticks: { callback: (v) => v + "%" } },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      }
+    }
 
     document.getElementById("avoidListContainer").innerHTML = s.avoidList
       .map(
@@ -1696,6 +1921,43 @@ ${actions}
     }
   });
   lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+
+  // CSV Export Buttons
+  const expPort = document.getElementById("exportPortfolioCsv");
+  if (expPort) {
+    expPort.addEventListener("click", () => {
+      const headers = ["游戏", "英文名", "上线", "累计游玩", "本周新增", "新增环比(%)", "日均DAU", "峰值DAU", "周时长(h)", "人均时长(m)", "人均次数", "崩溃率(%)"];
+      const rows = DATA.portfolio.games.map((g) => [g.name, g.en, g.launch, g.totalPlays, g.weeklyNew, g.wowPct ?? "新游", g.avgDau ?? "—", g.peakDau ?? "—", g.hours ?? "—", g.avgMin ?? "—", g.sessions ?? "—", g.crashRate ?? "—"]);
+      downloadCsv(`playables-portfolio-${currentWeekId}.csv`, headers, rows);
+    });
+  }
+  const expNg = document.getElementById("exportNewGamesCsv");
+  if (expNg) {
+    expNg.addEventListener("click", () => {
+      const all81 = (FULL.landing && FULL.landing.weeklyNew81) || [];
+      const base = newGamesScope === "weekOnly" ? all81.filter((g) => isLaunchedInPeriod(g.launch)) : all81;
+      downloadCsv(`playables-new-games-${currentWeekId}.csv`, ["#", "游戏", "类型", "游玩次数", "上线时间", "入名单周次", "发行/研发"], base.map((g) => [g.rank, g.game, g.genre, g.plays, g.launch, g.week, g.publisher]));
+    });
+  }
+  const expT10 = document.getElementById("exportTop10Csv");
+  if (expT10) {
+    expT10.addEventListener("click", () => {
+      if (top10Subtab === "gems") {
+        const all = (FULL.top10 && FULL.top10.hiddenGems44) || [];
+        downloadCsv(`playables-hidden-gems-${currentWeekId}.csv`, ["#", "游戏", "累计游玩", "日均起量", "类型", "上线", "在架天数", "发行方"], all.map((g) => [g.rank, g.game, g.plays, g.dailyAvg, g.genre, g.launch, g.liveDays, g.publisher]));
+      } else {
+        const all = (FULL.top10 && FULL.top10.longWindow50) || [];
+        downloadCsv(`playables-top10-long-${currentWeekId}.csv`, ["期次", "游戏", "发行商", "类型", "当时", "现在", "增量", "倍数", "窗口", "日均增量", "全站排名", "状态"], all.map((g) => [g.week, g.game, g.publisher, g.genre, g.initial, g.current, g.delta, g.mult, g.window, g.dailyAvg, g.siteRank, g.status]));
+      }
+    });
+  }
+  const expCand = document.getElementById("exportCandidatesCsv");
+  if (expCand) {
+    expCand.addEventListener("click", () => {
+      const all = (FULL.sourcing && FULL.sourcing.candidates26) || [];
+      downloadCsv(`playables-sourcing-${currentWeekId}.csv`, ["#", "游戏", "适配分", "赛道/避坑", "评分", "票数", "引擎", "屏幕", "来源", "链接"], all.map((c) => [c.rank, c.game, c.fitScore, c.track, c.rating, c.votes, c.engine, c.orientation, c.source, c.url || ""]));
+    });
+  }
 
   initWeekSelector();
   renderAll();
