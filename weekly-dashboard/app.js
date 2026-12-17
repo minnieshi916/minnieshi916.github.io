@@ -101,6 +101,7 @@
 
   const VIEW_TITLES = {
     overview: "周报总览 · W50 Executive Summary (12-07 ~ 12-13)",
+    growthlab: "全站游戏起量对比 · 1,349 款多游走势与新热游发现雷达",
     newgames: "新游追踪看板 · YouTube Playables · 2026-12-14",
     portfolio: "我方业务周报 · 18 款全量明细与增长复盘",
     competitors: "竞品与大盘 · 77 款全站新游 / 37 款池内新游 / 11 条 Shorts",

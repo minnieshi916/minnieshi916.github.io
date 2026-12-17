@@ -36,6 +36,13 @@
           </button>
         </li>
         <li>
+          <button class="nav-btn" data-view="growthlab">
+            <span class="nav-icon">🚀</span>
+            <span>全站起量对比</span>
+            <span class="nav-badge">1349款</span>
+          </button>
+        </li>
+        <li>
           <button class="nav-btn" data-view="newgames">
             <span class="nav-icon">🆕</span>
             <span>新游追踪看板</span>
@@ -197,6 +204,88 @@
               <span class="tag tag-blue" id="actionProgressTag">0 / 8 已完成</span>
             </div>
             <div class="action-list" id="actionList"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 1.2: All-Games Growth Lab (Multi-Game Launch Curve & Discovery Explorer) -->
+        <section class="view-section" id="view-growthlab">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🚀 全站游戏起量走势对比（支持勾选全站 1,349 款游戏 · 最多同屏对比 8 款）</div>
+                <div class="card-sub" id="glDataSpanSub">覆盖 16 期全站快照（2026-09-14 → 2026-12-17，含 1,100 款在架）· 支持按上线周期对齐看起量节奏</div>
+              </div>
+              <div class="filter-pills" id="glPresetPills">
+                <button class="pill-btn" data-preset="hotNew">🔥 近30天起量王 TOP5</button>
+                <button class="pill-btn" data-preset="fastestAll">⚡ 全站增速 TOP5</button>
+                <button class="pill-btn" data-preset="usVsMarket">🎮 我方主力 vs 爆款</button>
+                <button class="pill-btn" data-preset="clear">🗑️ 清空</button>
+              </div>
+            </div>
+
+            <!-- Selected Game Chips -->
+            <div class="gl-chip-bar" id="glChipBar"></div>
+
+            <!-- Axis / Metric / Window Controls (matching reference screenshot) -->
+            <div class="gl-controls-row">
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                <div class="gl-seg" id="glAxisToggle">
+                  <button class="gl-seg-btn" data-axis="calendar">📅 按自然日</button>
+                  <button class="gl-seg-btn active" data-axis="lifecycle">🚩 按上线周期</button>
+                </div>
+                <div class="gl-seg" id="glMetricToggle">
+                  <button class="gl-seg-btn active" data-metric="daily">日均增速 (次/天)</button>
+                  <button class="gl-seg-btn" data-metric="cum">累计游玩</button>
+                  <button class="gl-seg-btn" data-metric="index">趋势指数 (峰=100)</button>
+                </div>
+              </div>
+              <div class="gl-seg" id="glWindowToggle">
+                <button class="gl-seg-btn" data-win="7">前 7 天</button>
+                <button class="gl-seg-btn" data-win="14">前 14 天</button>
+                <button class="gl-seg-btn active" data-win="30">前 30 天</button>
+                <button class="gl-seg-btn" data-win="all">全部</button>
+              </div>
+            </div>
+
+            <!-- Main Multi-Line Smooth Chart -->
+            <div class="chart-box-tall" style="height:350px;margin-bottom:16px;">
+              <canvas id="chartGrowthLab"></canvas>
+            </div>
+
+            <!-- Synchronized Selected Games Comparison Table -->
+            <div class="table-wrap" id="glCompareTableWrap"></div>
+          </div>
+
+          <!-- Full-Platform Discovery & Checkbox Selection Table -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🔍 全站最新最热起量发现雷达 <span class="count-badge" id="glDiscoveryCount">1,349 款</span></div>
+                <div class="card-sub">勾选任意游戏立即加入上方走势图对比 · 默认按「日均增速」降序，帮您第一时间发现平台上正在爆发的新热游</div>
+              </div>
+              <button class="btn btn-sm" id="exportGrowthLabCsv">⬇️ 导出当前筛选 CSV</button>
+            </div>
+
+            <div class="table-controls">
+              <input type="text" class="search-input" id="glSearchInput" placeholder="搜索全站 1,349 款游戏名、发行商或类型..." style="min-width:260px;" />
+              <div class="filter-pills" id="glQuickFilter">
+                <button class="pill-btn active" data-qf="new30">🆕 近30天新游</button>
+                <button class="pill-btn" data-qf="new14">⚡ 近14天纯新游</button>
+                <button class="pill-btn" data-qf="badge">🏷️ 带「新」徽章</button>
+                <button class="pill-btn" data-qf="sim">模拟类</button>
+                <button class="pill-btn" data-qf="arcAct">街机/动作</button>
+                <button class="pill-btn" data-qf="us">仅看我方</button>
+                <button class="pill-btn" data-qf="all">全站全部 (1349)</button>
+              </div>
+              <div class="filter-pills" id="glSortPills">
+                <button class="pill-btn active" data-sort="vel">按日均增速</button>
+                <button class="pill-btn" data-sort="d7">按近期增量</button>
+                <button class="pill-btn" data-sort="cur">按累计游玩</button>
+                <button class="pill-btn" data-sort="launch">按最新上线</button>
+              </div>
+            </div>
+
+            <div class="table-wrap table-scroll-tall" id="glDiscoveryTableWrap"></div>
           </div>
         </section>
 
@@ -666,7 +755,9 @@
   <script src="data/weekly-data.js"></script>
   <script src="data/full-details.js"></script>
   <script src="data/game-images.js"></script>
+  <script src="data/growth-lab.js"></script>
   <script src="data/archive/index.js"></script>
   <script src="app.js"></script>
+  <script src="growth-lab-ui.js"></script>
 </body>
 </html>
