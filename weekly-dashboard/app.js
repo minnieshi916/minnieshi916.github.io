@@ -509,6 +509,49 @@
   }
 
   // ---- VIEW 1.3: Dedicated Playables-Native Hot Reference & Hit-Rate Study ----
+  const POPULAR_12_LIVE = [
+    { rank: 1, id: "Ugkx5I6Xq62vLyZH3MFMhMRsJIeMn2ArdodQ", name: "迷你放松游戏 - 弹出", camp: "rising", pub: "Game District LLC", launch: "2026-09-30", plays: 63140000, v4: 455000, v12: 484000, cat: "ASMR 解压", note: "近1月增 +1,641万（全站增速第1）· 承接 ASMR 超级母体" },
+    { rank: 2, id: "UgkxQwX6Fp5lAYVDu0mgVXkaGnOROoN66TJS", name: "光亮车库 - 汽车ASMR", camp: "rising", pub: "Playgama", launch: "2026-11-26", plays: 4480000, v4: 180000, v12: 260000, cat: "ASMR 清洁", note: "11-29:2万 → 12-02:4万 → 12-06:136万 (4天爆+132万) · 22天冲热门" },
+    { rank: 3, id: "UgkxynW6rRvZNh_fIQZZQvsSl92aCsjjtOjH", name: "冰淇淋机", camp: "rising", pub: "Mediacube", launch: "2026-10-21", plays: 8250000, v4: 178000, v12: 175000, cat: "美食 DIY", note: "11-16:244万 → 12-18:825万 (+581万) · 承接 Dessert DIY (1亿)" },
+    { rank: 4, id: "UgkxaCNp_zDRlLm3MoOcY5I3g-V2lzNNxt9W", name: "梦幻蛋糕烘焙游戏", camp: "rising", pub: "Mediacube", launch: "2026-11-10", plays: 8890000, v4: 165000, v12: 178000, cat: "美食 DIY", note: "11-16:3万 → 11-19:5万 → 11-22:114万 (3天爆+109万) · 承接 Dessert DIY" },
+    { rank: 5, id: "Ugkx_Rku1jAIQ1bU78F2zGRykF8Lrs6jholO", name: "美发沙龙玩乐时光", camp: "rising", pub: "Mediacube", launch: "2026-10-15", plays: 22440000, v4: 122000, v12: 142000, cat: "美容沙龙", note: "11-16:1455万 → 12-18:2244万 (+789万) · 承接 Phone Case/Queen" },
+    { rank: 6, id: "UgkxKekt8Y4BBXerLUM5cdnytaAS26CPcbzo", name: "人群大师", camp: "rising", pub: "Mediacube", launch: "2026-09-21", plays: 15830000, v4: 112000, v12: 121000, cat: "跑酷 / 人群", note: "11-16:1163万 → 12-18:1583万 (+420万) · 承接 Tall Man Run (1.1亿)" },
+    { rank: 7, id: "UgkxQ-N_EoDel6nf1kv88iwStYkdw2fqekH1", name: "Hole.io", camp: "evergreen", pub: "Voodoo", launch: "2026-08前", plays: 82750000, v4: 232000, v12: 241000, cat: "吞噬 .io", note: "亿级老常青母体 · 稳居首页，但同类新游跟风百万率 0%" },
+    { rank: 8, id: "UgkxTls1MPPPa7ODjUGvnFvPuid7AcanM1Oe", name: "Phone Case DIY", camp: "evergreen", pub: "CrazyLabs", launch: "2026-08前", plays: 90500000, v4: 140000, v12: 143000, cat: "DIY 装扮", note: "DIY 超级流量母体 · 侧边栏持续给 DIY/美容新游导流" },
+    { rank: 9, id: "UgkxF2j4WnOR1kzNBZ1mbhjKyEGLxfAWiOw8", name: "Thief Puzzle", camp: "evergreen", pub: "TapNation", launch: "2026-08前", plays: 97900000, v4: 62000, v12: 54000, cat: "整蛊益智", note: "脑洞整蛊常青母体 · 带动《疯狂大脑》等脑洞款起量" },
+    { rank: 10, id: "Ugkx5iFcTcmiJFaj-5nMnXmpDh0cqrH3lTxi", name: "Dessert DIY", camp: "evergreen", pub: "CrazyLabs", launch: "2026-08前", plays: 100000000, v4: null, v12: null, cat: "美食 DIY", note: "1亿级美食母体（前端满亿取整）· 直接溢出带动蛋糕/冰淇淋机" },
+    { rank: 11, id: "UgkxWYxG29y8GASEQHhWfPBFlUdwNwfCQEUK", name: "Tall Man Run", camp: "evergreen", pub: "Supersonic", launch: "2026-08前", plays: 110000000, v4: null, v12: null, cat: "跑酷", note: "1.1亿级跑酷母体（前端满亿取整）· 经典超休大盘压舱石" },
+    { rank: 12, id: "UgkxyKs3Ve_RG1PMcTKDbdNtSTCmpKj2kDKj", name: "Build a Queen", camp: "evergreen", pub: "Supersonic", launch: "2026-08前", plays: 110000000, v4: null, v12: null, cat: "装扮跑酷", note: "1.1亿级女性向装扮母体（前端满亿取整）· 溢出美容/穿搭新游" }
+  ];
+  let popular12Filter = "all";
+
+  function renderPopular12Table() {
+    const tbody = document.getElementById("popular12TableBody");
+    if (!tbody) return;
+    const rows = POPULAR_12_LIVE.filter((g) => popular12Filter === "all" || g.camp === popular12Filter);
+    tbody.innerHTML = rows
+      .map((g, idx) => {
+        const img = getGameImg(g.name);
+        const campTag = g.camp === "rising" ? `<span class="tag tag-green">🚀 新晋黑马</span>` : `<span class="tag tag-slate">👑 亿级老游</span>`;
+        const v4Html = g.v4 !== null ? `<strong style="color:var(--emerald);">+${(g.v4 / 10000).toFixed(1)}万/天</strong>` : `<span style="color:var(--text-muted);">— (过亿)</span>`;
+        const v12Html = g.v12 !== null ? `+${(g.v12 / 10000).toFixed(1)}万/天` : `<span style="color:var(--text-muted);">— (过亿)</span>`;
+        return `
+        <tr>
+          <td><strong>#${idx + 1}</strong></td>
+          <td><div class="game-cell-flex">${renderThumbHtml(img, g.name)}<div><div class="game-name">${escHtml(g.name)}</div></div></div></td>
+          <td>${campTag}</td>
+          <td style="font-size:12px;">${escHtml(g.pub)}</td>
+          <td style="font-size:12px;color:var(--text-muted);">${escHtml(g.launch)}</td>
+          <td class="num"><strong>${fmtWan(g.plays)}</strong></td>
+          <td class="num">${v4Html}</td>
+          <td class="num">${v12Html}</td>
+          <td><span class="tag tag-blue">${escHtml(g.cat)}</span></td>
+          <td style="font-size:12px;color:var(--text-secondary);max-width:290px;">${escHtml(g.note)}</td>
+        </tr>`;
+      })
+      .join("");
+  }
+
   const HOT_REF_CLUSTERS = [
     { name: "ASMR / 清洁 / 解压", n: 32, r1m: 40.6, r500k: 46.9, rLow: 18.8, median: 300000, winners: "ASMR清洁大师(671万)、犯罪现场ASMR清理(605万)、房屋改造ASMR(553万)", losers: "着色(2.4万)、护肤ASMR化妆(1.9万)、Slime Dungeon(0.98万)", tier: "🥇 首选闭眼做", tierCls: "tag-green" },
     { name: "DIY / 美容 / 烘焙 / 诊所", n: 32, r1m: 34.4, r500k: 43.8, rLow: 31.2, median: 275000, winners: "美发沙龙玩乐时光(2231万)、梦幻蛋糕烘焙(871万)、冰淇淋机(805万)", losers: "DIY: Shop Designer(2.7万)、Idle Physio Clinic(1.9万)", tier: "🥈 强关联稳做", tierCls: "tag-green" },
@@ -521,6 +564,7 @@
   ];
 
   function renderHotRef() {
+    renderPopular12Table();
     const tbody = document.getElementById("hotRefTableBody");
     if (tbody) {
       tbody.innerHTML = HOT_REF_CLUSTERS.map(
@@ -2051,6 +2095,37 @@ ${actions}
         ["站内题材簇", "样本数", ">=100万爆款率(%)", ">=50万起量率(%)", "<3万沉底率(%)", "中位游玩量", "蹭到量起来TOP3", "同题材没起来样本", "立项评级"],
         HOT_REF_CLUSTERS.map((c) => [c.name, c.n, c.r1m, c.r500k, c.rLow, c.median, c.winners, c.losers, c.tier])
       );
+    });
+  }
+
+  document.querySelectorAll("#popular12Filter .pill-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#popular12Filter .pill-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      popular12Filter = btn.dataset.p12;
+      renderPopular12Table();
+    });
+  });
+
+  const expPop12 = document.getElementById("exportPopular12Csv");
+  if (expPop12) {
+    expPop12.addEventListener("click", () => {
+      downloadCsv(
+        `playables-homepage-popular-12-20261218.csv`,
+        ["序号", "游戏名", "阵营", "发行商", "上线时间", "当前累计游玩", "近4天日均", "近12天日均", "品类", "起量轨迹与承接母体"],
+        POPULAR_12_LIVE.map((g) => [g.rank, g.name, g.camp === "rising" ? "新晋黑马" : "亿级老游", g.pub, g.launch, g.plays, g.v4 ?? "—", g.v12 ?? "—", g.cat, g.note])
+      );
+    });
+  }
+
+  const jumpPop6 = document.getElementById("jumpPopular6Btn");
+  if (jumpPop6) {
+    jumpPop6.addEventListener("click", () => {
+      switchView("growthlab");
+      if (typeof window.loadGrowthPreset === "function") {
+        window.loadGrowthPreset("popularRising6");
+      }
+      showToast("🚀 已在「全站起量对比」载入首页热门 6 款新黑马");
     });
   }
 

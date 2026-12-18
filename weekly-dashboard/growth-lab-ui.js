@@ -87,6 +87,22 @@
   function applyPreset(preset) {
     if (preset === "clear") {
       state.selectedIds = [];
+    } else if (preset === "popularRising6") {
+      const pop6Ids = [
+        "Ugkx5I6Xq62vLyZH3MFMhMRsJIeMn2ArdodQ", // 迷你放松游戏 - 弹出
+        "UgkxQwX6Fp5lAYVDu0mgVXkaGnOROoN66TJS", // 光亮车库 - 汽车ASMR
+        "UgkxynW6rRvZNh_fIQZZQvsSl92aCsjjtOjH", // 冰淇淋机
+        "UgkxaCNp_zDRlLm3MoOcY5I3g-V2lzNNxt9W", // 梦幻蛋糕烘焙游戏
+        "Ugkx_Rku1jAIQ1bU78F2zGRykF8Lrs6jholO", // 美发沙龙玩乐时光
+        "UgkxKekt8Y4BBXerLUM5cdnytaAS26CPcbzo"  // 人群大师
+      ];
+      state.selectedIds = pop6Ids.filter((id) => gameById.has(id));
+      state.axis = "calendar";
+      state.metric = "daily";
+      state.win = "all";
+      document.querySelectorAll("#glAxisToggle .gl-seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.axis === state.axis));
+      document.querySelectorAll("#glMetricToggle .gl-seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.metric === state.metric));
+      document.querySelectorAll("#glWindowToggle .gl-seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.win === state.win));
     } else if (preset === "hotNew") {
       state.selectedIds = GL.games
         .filter((g) => g.live && daysBetween(g.l, LATEST_DATE) <= 30 && g.vel > 0)
@@ -521,6 +537,12 @@
   document.querySelectorAll(".nav-btn[data-view='growthlab']").forEach((btn) => {
     btn.addEventListener("click", () => setTimeout(() => renderChart(), 50));
   });
+
+  // Expose preset loader for cross-view deep links (e.g., from Hot Reference)
+  window.loadGrowthPreset = function (preset) {
+    applyPreset(preset);
+    setTimeout(() => renderChart(), 60);
+  };
 
   // Initial load: Top 5 hottest new games (last 30 days)
   applyPreset("hotNew");

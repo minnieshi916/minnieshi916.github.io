@@ -223,6 +223,7 @@
                 <div class="card-sub" id="glDataSpanSub">覆盖 16 期全站快照（2026-09-14 → 2026-12-17，含 1,100 款在架）· 支持按上线周期对齐看起量节奏</div>
               </div>
               <div class="filter-pills" id="glPresetPills">
+                <button class="pill-btn" data-preset="popularRising6">🏆 首页热门6款新黑马</button>
                 <button class="pill-btn" data-preset="hotNew">🔥 近30天起量王 TOP5</button>
                 <button class="pill-btn" data-preset="fastestAll">⚡ 全站增速 TOP5</button>
                 <button class="pill-btn" data-preset="usVsMarket">🎮 我方主力 vs 爆款</button>
@@ -301,7 +302,66 @@
           <div class="callout-banner">
             <div style="font-size:20px;">🔥</div>
             <div>
-              <strong>站内 962 款新游实证结论（2026-10-01 ~ 12-10 上线 · 截至 12-17）：</strong>照着首页「热门」做要分两半看——照着 <strong>ASMR/清洁 (40.6%百万率)</strong>、<strong>DIY/美容/烘焙 (34.4%)</strong> 和侧边栏主推的 <strong>Obby/+1增量 (20.9%)</strong> 做，最容易吃到推荐起量；照着老超休霸主 <strong>.io/人群跑酷 (0%百万率)</strong> 或 <strong>传统益智 (66.3%沉底)</strong> 做，几乎全军覆没。
+              <strong>站内 962 款新游 + 首页「热门」12 席实证结论（截至 2026-12-18）：</strong>首页「热门」严格呈现 <strong>6 款亿级老常青 + 6 款近 3 个月新黑马</strong>；6 款新黑马中有 <strong>5 款 (83%)</strong> 集中在 ASMR 解压 / 美食 DIY / 美容沙龙，且全部呈现 <strong>「第 1–6 天卡在 2~5 万小池测指标 → 第 7–12 天 3 天破百万 → 日均 ≥11 万/天进热门飞轮」</strong> 的起量曲线。
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🏆 首页「热门」12 席实时追踪与流量规律 <span class="count-badge">2026-12-18 实测</span></div>
+                <div class="card-sub">6 老 + 6 新完整对照 · 揭示日均增速门槛、6~10 天憋大招曲线与亿级母体一对一承接关系</div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" id="jumpPopular6Btn">🚀 一键对比 6 款热门新黑马走势</button>
+                <button class="btn btn-sm" id="exportPopular12Csv">⬇️ 导出12席 CSV</button>
+              </div>
+            </div>
+            <div class="table-controls">
+              <div class="filter-pills" id="popular12Filter">
+                <button class="pill-btn active" data-p12="all">全部 12 席</button>
+                <button class="pill-btn" data-p12="rising">🚀 6 款新晋黑马 (近3月)</button>
+                <button class="pill-btn" data-p12="evergreen">👑 6 款亿级老常青</button>
+              </div>
+              <span style="font-size:12px;color:var(--text-muted);">注：累计满 1 亿后 YouTube 前端按 1亿/1.1亿 取整，日均增量以「— (过亿取整)」标示</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>游戏（点击封面放大）</th>
+                    <th>阵营</th>
+                    <th>发行商</th>
+                    <th>上线</th>
+                    <th class="num">当前累计</th>
+                    <th class="num">近4天日均</th>
+                    <th class="num">近12天日均</th>
+                    <th>品类</th>
+                    <th>起量轨迹 / 承接的亿级母体</th>
+                  </tr>
+                </thead>
+                <tbody id="popular12TableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="grid-4" style="margin-top:14px;">
+              <div class="insight-item" style="border-left:3px solid var(--emerald);margin:0;">
+                <div class="insight-head"><span class="insight-title">1️⃣ 6 老 + 6 新席位结构</span></div>
+                <div class="insight-body">首页「热门」腾出一半给近 3 个月新游；6 款新黑马 <strong>83% (5/6)</strong> 集中在 ASMR / 美食 DIY / 美容沙龙。</div>
+              </div>
+              <div class="insight-item" style="border-left:3px solid var(--primary);margin:0;">
+                <div class="insight-head"><span class="insight-title">2️⃣ 6~10 天小池憋大招</span></div>
+                <div class="insight-body">《光亮车库》前6天仅4万→第10天<strong>136万</strong>；《梦幻蛋糕》前9天5万→第12天<strong>114万</strong>；全站 <strong>55.3%</strong> 百万爆款为延迟引爆。</div>
+              </div>
+              <div class="insight-item" style="border-left:3px solid var(--amber);margin:0;">
+                <div class="insight-head"><span class="insight-title">3️⃣ 日增 ≥11万/天 进热门</span></div>
+                <div class="insight-body">进「热门」看<strong>当前日均增速</strong>而非总游玩量：《光亮车库》仅 448 万但日增 +26 万/天直冲首页；6 新黑马日增均 ≥11.2 万。</div>
+              </div>
+              <div class="insight-item" style="border-left:3px solid var(--violet);margin:0;">
+                <div class="insight-head"><span class="insight-title">4️⃣ 算法不偏心大厂看题材</span></div>
+                <div class="insight-body">在架 ≤5 款小厂同样跑出 <strong>17 款百万爆款</strong>；同发行商换题材流量差 2000 倍（ASMR 44.8% 百万率 vs 传统益智 5.2%）。</div>
+              </div>
             </div>
           </div>
 
