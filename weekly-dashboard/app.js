@@ -1668,7 +1668,7 @@
         <td><span class="tag ${isAvoid ? "tag-red" : "tag-slate"}">${escHtml(c.track || "—")}</span></td>
         <td class="num"><strong>★${escHtml(c.rating)}</strong> <span style="font-size:11px;color:var(--text-muted);">(${escHtml(c.votes)})</span></td>
         <td><span class="tag ${(c.engine || "").includes("HTML5") ? "tag-green" : "tag-slate"}">${escHtml(c.engine)}</span> <span style="font-size:11px;color:var(--text-muted);">${escHtml(ori)}</span></td>
-        <td><span class="tag ${c.source === "CG" ? "tag-violet" : "tag-blue"}">${escHtml(c.source)}</span></td>
+        <td><span class="tag ${c.source === "Roblox" ? "tag-red" : c.source === "CG" ? "tag-violet" : "tag-blue"}">${escHtml(c.source)}</span></td>
       </tr>`;
       })
       .join("");

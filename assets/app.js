@@ -130,6 +130,7 @@
     ['/blog', '✎', T('Blog', '博客')],
     ['/research', '▦', T('Research', '报告')],
     ['/mcp.html', '⚡', T('MCP API', 'MCP 接口')],
+    ['/faq', '?', T('FAQ & Guides', '常见问题')],
   ];
   const buildSidebar = () => {
     const el = document.getElementById('sidebar');
@@ -147,6 +148,7 @@
         isMatch = base === path
           || (path.startsWith('/blog/') && base === '/blog')
           || (path.startsWith('/research/') && base === '/research')
+          || (path.startsWith('/faq/') && base === '/faq')
           || (path.startsWith('/publisher/') && base === '/youtube-playables-publishers')
           || (path.startsWith('/game/') && base === '/' && !isFastestLink);
       }

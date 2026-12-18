@@ -325,6 +325,28 @@ h1, h2, h3, h4 { color: #0f172a !important; }
 }
 .kpi.hl .lab { color: #1d4ed8 !important; }
 .kpi.hl .val { color: #1e3a8a !important; }
+.kpi.warn {
+  background: #fef2f2 !important;
+  border-color: #fecaca !important;
+}
+.kpi.warn .lab { color: #b91c1c !important; }
+.kpi.warn .val { color: #dc2626 !important; }
+h2 .pill {
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 999px !important;
+  padding: 2px 10px !important;
+  font-weight: 500 !important;
+}
+.sum {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #475569 !important;
+  border-radius: 10px !important;
+}
+.sum b { color: #0f172a !important; }
+.card-img, .tthumb { background: #f1f5f9 !important; }
 .kpi .val span { color: #64748b !important; }
 .card, .best, .gcard {
   background: #ffffff !important;

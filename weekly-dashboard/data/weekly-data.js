@@ -76,8 +76,8 @@ window.WEEKLY_REPORT_DATA = {
     {
       id: "sourcing",
       label: "新热游选品 (Playables优选)",
-      value: "9 强适配标的",
-      delta: "3 P0 · 纯HTML5",
+      value: "10 强适配标的",
+      delta: "4 P0 · CG+Roblox",
       deltaType: "up",
       sub: "对标64款榜外真金 · 均未进Playables",
       source: "新热游选品",
@@ -342,6 +342,7 @@ window.WEEKLY_REPORT_DATA = {
       { type: "中重度肉鸽 / 长局策略", example: "Runebound Depths / Kingdom War: TD", reason: "违背 3–8 分钟短会话心智，次留与完播率低" }
     ],
     featuredPicks: [
+      { priority: "P0", fitScore: 95, name: "obby but you shrink every stage", platform: "Roblox", rating: "1.9万在线", votes: "1,773万访", engine: "Roblox原型(自研)", fit: "自研改编 · 竖/横屏", track: "Obby / 强视觉钩子", benchmark: "Playables 全站 1,349 款中「0 款」缩小题材！对标 Obby 攀爬滑行 (165万, 日均27万)", reason: "Roblox 当前 18,993 人实时在线、累计 1,773 万访问（今日刚更新）！「每过一关角色越变越小」自带极强 Shorts 前 3 秒反差钩子与 Obby 闯关爽感，Playables 尚属空白，强烈建议作为 P0 自研原型立项抢位。" },
       { priority: "P0", fitScore: 97, name: "Airport Tycoon", platform: "CrazyGames", rating: "★ 9.0", votes: 498, engine: "HTML5", fit: "横竖屏双适配", track: "模拟经营/大亨", benchmark: "对标榜外真金 32 款模拟大盘 (梦幻蛋糕 823万 / 我方牛排馆 185万)", reason: "9.0 分 / 498 票高口碑验证，模拟经营+放置循环正中「榜外真金」占比 50% 的第一大品类；纯 HTML5 双屏全适配，抢跑优先级最高。" },
       { priority: "P0", fitScore: 96, name: "Idle Lava King", platform: "CrazyGames", rating: "★ 9.4", votes: 161, engine: "HTML5", fit: "横竖屏双适配", track: "+1增量/点击", benchmark: "对标全站最快赛道：障碍赛+1速度 (日均 35.0万/天)", reason: "9.4 分本批最高口碑，Clicker + Incremental + Idle 数值爽感极强；纯 HTML5 横竖屏全适配，4–8 周内极易被 Playgama/Mediacube 搬走。" },
       { priority: "P0", fitScore: 93, name: "Slicely Done!", platform: "CrazyGames", rating: "★ 8.6", votes: 347, engine: "HTML5", fit: "原生竖屏 Portrait", track: "物理切割/ASMR解压", benchmark: "对标 ASMR清洁大师 (607万, ×202倍) / 犯罪现场ASMR (29.7万/天)", reason: "原报告漏掉的宝藏！原生竖屏 HTML5 + 物理切割解压（Relaxing·Physics·Puzzle），347 票验证，零语言门槛，天然契合 Playables 竖屏单指与 Shorts 前 3 秒钩子。" },
