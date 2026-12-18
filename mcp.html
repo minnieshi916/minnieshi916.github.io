@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Playables MCP Server | Playables Game Radar API</title>
+<link rel="icon" type="image/svg+xml" href="/img/playables-radar-logo.svg">
+<meta name="description" content="Connect Claude, Cursor, ChatGPT, or Antigravity to the live YouTube Playables Game Radar MCP server (2,900+ games, 380+ studios, updated daily).">
+<meta property="og:title" content="YouTube Playables MCP Server | Playables Game Radar API">
+<meta property="og:description" content="Connect Claude, Cursor, ChatGPT, or Antigravity to the live YouTube Playables Game Radar MCP server (2,900+ games, 380+ studios, updated daily).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://goviraltrend.com/mcp.html">
+<link rel="canonical" href="https://goviraltrend.com/mcp.html">
+<link rel="stylesheet" href="/assets/style.css?v=light10">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "YouTube Playables Radar MCP Server",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web, macOS, Windows, Linux",
+  "url": "https://goviraltrend.com/mcp.html",
+  "description": "Public read-only Model Context Protocol (MCP) server providing daily YouTube Playables game leaderboards, publisher rankings, genre market share, and weekly research reports.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+.mcp-wrap{max-width:980px}
+.mcp-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.mcp-eyebrow{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.mcp-hero h1{font-size:32px;font-weight:800;letter-spacing:-.7px;color:#0f172a;margin:0 0 6px}
+.mcp-hero p{font-size:14.5px;color:#475569;line-height:1.6;max-width:640px;margin:0}
+.mcp-endpoint{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#ffffff;border:1.5px solid #cbd5e1;border-radius:12px;padding:12px 16px;margin-bottom:24px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.mcp-ep-label{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#64748b}
+.mcp-ep-url{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;font-weight:600;color:#1d4ed8;background:#eff6ff;padding:4px 10px;border-radius:7px}
+.mcp-copy{margin-left:auto;padding:7px 14px;border-radius:8px;background:#2563eb;color:#ffffff;font-size:12.5px;font-weight:600;cursor:pointer;transition:background .14s}
+.mcp-copy:hover{background:#1d4ed8}
+.mcp-card{background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:22px 24px;margin-bottom:20px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.mcp-card h2{font-size:18px;font-weight:700;color:#0f172a;margin:0 0 12px;letter-spacing:-.25px}
+.mcp-pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 18px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.65;overflow-x:auto;margin:10px 0 0}
+.mcp-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.mcp-tool{background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:15px 16px}
+.mcp-tool-name{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;font-weight:700;color:#1d4ed8;margin-bottom:5px}
+.mcp-tool-desc{font-size:13px;color:#475569;line-height:1.55;margin-bottom:8px}
+.mcp-tool-ex{font-size:12px;color:#64748b;background:#ffffff;border:1px solid #e2e8f0;border-radius:7px;padding:7px 10px}
+</style>
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <a class="logo" href="/"><img class="brand-mark" src="/img/playables-radar-logo.svg" alt="Playables Radar" width="26" height="26">Playables Radar</a>
+  <div class="nav-label">Explore</div>
+  <a class="nav-item" href="/"><span class="ico">⇅</span>Rank movers</a>
+  <a class="nav-item" href="/?view=fastest"><span class="ico">↗</span>Fastest growing</a>
+  <a class="nav-item" href="/youtube-playables-new-games"><span class="ico">✦</span>New releases</a>
+  <a class="nav-item" href="/youtube-playables-publishers"><span class="ico">▤</span>Publishers</a>
+  <a class="nav-item" href="/youtube-playables-genres"><span class="ico">◫</span>Genres</a>
+  <a class="nav-item" href="/blog"><span class="ico">✎</span>Blog</a>
+  <a class="nav-item" href="/research"><span class="ico">▦</span>Research</a>
+  <a class="nav-item" href="/mcp.html"><span class="ico">⚡</span>MCP API</a>
+  <div class="nav-label">Company</div>
+  <a class="nav-cta" href="/contact"><span class="ico">✉</span><span>Contact us</span><span class="cta-arr">→</span></a>
+  <div class="sidebar-foot">
+    <div class="sf-links">
+      <a href="/about">About Us</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/dmca">DMCA</a>
+      <a href="/disclaimer">Disclaimer</a>
+      <a href="/contact">Contact</a>
+    </div>
+    <div class="sf-note">© 2026 Playables Radar · Independent tracker, not affiliated with YouTube or Google.</div>
+  </div>
+</aside>
+<main class="main">
+  <div class="topbar">
+    <div class="search"><span class="sico">⌕</span><input type="search" placeholder="Search games or publishers" data-zh-ph="搜索游戏、发行商" autocomplete="off"></div>
+    <div class="meta-top">Streamable HTTP · Token Auth</div>
+  </div>
+
+  <div class="mcp-wrap">
+    <div class="mcp-hero">
+      <div>
+        <div class="mcp-eyebrow" data-zh="AI 实时数据接口 · MCP">Model Context Protocol (MCP)</div>
+        <h1 data-zh="YouTube Playables MCP 数据服务">YouTube Playables Radar MCP</h1>
+        <p data-zh="把 Playables Radar 每日更新的 2,900+ 游戏榜单、380+ 发行商与周报直接接入 Claude、Cursor、Antigravity 或你的自建 AI Agent。采用 API Token 授权访问，欢迎联系我们申请测试密钥。">Connect Claude, Cursor, Antigravity, or any MCP-compatible AI agent directly to our daily YouTube Playables dataset (2,900+ games, 380+ studios, and weekly reports). Token-gated access — request an API key via Contact us.</p>
+      </div>
+      <div class="ct-sla-pill">
+        <span class="ct-sla-dot"></span>
+        <span>Live · Updated daily 09:00 UTC+8</span>
+      </div>
+    </div>
+
+    <div class="mcp-card" style="background:linear-gradient(135deg,#eff6ff 0%,#ffffff 100%);border:1.5px solid #93c5fd">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+        <h2 style="margin:0" data-zh="免费领取 7 天试用 Token（立即生效）">Get an Instant 7-Day Free Trial Token</h2>
+        <span style="font-size:11.5px;font-weight:700;color:#059669;background:#ecfdf5;border:1px solid #a7f3d0;padding:3px 10px;border-radius:999px">Instant · No credit card</span>
+      </div>
+      <p style="font-size:13.5px;color:#475569;margin:0 0 14px" data-zh="填写工作邮箱与工作室名称，1 秒自动生成 7 天有效期的专属 MCP Token 与配置代码，无需人工审核。">Enter your work email and studio name to generate a personal 7-day MCP token immediately — ready to paste into Claude, Cursor, or Antigravity.</p>
+      <form id="trialForm" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <input type="text" id="trHp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0" aria-hidden="true">
+        <input id="trStudio" type="text" required placeholder="Studio / Company name" data-zh-ph="工作室 / 公司名称" style="flex:1;min-width:190px;height:40px;padding:0 13px;border-radius:9px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:13.5px">
+        <input id="trEmail" type="email" required placeholder="Work email (e.g. alex@studio.com)" data-zh-ph="工作邮箱（如 alex@studio.com）" style="flex:1;min-width:220px;height:40px;padding:0 13px;border-radius:9px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:13.5px">
+        <button id="trBtn" type="submit" class="mcp-copy" style="height:40px;padding:0 18px;margin-left:0" data-zh="立即获取 7 天试用 →">Get 7-Day Token →</button>
+      </form>
+      <div id="trOut" style="display:none;margin-top:14px"></div>
+    </div>
+
+    <div class="mcp-endpoint">
+      <span class="mcp-ep-label">MCP Endpoint</span>
+      <code class="mcp-ep-url" id="mcpUrl">https://goviraltrend.com/mcp</code>
+      <button type="button" class="mcp-copy" id="copyEpBtn" data-zh="复制地址">Copy endpoint</button>
+    </div>
+
+    <div class="mcp-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <h2 style="margin:0" data-zh="10 秒快速接入配置">Quick Setup (Claude / Cursor / Antigravity)</h2>
+        <button type="button" class="ct-copy-btn" id="copyCfgBtn" data-zh="复制 JSON 配置">Copy JSON config</button>
+      </div>
+      <p style="font-size:13.5px;color:#475569;margin:8px 0 0" data-zh="将下方配置粘贴到你的 mcp_config.json 中，并替换为你申请到的 API Token：">Paste this snippet into your MCP client configuration and replace <code>YOUR_API_TOKEN</code> with your issued key (<a href="/contact.html" style="color:#2563eb;font-weight:600">request a token →</a>):</p>
+      <pre class="mcp-pre" id="cfgCode">{
+  "mcpServers": {
+    "playables-radar": {
+      "serverUrl": "https://goviraltrend.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_API_TOKEN"
+      }
+    }
+  }
+}</pre>
+    </div>
+
+    <div class="mcp-card">
+      <h2 data-zh="内置 6 个实时查询工具">Available MCP Tools (6)</h2>
+      <div class="mcp-tools">
+        <div class="mcp-tool">
+          <div class="mcp-tool-name">get_leaderboard</div>
+          <div class="mcp-tool-desc">Query daily rank movers (climbers/fallers), fastest growing by daily velocity, or most played titles across 1d/5d/8d/15d/21d windows.</div>
+          <div class="mcp-tool-ex">"Show the top 10 fastest-growing Simulation games on YouTube Playables over the last 8 days."</div>
+        </div>
+        <div class="mcp-tool">
+          <div class="mcp-tool-name">search_games</div>
+          <div class="mcp-tool-desc">Search all 2,900+ tracked YouTube Playables titles by keyword, publisher, or genre.</div>
+          <div class="mcp-tool-ex">"Find all Obby or ASMR games currently on YouTube Playables."</div>
+        </div>
+        <div class="mcp-tool">
+          <div class="mcp-tool-name">get_game_detail</div>
+          <div class="mcp-tool-desc">Inspect a single game's rank, total plays, multi-window growth, publisher, release date, and play-count history series.</div>
+          <div class="mcp-tool-ex">"Pull the play-count history and daily velocity of Going Balls."</div>
+        </div>
+        <div class="mcp-tool">
+          <div class="mcp-tool-name">get_publishers</div>
+          <div class="mcp-tool-desc">Compare 380+ studios by cumulative plays, live catalog size, or 8-day daily growth velocity.</div>
+          <div class="mcp-tool-ex">"Who are the top 10 YouTube Playables publishers, and where does FutureBright rank?"</div>
+        </div>
+        <div class="mcp-tool">
+          <div class="mcp-tool-name">get_genre_breakdown</div>
+          <div class="mcp-tool-desc">Break down all 11 official YouTube Playables categories by title share, total plays, and daily growth.</div>
+          <div class="mcp-tool-ex">"Which YouTube Playables genres have the highest daily play growth right now?"</div>
+        </div>
+        <div class="mcp-tool">
+          <div class="mcp-tool-name">get_latest_reports</div>
+          <div class="mcp-tool-desc">Retrieve the latest weekly New Release Scan, Top 10 Follow-up, Sourcing Picks, and Publisher Watch briefings.</div>
+          <div class="mcp-tool-ex">"Summarize this week's YouTube Playables sourcing and publisher watch reports."</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mcp-card" style="background:linear-gradient(135deg,#eff6ff 0%,#ffffff 100%);border-color:#bfdbfe">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+        <div>
+          <h2 style="margin:0 0 4px" data-zh="需要定制数据导出或移植合作？">Need custom data slices or HTML5 porting?</h2>
+          <p style="font-size:13.5px;color:#475569;margin:0" data-zh="如需完整历史快照 CSV、竞品监控或 YouTube Playables 移植发行支持，欢迎直接联系我们。">Reach out for raw historical CSV exports, custom competitor tracking, or YouTube Playables porting support.</p>
+        </div>
+        <a class="btn" href="/contact.html" style="white-space:nowrap;padding:10px 18px;border-radius:9px" data-zh="联系我们 →">Contact us →</a>
+      </div>
+    </div>
+  </div>
+<!-- SEO-FOOTER-START -->
+<footer class="seo-foot" style="margin-top:56px;padding-top:22px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;display:grid;gap:14px">
+  <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+    <strong style="color:#0f172a">Directory:</strong>
+    <a href="/">YouTube Playables Games List</a>
+    <a href="/youtube-playables-new-games">New YouTube Playables Games</a>
+    <a href="/youtube-playables-publishers">YouTube Playables Publishers</a>
+    <a href="/youtube-playables-genres">YouTube Playables Genres</a>
+    <a href="/blog">Blog</a>
+    <a href="/research">Research hub</a>
+    <a href="/mcp.html">MCP API</a>
+    <a href="/about">About Us</a>
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/contact">Contact Us</a>
+    <a href="/dmca">DMCA &amp; Copyright Policy</a>
+    <a href="/disclaimer">Disclaimer</a>
+    <a href="/terms">Terms and Conditions</a>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center">
+    <strong style="color:#0f172a">Latest game reports:</strong>
+    <a href="/blog/youtube-playables-game-report-2026-12-06.html">YouTube Playables Game Report (Dec 06, 2026): 81 New Games</a>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center">
+    <strong style="color:#0f172a">Latest research:</strong>
+    <a href="/research/youtube-playables-top10-followup-2026-12-14.html">YouTube Playables Top 10 Follow-up Report (Dec 14, 2026)</a><a href="/research/youtube-playables-top10-followup-2026-12-13.html">YouTube Playables Top 10 Follow-up Report (Dec 13, 2026)</a><a href="/research/youtube-playables-top10-followup-2026-12-06.html">YouTube Playables Top 10 Follow-up Report (Dec 06, 2026)</a><a href="/research/youtube-playables-top10-followup-2026-12-02.html">YouTube Playables Top 10 Follow-up Report (Dec 02, 2026)</a><a href="/research/youtube-playables-top10-followup-2026-11-29.html">YouTube Playables Top 10 Follow-up Report (Nov 29, 2026)</a><a href="/research/youtube-playables-top10-followup-2026-11-24.html">YouTube Playables Top 10 Follow-up Report (Nov 24, 2026)</a>
+  </div>
+</footer>
+<!-- SEO-FOOTER-END -->
+</main>
+<script src="/assets/i18n.js"></script>
+<script src="/assets/app.js?v=light10"></script>
+<script>
+(function () {
+  function wireCopy(btnId, text) {
+    var b = document.getElementById(btnId);
+    if (!b) return;
+    b.addEventListener('click', function () {
+      navigator.clipboard && navigator.clipboard.writeText(text);
+      var old = b.textContent;
+      b.textContent = 'Copied ✓';
+      setTimeout(function () { b.textContent = old; }, 1800);
+    });
+  }
+  wireCopy('copyEpBtn', 'https://goviraltrend.com/mcp');
+  wireCopy('copyCfgBtn', document.getElementById('cfgCode').textContent);
+
+  var tf = document.getElementById('trialForm');
+  if (tf) {
+    tf.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var studio = document.getElementById('trStudio').value.trim();
+      var email = document.getElementById('trEmail').value.trim();
+      var hp = document.getElementById('trHp').value.trim();
+      var btn = document.getElementById('trBtn');
+      var out = document.getElementById('trOut');
+      btn.disabled = true;
+      btn.textContent = 'Generating...';
+      out.style.display = 'none';
+      try {
+        var r = await fetch('/api/mcp/trial', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ studio: studio, email: email, hp: hp }),
+        });
+        var d = await r.json().catch(function () { return {}; });
+        if (!r.ok || !d.ok) throw new Error(d.error || 'Could not issue token');
+        var cfg = JSON.stringify({
+          mcpServers: {
+            "playables-radar": {
+              serverUrl: "https://goviraltrend.com/mcp",
+              headers: { Authorization: "Bearer " + d.token }
+            }
+          }
+        }, null, 2);
+        document.getElementById('cfgCode').textContent = cfg;
+        out.style.display = 'block';
+        out.innerHTML =
+          '<div style="padding:13px 15px;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:13px;line-height:1.6">' +
+          '<b>Your 7-day trial token is ready ✓</b> (valid until <b>' + d.expires_date + '</b>)<br>' +
+          'Token: <code style="background:#ffffff;padding:2px 7px;border-radius:5px;color:#0f172a;font-weight:700">' + d.token + '</code> ' +
+          '<button type="button" id="trCopyNow" class="ct-copy-btn" style="margin-left:8px">Copy ready-to-paste JSON</button>' +
+          '</div>';
+        wireCopy('trCopyNow', cfg);
+      } catch (err) {
+        out.style.display = 'block';
+        out.innerHTML = '<div style="color:#dc2626;font-size:13px">' + err.message + '</div>';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Get 7-Day Token →';
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1338,14 +1338,32 @@ html, body {
   opacity: 1 !important;
 }
 .sidebar-foot {
-  border-top: 1px solid #f1f5f9;
+  margin-top: auto !important;
+  padding: 14px 10px 4px !important;
+  border-top: 1px solid #eef2f6 !important;
   color: #64748b !important;
 }
-.sidebar-foot a {
-  color: #475569 !important;
+.sf-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 10px;
+  margin-bottom: 10px;
 }
-.sidebar-foot a:hover {
+.sf-links a {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #475569 !important;
+  white-space: nowrap;
+  line-height: 1.4;
+  transition: color .14s;
+}
+.sf-links a:hover {
   color: #2563eb !important;
+}
+.sf-note {
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #94a3b8;
 }
 .brand-mark {
   box-shadow: 0 2px 8px rgba(255, 16, 78, 0.24) !important;

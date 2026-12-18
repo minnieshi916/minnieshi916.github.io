@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /data.html
 Disallow: /weekly.html
+Disallow: /admin-radar/
+Disallow: /api/
 
 Sitemap: https://goviraltrend.com/sitemap.xml

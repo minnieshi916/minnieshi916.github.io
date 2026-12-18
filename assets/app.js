@@ -122,46 +122,53 @@
   };
 
   const NAV = () => [
-    ['/index.html', '⇅', T('Rank movers', '排名变化')],
-    ['/index.html?view=fastest', '↗', T('Fastest growing', '增速最快')],
-    ['/new.html', '✦', T('New releases', '新游')],
-    ['/publishers.html', '▤', T('Publishers', '发行商')],
-    ['/genres.html', '◫', T('Genres', '类型')],
-    ['/blog.html', '✎', T('Blog', '博客')],
-    ['/research.html', '▦', T('Research', '报告')],
+    ['/', '⇅', T('Rank movers', '排名变化')],
+    ['/?view=fastest', '↗', T('Fastest growing', '增速最快')],
+    ['/youtube-playables-new-games', '✦', T('New releases', '新游')],
+    ['/youtube-playables-publishers', '▤', T('Publishers', '发行商')],
+    ['/youtube-playables-genres', '◫', T('Genres', '类型')],
+    ['/blog', '✎', T('Blog', '博客')],
+    ['/research', '▦', T('Research', '报告')],
+    ['/mcp.html', '⚡', T('MCP API', 'MCP 接口')],
   ];
   const buildSidebar = () => {
     const el = document.getElementById('sidebar');
     if (!el) return;
-    const path = location.pathname;
-    const p = path.split('/').pop() || 'index.html';
+    const path = location.pathname.replace(/\.html$/, '') || '/';
     const view = new URLSearchParams(location.search).get('view') || '';
+    const isHome = (path === '/' || path === '/index');
     const items = NAV().map(([href, ico, label]) => {
-      const base = href.replace(/^\//, '').split('?')[0];
+      const base = href.split('?')[0].replace(/\.html$/, '') || '/';
       const isFastestLink = href.includes('view=fastest');
       let isMatch = false;
-      if (base === 'index.html' && (p === 'index.html' || p === '')) {
+      if (base === '/' && isHome) {
         isMatch = isFastestLink ? (view === 'fastest') : (view !== 'fastest');
       } else {
-        isMatch = base === p
-          || (path.startsWith('/blog/') && base === 'blog.html')
-          || (path.startsWith('/research/') && base === 'research.html')
-          || (path.startsWith('/publisher/') && base === 'publishers.html')
-          || (path.startsWith('/game/') && base === 'index.html' && !isFastestLink);
+        isMatch = base === path
+          || (path.startsWith('/blog/') && base === '/blog')
+          || (path.startsWith('/research/') && base === '/research')
+          || (path.startsWith('/publisher/') && base === '/youtube-playables-publishers')
+          || (path.startsWith('/game/') && base === '/' && !isFastestLink);
       }
       const active = isMatch ? ' active' : '';
       return `<a class="nav-item${active}" href="${href}"><span class="ico">${ico}</span>${label}</a>`;
     }).join('');
     el.innerHTML = `
-      <a class="logo" href="/index.html"><img class="brand-mark" src="/img/playables-radar-logo.svg" alt="Playables Radar" width="26" height="26">Playables Radar</a>
+      <a class="logo" href="/"><img class="brand-mark" src="/img/playables-radar-logo.svg" alt="Playables Radar" width="26" height="26">Playables Radar</a>
       <div class="nav-label">${T('Explore', '浏览')}</div>
       ${items}
       <div class="nav-label">${T('Company', '公司')}</div>
-      <a class="nav-cta${p === 'contact.html' ? ' active' : ''}" href="/contact.html"><span class="ico">✉</span><span>${T('Contact us', '联系我们')}</span><span class="cta-arr">→</span></a>
+      <a class="nav-cta${path === '/contact' ? ' active' : ''}" href="/contact"><span class="ico">✉</span><span>${T('Contact us', '联系我们')}</span><span class="cta-arr">→</span></a>
       <div class="sidebar-foot">
-        ${T('Independent tracker for YouTube Playables.', '独立追踪 YouTube Playables 生态。')}<br>
-        ${T('Not affiliated with YouTube or Google.', '与 YouTube / Google 无关联。')}<br>
-        <a href="/contact.html">${T('Get in touch', '联系我们')}</a>
+        <div class="sf-links">
+          <a href="/about">${T('About Us', '关于我们')}</a>
+          <a href="/privacy">${T('Privacy', '隐私政策')}</a>
+          <a href="/terms">${T('Terms', '服务条款')}</a>
+          <a href="/dmca">${T('DMCA', '版权政策')}</a>
+          <a href="/disclaimer">${T('Disclaimer', '免责声明')}</a>
+          <a href="/contact">${T('Contact', '联系我们')}</a>
+        </div>
+        <div class="sf-note">${T('© 2026 Playables Radar · Independent tracker, not affiliated with YouTube or Google.', '© 2026 Playables Radar · 独立数据追踪，与 YouTube / Google 无关联。')}</div>
       </div>`;
   };
   document.addEventListener('DOMContentLoaded', buildSidebar);
