@@ -43,6 +43,13 @@
           </button>
         </li>
         <li>
+          <button class="nav-btn" data-view="hotref">
+            <span class="nav-icon">🔥</span>
+            <span>站内热门参考</span>
+            <span class="nav-badge">962款实证</span>
+          </button>
+        </li>
+        <li>
           <button class="nav-btn" data-view="newgames">
             <span class="nav-icon">🆕</span>
             <span>新游追踪看板</span>
@@ -286,6 +293,104 @@
             </div>
 
             <div class="table-wrap table-scroll-tall" id="glDiscoveryTableWrap"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 1.3: Dedicated Playables-Native Hot Reference & Hit-Rate Study -->
+        <section class="view-section" id="view-hotref">
+          <div class="callout-banner">
+            <div style="font-size:20px;">🔥</div>
+            <div>
+              <strong>站内 962 款新游实证结论（2026-10-01 ~ 12-10 上线 · 截至 12-17）：</strong>照着首页「热门」做要分两半看——照着 <strong>ASMR/清洁 (40.6%百万率)</strong>、<strong>DIY/美容/烘焙 (34.4%)</strong> 和侧边栏主推的 <strong>Obby/+1增量 (20.9%)</strong> 做，最容易吃到推荐起量；照着老超休霸主 <strong>.io/人群跑酷 (0%百万率)</strong> 或 <strong>传统益智 (66.3%沉底)</strong> 做，几乎全军覆没。
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">📊 8 大站内题材「爆款率 vs 起量率 vs 沉底率」(%)</div>
+                  <div class="card-sub">绿柱 ≥100万爆款率 · 蓝柱 ≥50万起量率 · 红柱 &lt;3万沉底率</div>
+                </div>
+              </div>
+              <div class="chart-box-tall">
+                <canvas id="chartHotRefRates"></canvas>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">💰 各题材新游「中位游玩量 (Median)」对比</div>
+                  <div class="card-sub">中位数剔除极值幸存者偏差，真实反映该题材的平均起量水位</div>
+                </div>
+              </div>
+              <div class="chart-box-tall">
+                <canvas id="chartHotRefMedian"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🔬 站内 962 款新游：蹭到量起来 vs 同题材没起来 · 全景对照表</div>
+                <div class="card-sub">基于 Playables 站内真实累计库（10/01–12/10 上线，均已走完推荐窗口）· 按百万爆款率降序</div>
+              </div>
+              <button class="btn btn-sm" id="exportHotRefCsv">⬇️ 导出调研 CSV</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>站内题材簇</th>
+                    <th class="num">样本数</th>
+                    <th class="num">≥100万爆款率</th>
+                    <th class="num">≥50万起量率</th>
+                    <th class="num">&lt;3万沉底率</th>
+                    <th class="num">中位数</th>
+                    <th>✅ 蹭到量起来 (TOP 3)</th>
+                    <th>❌ 同题材没起来 (沉底样本)</th>
+                    <th>立项评级</th>
+                  </tr>
+                </thead>
+                <tbody id="hotRefTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">🧲 逻辑 1：亿级母体侧边栏溢出</div>
+                <span class="tag tag-green">胜率 34%–41%</span>
+              </div>
+              <div style="font-size:12.8px;color:var(--text-secondary);line-height:1.6;">
+                首页「热门」长期挂着 <code>Dessert DIY (1亿)</code>、<code>Phone Case DIY (9,055万)</code>、<code>迷你放松游戏 (6,332万)</code>、<code>光亮车库 (455万)</code> 等超级母体。玩家玩完一局后，侧边栏「更多游戏」优先塞入同画风、带 <code>新</code> 徽章的新游。只要做<strong>强视觉反差微题材</strong>（脏→净、挤奶油、修车、拔牙），就能直接吃进母体溢出的精准流量。
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">⚡ 逻辑 2：侧边栏封面 CTR 赛马</div>
+                <span class="tag tag-blue">胜率 21%</span>
+              </div>
+              <div style="font-size:12.8px;color:var(--text-secondary);line-height:1.6;">
+                实测在《冰淇淋机》侧边栏里，官方同样推送了 <code>+1 翅膀换鸡蛋 (41万)</code>、<code>动物障碍赛 (38万)</code>、<code>丛林的呼唤 (9.7万)</code>。原因是 <code>Obby / +1 增量</code> 竖版封面信息密度极高（大字 <code>+1</code>、前后对比、夸张表情），在侧边栏小图里 <strong>1 秒看懂钩子</strong>，CTR 碾压传统益智与重度射击。
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">🎯 落地 3 步立项打法</div>
+                <span class="tag tag-violet">执行标准</span>
+              </div>
+              <div style="font-size:12.8px;color:var(--text-secondary);line-height:1.6;">
+                <strong>① 80% 产能锁定前三池</strong>（ASMR清洁、DIY/美食/诊所、Obby/+1增量），坚决避开 .io / 人群跑酷 / 常规消除。<br/>
+                <strong>② 封面 CTR 先行</strong>：立项前先画 <code>366×512</code> 竖图，缩到手机侧边栏尺寸测 1 秒能否看懂爽点。<br/>
+                <strong>③ 盯 D9–D14 窗口 + 同 IP 矩阵</strong>：单款站稳后立刻做系列化（参考 Chef 系列把第二波提前一周）。
+              </div>
+            </div>
           </div>
         </section>
 

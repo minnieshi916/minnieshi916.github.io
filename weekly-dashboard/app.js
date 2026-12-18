@@ -102,6 +102,7 @@
   const VIEW_TITLES = {
     overview: "周报总览 · W50 Executive Summary (12-07 ~ 12-13)",
     growthlab: "全站游戏起量对比 · 1,349 款多游走势与新热游发现雷达",
+    hotref: "站内热门参考 · Playables 962 款新游题材起量胜率与推荐调研",
     newgames: "新游追踪看板 · YouTube Playables · 2026-12-14",
     portfolio: "我方业务周报 · 18 款全量明细与增长复盘",
     competitors: "竞品与大盘 · 77 款全站新游 / 37 款池内新游 / 11 条 Shorts",
@@ -505,6 +506,87 @@
         renderActionItems();
       });
     });
+  }
+
+  // ---- VIEW 1.3: Dedicated Playables-Native Hot Reference & Hit-Rate Study ----
+  const HOT_REF_CLUSTERS = [
+    { name: "ASMR / 清洁 / 解压", n: 32, r1m: 40.6, r500k: 46.9, rLow: 18.8, median: 300000, winners: "ASMR清洁大师(671万)、犯罪现场ASMR清理(605万)、房屋改造ASMR(553万)", losers: "着色(2.4万)、护肤ASMR化妆(1.9万)、Slime Dungeon(0.98万)", tier: "🥇 首选闭眼做", tierCls: "tag-green" },
+    { name: "DIY / 美容 / 烘焙 / 诊所", n: 32, r1m: 34.4, r500k: 43.8, rLow: 31.2, median: 275000, winners: "美发沙龙玩乐时光(2231万)、梦幻蛋糕烘焙(871万)、冰淇淋机(805万)", losers: "DIY: Shop Designer(2.7万)、Idle Physio Clinic(1.9万)", tier: "🥈 强关联稳做", tierCls: "tag-green" },
+    { name: "Obby / +1增量 / 脑腐", n: 86, r1m: 20.9, r500k: 33.7, rLow: 27.9, median: 180000, winners: "障碍赛+1速度(969万)、+1激光破墙(556万)、你的障碍赛逃脱(393万)", losers: "障碍赛:鸡蛋农场(2.7万)、Steal Christmas Eggs(2.6万)", tier: "🥉 高CTR主推", tierCls: "tag-blue" },
+    { name: "物理破坏 / 车祸沙盒", n: 36, r1m: 19.4, r500k: 25.0, rLow: 36.1, median: 180000, winners: "游乐场布娃娃秀(1147万)、TNT沙盒(523万)、坦克城市碰撞(234万)", losers: "Ragdoll Step(2.7万)、大师级汽车破坏(1.6万)", tier: "🟢 看封面冲击", tierCls: "tag-blue" },
+    { name: "模拟经营 / 餐饮 / 载具", n: 85, r1m: 12.9, r500k: 25.9, rLow: 27.1, median: 140000, winners: "教师生活模拟器(1290万)、珍珠奶茶DIY(617万)、牛排馆(187万)", losers: "Toy Store Rush(2.8万)、喷气农场大亨(0.6万)", tier: "🟢 同IP矩阵做", tierCls: "tag-blue" },
+    { name: "动作射击 / 生存 / 肉鸽", n: 77, r1m: 10.4, r500k: 18.2, rLow: 40.3, median: 61000, winners: "阳光湾英雄(363万)、空岛生存(164万)", losers: "小队突袭(2.8万)、棍棒军队之战(2.1万)", tier: "🟡 慎做重度", tierCls: "tag-amber" },
+    { name: "传统益智 / 消除 / 棋牌", n: 104, r1m: 5.8, r500k: 9.6, rLow: 66.3, median: 7584, winners: "仅脑洞款：疯狂大脑(402万)、Dig to Dog(308万)", losers: "Little Trails(2.0万)、隐藏物品冒险(1.7万)", tier: "🔴 2/3沉底避坑", tierCls: "tag-red" },
+    { name: ".io / 吞噬 / 人群跑酷", n: 25, r1m: 0.0, r500k: 4.0, rLow: 52.0, median: 19000, winners: "最高仅 Moonch.io(52万)、Spinner.io(35万)", losers: "人群泰坦(1.9万)、人群猎手(1.8万)、人群冲突(0.9万)", tier: "☠️ 0%百万率", tierCls: "tag-red" }
+  ];
+
+  function renderHotRef() {
+    const tbody = document.getElementById("hotRefTableBody");
+    if (tbody) {
+      tbody.innerHTML = HOT_REF_CLUSTERS.map(
+        (c) => `
+        <tr>
+          <td><strong>${escHtml(c.name)}</strong></td>
+          <td class="num">${c.n}</td>
+          ${renderDataBarCell(`<strong>${c.r1m.toFixed(1)}%</strong>`, c.r1m, 45, "rgba(5,150,105,0.18)")}
+          ${renderDataBarCell(`${c.r500k.toFixed(1)}%`, c.r500k, 50, "rgba(37,99,235,0.14)")}
+          ${renderDataBarCell(`${c.rLow.toFixed(1)}%`, c.rLow, 70, "rgba(225,29,72,0.14)")}
+          <td class="num"><strong>${fmtWan(c.median)}</strong></td>
+          <td style="font-size:12px;color:#065f46;max-width:240px;">${escHtml(c.winners)}</td>
+          <td style="font-size:12px;color:var(--text-muted);max-width:210px;">${escHtml(c.losers)}</td>
+          <td><span class="tag ${c.tierCls}">${c.tier}</span></td>
+        </tr>`
+      ).join("");
+    }
+
+    if (typeof Chart !== "undefined") {
+      const rCanvas = document.getElementById("chartHotRefRates");
+      if (rCanvas) {
+        charts.hotRefRates = new Chart(rCanvas, {
+          type: "bar",
+          data: {
+            labels: HOT_REF_CLUSTERS.map((c) => c.name),
+            datasets: [
+              { label: "≥100万爆款率 (%)", data: HOT_REF_CLUSTERS.map((c) => c.r1m), backgroundColor: "#10b981", borderRadius: 4 },
+              { label: "≥50万起量率 (%)", data: HOT_REF_CLUSTERS.map((c) => c.r500k), backgroundColor: "#3b82f6", borderRadius: 4 },
+              { label: "<3万沉底率 (%)", data: HOT_REF_CLUSTERS.map((c) => c.rLow), backgroundColor: "#fda4af", borderRadius: 4 }
+            ]
+          },
+          options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: "top", labels: { boxWidth: 11, font: { size: 11.5 } } } },
+            scales: { x: { grid: { color: "#f1f5f9" }, ticks: { callback: (v) => v + "%" } }, y: { grid: { display: false } } }
+          }
+        });
+      }
+
+      const mCanvas = document.getElementById("chartHotRefMedian");
+      if (mCanvas) {
+        charts.hotRefMedian = new Chart(mCanvas, {
+          type: "bar",
+          data: {
+            labels: HOT_REF_CLUSTERS.map((c) => c.name),
+            datasets: [
+              {
+                label: "中位游玩量",
+                data: HOT_REF_CLUSTERS.map((c) => c.median),
+                backgroundColor: HOT_REF_CLUSTERS.map((c) => (c.median >= 180000 ? "#2563eb" : c.median >= 60000 ? "#93c5fd" : "#fda4af")),
+                borderRadius: 5
+              }
+            ]
+          },
+          options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx) => ` 中位游玩量: ${fmtWan(ctx.raw)}` } } },
+            scales: { x: { grid: { color: "#f1f5f9" }, ticks: { callback: (v) => fmtWan(v) } }, y: { grid: { display: false } } }
+          }
+        });
+      }
+    }
   }
 
   // ---- VIEW 1.5: Dedicated New Games Tracking Dashboard (2026-12-06) ----
@@ -1704,6 +1786,7 @@ ${actions}
     destroyCharts();
     renderMeta();
     renderOverview();
+    renderHotRef();
     renderNewGames();
     renderPortfolio();
     renderCompetitors();
@@ -1957,6 +2040,17 @@ ${actions}
     expCand.addEventListener("click", () => {
       const all = (FULL.sourcing && FULL.sourcing.candidates26) || [];
       downloadCsv(`playables-sourcing-${currentWeekId}.csv`, ["#", "游戏", "适配分", "赛道/避坑", "评分", "票数", "引擎", "屏幕", "来源", "链接"], all.map((c) => [c.rank, c.game, c.fitScore, c.track, c.rating, c.votes, c.engine, c.orientation, c.source, c.url || ""]));
+    });
+  }
+
+  const expHotRef = document.getElementById("exportHotRefCsv");
+  if (expHotRef) {
+    expHotRef.addEventListener("click", () => {
+      downloadCsv(
+        `playables-hot-ref-hitrate-962.csv`,
+        ["站内题材簇", "样本数", ">=100万爆款率(%)", ">=50万起量率(%)", "<3万沉底率(%)", "中位游玩量", "蹭到量起来TOP3", "同题材没起来样本", "立项评级"],
+        HOT_REF_CLUSTERS.map((c) => [c.name, c.n, c.r1m, c.r500k, c.rLow, c.median, c.winners, c.losers, c.tier])
+      );
     });
   }
 
