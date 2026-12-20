@@ -1,5 +1,5 @@
 // YouTube Playables 每周周报汇总分析看板 — 结构化周度数据集
-// 周期: 2026-12-14 ~ 2026-12-20 (W51 · 本机直抓全量更新)
+// 周期: 2026-12-14 ~ 2026-12-20 (W51 · 后台API二次核实版)
 
 window.WEEKLY_REPORT_DATA = {
   "meta": {
@@ -79,7 +79,7 @@ window.WEEKLY_REPORT_DATA = {
       "raw": 807479,
       "delta": "+19.5% 同5天环比",
       "deltaType": "up",
-      "sub": "全系累计 80.7万 · 3天时长 4.50万h",
+      "sub": "全系累计 587.6万 · 3天时长 4.50万h",
       "source": "Playables 后台直抓 12-20",
       "tab": "portfolio"
     },
@@ -179,8 +179,8 @@ window.WEEKLY_REPORT_DATA = {
         "tag": "竞争加速"
       },
       {
-        "title": "高崩溃告警关注：请持续监控崩溃率超 3.5% 的单品",
-        "detail": "《+1 肌肉，可碾碎墙壁》(5.14%)、《请主厨——土耳其厨房》(5.84%)、《+1 Muscle Power Slap》(38.78%)、《厨师请——披萨角》(44.02%)、《Copperline Rally》(45.87%)、《城市要塞》(61.12%)、《弹跳推动器》(63.97%)、《追逐大亨》(80.42%)、《Obby: Puffy Keycaps》(110.86%)、《Drop 100 Floors》(292.95%)、《物理球》(477.01%)、《阁楼主》(606.05%)、《突袭战》(1573.57%)、《喷气农场大亨》(2128.5%)、《我的鱼》(2648.9%)、《黏糊糊大餐：黏液盛宴》(3017.81%)、《泡泡链接：数字合并》(9509.35%)、《电路工匠：拼图》(10090.08%)",
+        "title": "高崩溃单品告警（超 3.5%）：共 1 款",
+        "detail": "《城市要塞》(6.46%) 崩溃率偏高，需优先排查修复。",
         "severity": "high",
         "tag": "质量监控"
       }
@@ -269,7 +269,7 @@ window.WEEKLY_REPORT_DATA = {
         "name": "主厨请——牛排馆",
         "en": "Chef Please — Steak House",
         "launch": "11-16",
-        "totalPlays": 282746,
+        "totalPlays": 2241700,
         "weeklyNew": 282746,
         "wowPct": -32.3,
         "sharePct": 35.0,
@@ -279,14 +279,14 @@ window.WEEKLY_REPORT_DATA = {
         "hours": 11569,
         "avgMin": 4.37,
         "sessions": 1.13,
-        "crashRate": 3.2,
+        "crashRate": 1.29,
         "tag": "核心主力"
       },
       {
         "name": "+1 肌肉，可碾碎墙壁",
         "en": "+1 Muscle to Crush Walls",
         "launch": "12-01",
-        "totalPlays": 214988,
+        "totalPlays": 294027,
         "weeklyNew": 214988,
         "wowPct": 692.6,
         "sharePct": 26.6,
@@ -296,14 +296,14 @@ window.WEEKLY_REPORT_DATA = {
         "hours": 17938,
         "avgMin": 7.43,
         "sessions": 1.14,
-        "crashRate": 5.14,
-        "tag": "高崩溃预警"
+        "crashRate": 0.63,
+        "tag": "爆发增长"
       },
       {
         "name": "请主厨——土耳其厨房",
         "en": "Chef Please — Turkish Kitchen",
         "launch": "11-27",
-        "totalPlays": 171543,
+        "totalPlays": 301148,
         "weeklyNew": 171543,
         "wowPct": 307.0,
         "sharePct": 21.2,
@@ -313,14 +313,14 @@ window.WEEKLY_REPORT_DATA = {
         "hours": 9527,
         "avgMin": 3.82,
         "sessions": 1.11,
-        "crashRate": 5.84,
-        "tag": "高崩溃预警"
+        "crashRate": 1.14,
+        "tag": "爆发增长"
       },
       {
         "name": "+1 Muscle Power Slap",
         "en": "+1 Muscle Power Slap",
         "launch": "12-10",
-        "totalPlays": 30238,
+        "totalPlays": 58241,
         "weeklyNew": 30238,
         "wowPct": 320.5,
         "sharePct": 3.7,
@@ -330,14 +330,14 @@ window.WEEKLY_REPORT_DATA = {
         "hours": 1613,
         "avgMin": 7.69,
         "sessions": 1.16,
-        "crashRate": 38.78,
-        "tag": "高崩溃预警"
+        "crashRate": 2.79,
+        "tag": "爆发增长"
       },
       {
         "name": "厨师请——披萨角",
         "en": "Chef Please — Pizza Corner",
         "launch": "11-18",
-        "totalPlays": 23503,
+        "totalPlays": 417695,
         "weeklyNew": 23503,
         "wowPct": -65.8,
         "sharePct": 2.9,
@@ -347,14 +347,14 @@ window.WEEKLY_REPORT_DATA = {
         "hours": 1019,
         "avgMin": 4.3,
         "sessions": 1.12,
-        "crashRate": 44.02,
-        "tag": "高崩溃预警"
+        "crashRate": 1.74,
+        "tag": "回落预警"
       },
       {
         "name": "Copperline Rally",
         "en": "Copperline Rally",
         "launch": "12-08",
-        "totalPlays": 19044,
+        "totalPlays": 39499,
         "weeklyNew": 19044,
         "wowPct": 72.8,
         "sharePct": 2.4,
@@ -364,14 +364,14 @@ window.WEEKLY_REPORT_DATA = {
         "hours": 591,
         "avgMin": 3.24,
         "sessions": 1.12,
-        "crashRate": 45.87,
-        "tag": "高崩溃预警"
+        "crashRate": 0.67,
+        "tag": "稳态"
       },
       {
         "name": "城市要塞",
         "en": "City Fortress",
         "launch": "11-24",
-        "totalPlays": 18491,
+        "totalPlays": 89442,
         "weeklyNew": 18491,
         "wowPct": -45.1,
         "sharePct": 2.3,
@@ -381,14 +381,14 @@ window.WEEKLY_REPORT_DATA = {
         "hours": 1054,
         "avgMin": 5.18,
         "sessions": 1.22,
-        "crashRate": 61.12,
+        "crashRate": 6.46,
         "tag": "高崩溃预警"
       },
       {
         "name": "弹跳推动器",
         "en": "Bounce Pusher",
         "launch": "10-15",
-        "totalPlays": 16894,
+        "totalPlays": 559542,
         "weeklyNew": 16894,
         "wowPct": -16.0,
         "sharePct": 2.1,
@@ -398,14 +398,14 @@ window.WEEKLY_REPORT_DATA = {
         "hours": 669,
         "avgMin": 4.87,
         "sessions": 1.13,
-        "crashRate": 63.97,
-        "tag": "高崩溃预警"
+        "crashRate": 1.15,
+        "tag": "稳态"
       },
       {
         "name": "追逐大亨",
         "en": "Chase Tycoon",
         "launch": "09-16",
-        "totalPlays": 10174,
+        "totalPlays": 553883,
         "weeklyNew": 10174,
         "wowPct": -52.3,
         "sharePct": 1.3,
@@ -415,14 +415,14 @@ window.WEEKLY_REPORT_DATA = {
         "hours": 296,
         "avgMin": 2.67,
         "sessions": 1.07,
-        "crashRate": 80.42,
-        "tag": "高崩溃预警"
+        "crashRate": 0.61,
+        "tag": "回落预警"
       },
       {
         "name": "Obby: Puffy Keycaps",
         "en": "Obby: Puffy Keycaps",
         "launch": "12-09",
-        "totalPlays": 9236,
+        "totalPlays": 20884,
         "weeklyNew": 9236,
         "wowPct": -4.2,
         "sharePct": 1.1,
@@ -432,14 +432,14 @@ window.WEEKLY_REPORT_DATA = {
         "hours": 218,
         "avgMin": 2.97,
         "sessions": 1.1,
-        "crashRate": 110.86,
-        "tag": "高崩溃预警"
+        "crashRate": 0.74,
+        "tag": "稳态"
       },
       {
         "name": "Drop 100 Floors",
         "en": "Drop 100 Floors",
         "launch": "12-16",
-        "totalPlays": 4179,
+        "totalPlays": 4258,
         "weeklyNew": 4179,
         "wowPct": null,
         "sharePct": 0.5,
@@ -449,14 +449,14 @@ window.WEEKLY_REPORT_DATA = {
         "hours": 37,
         "avgMin": 1.09,
         "sessions": 1.05,
-        "crashRate": 292.95,
+        "crashRate": 1.62,
         "tag": "本周新游"
       },
       {
         "name": "物理球",
         "en": "Physics Ball",
         "launch": "08-22",
-        "totalPlays": 2655,
+        "totalPlays": 985723,
         "weeklyNew": 2655,
         "wowPct": -79.3,
         "sharePct": 0.3,
@@ -466,14 +466,14 @@ window.WEEKLY_REPORT_DATA = {
         "hours": 297,
         "avgMin": 11.13,
         "sessions": 1.53,
-        "crashRate": 477.01,
-        "tag": "高崩溃预警"
+        "crashRate": 0.65,
+        "tag": "回落预警"
       },
       {
         "name": "阁楼主",
         "en": "Loft Master",
         "launch": "10-21",
-        "totalPlays": 1442,
+        "totalPlays": 168236,
         "weeklyNew": 1442,
         "wowPct": -15.7,
         "sharePct": 0.2,
@@ -483,14 +483,14 @@ window.WEEKLY_REPORT_DATA = {
         "hours": 60,
         "avgMin": 3.8,
         "sessions": 1.11,
-        "crashRate": 606.05,
-        "tag": "高崩溃预警"
+        "crashRate": 3.26,
+        "tag": "稳态"
       },
       {
         "name": "突袭战",
         "en": "Raid Battle",
         "launch": "10-21",
-        "totalPlays": 705,
+        "totalPlays": 113417,
         "weeklyNew": 705,
         "wowPct": -31.9,
         "sharePct": 0.1,
@@ -500,14 +500,14 @@ window.WEEKLY_REPORT_DATA = {
         "hours": 36,
         "avgMin": 4.64,
         "sessions": 1.21,
-        "crashRate": 1573.57,
-        "tag": "高崩溃预警"
+        "crashRate": 1.55,
+        "tag": "稳态"
       },
       {
         "name": "喷气农场大亨",
         "en": "Jet Farm Tycoon",
         "launch": "11-26",
-        "totalPlays": 559,
+        "totalPlays": 7029,
         "weeklyNew": 559,
         "wowPct": 117.5,
         "sharePct": 0.1,
@@ -517,14 +517,14 @@ window.WEEKLY_REPORT_DATA = {
         "hours": 8,
         "avgMin": 1.17,
         "sessions": 1.03,
-        "crashRate": 2128.5,
-        "tag": "高崩溃预警"
+        "crashRate": 0.64,
+        "tag": "爆发增长"
       },
       {
         "name": "我的鱼",
         "en": "My Fish",
         "launch": "11-10",
-        "totalPlays": 452,
+        "totalPlays": 8377,
         "weeklyNew": 452,
         "wowPct": 23.2,
         "sharePct": 0.1,
@@ -534,14 +534,14 @@ window.WEEKLY_REPORT_DATA = {
         "hours": 20,
         "avgMin": 3.97,
         "sessions": 1.15,
-        "crashRate": 2648.9,
-        "tag": "高崩溃预警"
+        "crashRate": 3.01,
+        "tag": "稳态"
       },
       {
         "name": "黏糊糊大餐：黏液盛宴",
         "en": "Goo Gobble: Slime Feast",
         "launch": "12-04",
-        "totalPlays": 383,
+        "totalPlays": 6568,
         "weeklyNew": 383,
         "wowPct": -10.1,
         "sharePct": 0.0,
@@ -551,31 +551,31 @@ window.WEEKLY_REPORT_DATA = {
         "hours": 13,
         "avgMin": 3.05,
         "sessions": 1.06,
-        "crashRate": 3017.81,
-        "tag": "高崩溃预警"
+        "crashRate": 0.46,
+        "tag": "稳态"
       },
       {
         "name": "泡泡链接：数字合并",
         "en": "Bubble Link: Number Merge",
         "launch": "12-03",
-        "totalPlays": 118,
+        "totalPlays": 2294,
         "weeklyNew": 118,
         "wowPct": -39.5,
         "sharePct": 0.0,
         "avgDau": 19,
         "peakDau": 29,
         "peakDate": "12-16",
-        "hours": 5,
-        "avgMin": 3.9,
+        "hours": 0.0,
+        "avgMin": null,
         "sessions": 1.22,
-        "crashRate": 9509.35,
-        "tag": "高崩溃预警"
+        "crashRate": 1.44,
+        "tag": "稳态"
       },
       {
         "name": "电路工匠：拼图",
         "en": "Circuit Craftsman: Puzzle",
         "launch": "11-09",
-        "totalPlays": 117,
+        "totalPlays": 3965,
         "weeklyNew": 117,
         "wowPct": 62.5,
         "sharePct": 0.0,
@@ -585,8 +585,8 @@ window.WEEKLY_REPORT_DATA = {
         "hours": 4,
         "avgMin": 3.17,
         "sessions": 1.05,
-        "crashRate": 10090.08,
-        "tag": "高崩溃预警"
+        "crashRate": 2.29,
+        "tag": "稳态"
       }
     ],
     "chefSeries": [
