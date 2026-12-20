@@ -99,17 +99,37 @@
     return iso >= startStr && iso <= endStr;
   }
 
-  const VIEW_TITLES = {
-    overview: "周报总览 · W50 Executive Summary (12-07 ~ 12-13)",
-    growthlab: "全站游戏起量对比 · 1,349 款多游走势与新热游发现雷达",
-    hotref: "站内热门参考 · Playables 962 款新游题材起量胜率与推荐调研",
-    newgames: "新游追踪看板 · YouTube Playables · 2026-12-14",
-    portfolio: "我方业务周报 · 18 款全量明细与增长复盘",
-    competitors: "竞品与大盘 · 77 款全站新游 / 37 款池内新游 / 11 条 Shorts",
-    top10: "每周 TOP10 后效 · 50 款长窗口 / 64 款榜外真金 (1.15亿)",
-    listing: "上架 (Listing) 管线 · 8 在审 / 22 款轨迹 / 32 审时",
-    sourcing: "平台新热游选品 (Playables 适配优选) · 9 款纯 HTML5 标的 & 26 款评分全表"
-  };
+  function getShortRange() {
+    const p = (DATA.meta && DATA.meta.period) || "";
+    const m = p.match(/(\d{4})-(\d{2})-(\d{2}).*?(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return `${m[2]}/${m[3]}–${m[5]}/${m[6]}`;
+    return "本周";
+  }
+
+  function getViewTitle(viewId) {
+    const wk = (DATA.meta && DATA.meta.weekLabel) || "";
+    const gen = (DATA.meta && DATA.meta.generatedAt) || "";
+    const liveN = (DATA.portfolio && DATA.portfolio.games ? DATA.portfolio.games.length : 0);
+    const newN = (FULL.landing && FULL.landing.weeklyNew81 ? FULL.landing.weeklyNew81.length : 0);
+    const poolN = (FULL.competitor && FULL.competitor.poolGames38 ? FULL.competitor.poolGames38.length : 0);
+    const shortsN = (FULL.competitor && FULL.competitor.bestShorts12 ? FULL.competitor.bestShorts12.length : 0);
+    const gemsN = (DATA.top10Tracker && DATA.top10Tracker.kpis ? DATA.top10Tracker.kpis.hiddenGemsCount : 0);
+    const gemsPlays = (DATA.top10Tracker && DATA.top10Tracker.kpis ? DATA.top10Tracker.kpis.hiddenGemsTotalPlays : "");
+    const inRev = (DATA.listing ? DATA.listing.inReviewCount : 0);
+    const totG = (DATA.listing ? DATA.listing.totalGames : 0);
+    const map = {
+      overview: `周报总览 · ${wk}`,
+      growthlab: "全站游戏起量对比 · 多游走势与新热游发现雷达",
+      hotref: "站内热门参考 · Playables 新游题材起量胜率与推荐调研",
+      newgames: `新游追踪看板 · YouTube Playables · ${gen}`,
+      portfolio: `我方业务周报 · ${liveN} 款全量明细与增长复盘`,
+      competitors: `竞品与大盘 · ${newN} 款全站新游 / ${poolN} 款池内新游 / ${shortsN} 家最佳 Shorts`,
+      top10: `每周 TOP10 后效 · 60 款长窗口 / ${gemsN} 款榜外真金 (${gemsPlays})`,
+      listing: `上架 (Listing) 管线 · ${inRev} 在审 / ${totG} 款轨迹`,
+      sourcing: `平台新热游选品 (CG+Poki+Roblox) · 优先标的与全表`
+    };
+    return map[viewId] || "周报看板";
+  }
 
   function loadData() {
     try {
@@ -175,7 +195,7 @@
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.view === viewId);
     });
-    document.getElementById("viewTitle").textContent = VIEW_TITLES[viewId] || "周报看板";
+    document.getElementById("viewTitle").textContent = getViewTitle(viewId);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -393,8 +413,23 @@
         }
       });
 
-      // Cross-Week Comparison (W49 vs W50)
-      const cmpItems = [
+      // Cross-Week Comparison (Dynamic: W50 vs W51, or W49 vs W50 when viewing W50)
+      const isW51 = ((DATA.meta && DATA.meta.weekLabel) || "").includes("W51");
+      const cwTitle = document.getElementById("crossWeekTitle");
+      const cwSub = document.getElementById("crossWeekSub");
+      if (cwTitle) cwTitle.textContent = isW51 ? "🔄 跨周核心大盘对比（W50 vs W51）" : "🔄 跨周核心大盘对比（W49 vs W50）";
+      if (cwSub) cwSub.textContent = isW51
+        ? "同屏对比上周 W50 (12-07~12-13) 与本周 W51 (12-14~12-20，后台已出数5天) 经营与市场变化"
+        : "同屏对比上周 W49 (11-30~12-06) 与本周 W50 (12-07~12-13) 经营与市场变化";
+
+      const cmpItems = isW51 ? [
+        { label: "账户日均 DAU", old: "11.30万(5d)", cur: "13.52万(5d)", delta: "+19.7%", type: "up" },
+        { label: "5天新增游玩", old: "67.6万(5d)", cur: "80.7万(5d)", delta: "+19.5%", type: "up" },
+        { label: "我方在架数", old: "18款", cur: `${DATA.listing.liveCount}款`, delta: `+${DATA.listing.liveCount - 18}款`, type: "up" },
+        { label: "全站本周新游", old: "77款", cur: `${DATA.marketAndCompetitors.marketSnapshot.weeklyAdded}款`, delta: `+${DATA.marketAndCompetitors.marketSnapshot.weeklyAdded - 77}款`, type: "up" },
+        { label: "榜外真金数", old: "64款", cur: `${DATA.top10Tracker.kpis.hiddenGemsCount}款`, delta: `+${DATA.top10Tracker.kpis.hiddenGemsCount - 64}款`, type: "warn" },
+        { label: "竞品 Shorts", old: "27.7万", cur: DATA.marketAndCompetitors.summaryKpis.totalShortsViews, delta: "103+条", type: "neutral" }
+      ] : [
         { label: "账户日均 DAU", old: "15.59万", cur: "11.63万", delta: "-25.4%", type: "down" },
         { label: "周新增游玩", old: "105.6万", cur: "95.9万", delta: "-9.2%", type: "warn" },
         { label: "周播放时长", old: "4.93万h", cur: "5.04万h", delta: "+2.3%", type: "up" },
@@ -423,7 +458,13 @@
       if (cwCanvas) {
         charts.crossWeek = new Chart(cwCanvas, {
           type: "bar",
-          data: {
+          data: isW51 ? {
+            labels: ["日均DAU(万)", "5天新增(十万)", "在架游戏(款)", "全站新游(十款)", "榜外真金(十款)", "竞品Shorts(万)"],
+            datasets: [
+              { label: "W50 (同5天/12-14)", data: [11.30, 6.76, 18, 7.7, 6.4, 27.7], backgroundColor: "#cbd5e1", borderRadius: 4 },
+              { label: "W51 (同5天/12-20)", data: [13.52, 8.07, DATA.listing.liveCount, 8.5, 8.9, 25.6], backgroundColor: "#2563eb", borderRadius: 4 }
+            ]
+          } : {
             labels: ["日均DAU(万)", "周新增(十万)", "周时长(万h)", "在架游戏(款)", "榜外真金(款)", "竞品Shorts(万)"],
             datasets: [
               { label: "W49 (11-30~12-06)", data: [15.59, 10.56, 4.93, 15, 44, 23.3], backgroundColor: "#cbd5e1", borderRadius: 4 },
@@ -661,13 +702,30 @@
       .join("");
 
     // TOP 10 Visual Cover Cards (respects weekOnly vs allAdded scope)
-    const scopedGames = newGamesScope === "weekOnly" ? all81.filter((g) => isLaunchedInPeriod(g.launch)) : all81;
+    const shortRange = getShortRange();
+    const weekOnlyList = all81.filter((g) => isLaunchedInPeriod(g.launch));
+    const scopedGames = newGamesScope === "weekOnly" ? weekOnlyList : all81;
+    const btnWeekOnly = document.querySelector('#newGamesScopeToggle button[data-scope="weekOnly"]');
+    const btnAllAdded = document.querySelector('#newGamesScopeToggle button[data-scope="allAdded"]');
+    if (btnWeekOnly) btnWeekOnly.textContent = `本周上线 ${shortRange} (${weekOnlyList.length})`;
+    if (btnAllAdded) btnAllAdded.textContent = `全部入库新增 (${all81.length})`;
+    const crossTitleEl = document.getElementById("newGamesCrossTitle");
+    if (crossTitleEl) crossTitleEl.textContent = `🌐 本周新游 TOP 10 · 跨平台同款与流量 (${shortRange} 核实版)`;
+    const genreTitleEl = document.getElementById("newGamesGenreTitle");
+    if (genreTitleEl) genreTitleEl.textContent = `🍩 本周新游类型分布 (${all81.length} 款)`;
+    const genreSubEl = document.getElementById("newGamesGenreSub");
+    if (genreSubEl && DATA.marketAndCompetitors.weeklyGenreDistribution) {
+      genreSubEl.textContent = DATA.marketAndCompetitors.weeklyGenreDistribution
+        .slice(0, 4)
+        .map((x) => `${x.genre} ${x.pct}%`)
+        .join(" / ");
+    }
     const scopeSub = document.getElementById("top10ScopeSub");
     if (scopeSub) {
       scopeSub.textContent =
         newGamesScope === "weekOnly"
-          ? `严格口径：12/07–12/13 真实上线 + 左上角带「新」徽章（共 ${scopedGames.length} 款）· 按游玩流量排 TOP 10`
-          : `入库新增口径：2026-12-14 快照首次入名单 + 带「新」徽章（共 ${all81.length} 款，含延迟浮现老游）· TOP 10`;
+          ? `严格口径：${shortRange} 真实上线 + 左上角带「新」徽章（共 ${scopedGames.length} 款）· 按游玩流量排 TOP 10`
+          : `入库新增口径：${(DATA.meta && DATA.meta.generatedAt) || "本期"} 快照首次入名单 + 带「新」徽章（共 ${all81.length} 款，含延迟浮现老游）· TOP 10`;
     }
     const top10 = scopedGames.slice(0, 10);
     document.getElementById("newGamesTop10Cards").innerHTML = top10
@@ -1007,6 +1065,10 @@
     const wrap = document.getElementById("dailyMatrixWrap");
     const headers = (FULL.weekly && FULL.weekly.dailyHeaders) || ["游戏", "11-30", "12-01", "12-02", "12-03", "12-04", "12-05"];
     const rows = (FULL.weekly && FULL.weekly.dailyMatrix15) || [];
+    const dmTitle = document.getElementById("dailyMatrixTitle");
+    if (dmTitle) {
+      dmTitle.textContent = `🗓️ ③ 每日明细热力矩阵 (全部 ${rows.length} 款游戏 × ${getShortRange()})`;
+    }
     if (!rows.length) {
       wrap.innerHTML = `<div style="padding:14px;color:var(--text-muted);">暂无每日矩阵数据</div>`;
       return;
@@ -1527,6 +1589,15 @@
   // ---- VIEW 5: Listing Pipeline ----
   function renderListing() {
     const l = DATA.listing;
+    const qTitle = document.getElementById("listingQueueTitle");
+    if (qTitle) qTitle.textContent = `⏳ ① 当前审核队列 (全部 ${l.inReviewCount} 个版本 · ${l.inReviewGames} 款游戏)`;
+    const qSub = document.getElementById("listingQueueSub");
+    if (qSub) qSub.textContent = `进度条基准：首版/更新慢线统一 ${l.slowLineDays} 天 · 数据截至 ${l.asOf}`;
+    const qBadge = document.getElementById("listingQueueBadge");
+    if (qBadge) {
+      const overCnt = (l.queue || []).filter((x) => x.waited >= l.slowLineDays).length;
+      qBadge.textContent = `${overCnt} 款超慢线 · ${l.rejectedPendingCount} 款待整改驳回`;
+    }
     document.getElementById("listingKpiGrid").innerHTML = [
       { label: "已上线游戏", val: `${l.liveCount} 款`, badge: `总追踪 ${l.totalGames} 款 / ${l.totalVersions} 版本`, type: "up" },
       { label: "审核中版本", val: `${l.inReviewCount} 个`, badge: `${l.inReviewGames} 款游戏等待中 (4首版+4更新)`, type: "neutral" },

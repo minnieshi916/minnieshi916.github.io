@@ -160,8 +160,8 @@
             <div class="card">
               <div class="card-header">
                 <div>
-                  <div class="card-title">🔄 跨周核心大盘对比（W49 vs W50）</div>
-                  <div class="card-sub">同屏对比上周 (11-30~12-06) 与本周 (12-07~12-13) 经营与市场变化</div>
+                  <div class="card-title" id="crossWeekTitle">🔄 跨周核心大盘对比</div>
+                  <div class="card-sub" id="crossWeekSub">同屏对比上周与本周经营与市场变化</div>
                 </div>
                 <span class="tag tag-blue">多周趋势对比</span>
               </div>
@@ -462,11 +462,11 @@
             <div class="card-header">
               <div>
                 <div class="card-title">🔥 本周新游 TOP 10 (按游玩次数 · 点击封面查看大图)</div>
-                <div class="card-sub" id="top10ScopeSub">严格筛选：12/07–12/13 上线 + 左上角带「新」徽章 · 按流量排 TOP 10</div>
+                <div class="card-sub" id="top10ScopeSub">严格筛选：本周上线 + 左上角带「新」徽章 · 按流量排 TOP 10</div>
               </div>
               <div class="filter-pills" id="newGamesScopeToggle">
-                <button class="pill-btn active" data-scope="weekOnly">本周上线 12/07–12/13 (55)</button>
-                <button class="pill-btn" data-scope="allAdded">全部入库新增 (77)</button>
+                <button class="pill-btn active" data-scope="weekOnly">本周上线</button>
+                <button class="pill-btn" data-scope="allAdded">全部入库新增</button>
               </div>
             </div>
             <div class="top10-card-grid" id="newGamesTop10Cards"></div>
@@ -476,7 +476,7 @@
             <div class="card">
               <div class="card-header">
                 <div>
-                  <div class="card-title">🌐 本周新游 TOP 10 · 跨平台同款与流量 (12/07–12/13 核实版)</div>
+                  <div class="card-title" id="newGamesCrossTitle">🌐 本周新游 TOP 10 · 跨平台同款与流量 (核实版)</div>
                   <div class="card-sub" id="newGamesCrossSub">统计计算中...</div>
                 </div>
               </div>
@@ -486,8 +486,8 @@
             <div class="card">
               <div class="card-header">
                 <div>
-                  <div class="card-title">🍩 本周新游类型分布 (81 款)</div>
-                  <div class="card-sub">模拟 37.0% / 街机 17.3% / 益智 16.0% / 动作 14.8%</div>
+                  <div class="card-title" id="newGamesGenreTitle">🍩 本周新游类型分布</div>
+                  <div class="card-sub" id="newGamesGenreSub">统计计算中...</div>
                 </div>
               </div>
               <div class="chart-box-tall">
@@ -605,7 +605,7 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <div class="card-title">🗓️ ③ 每日明细热力矩阵 (全部 18 款游戏 × 12-07 ~ 12-13 完整 7 天)</div>
+                <div class="card-title" id="dailyMatrixTitle">🗓️ ③ 每日明细热力矩阵</div>
                 <div class="card-sub">每格上方加粗为当日 DAU，下方灰色为当日 Plays · 颜色越深代表该游戏当日量级越高</div>
               </div>
             </div>
@@ -766,10 +766,10 @@
             <div class="card">
               <div class="card-header">
                 <div>
-                  <div class="card-title">⏳ ① 当前审核队列 (全部 8 个版本 · 8 款游戏)</div>
-                  <div class="card-sub">进度条基准：首版/更新慢线统一 14 天 · 数据截至 2026/12/14</div>
+                  <div class="card-title" id="listingQueueTitle">⏳ ① 当前审核队列</div>
+                  <div class="card-sub" id="listingQueueSub">进度条基准：首版/更新慢线统一 14 天</div>
                 </div>
-                <span class="tag tag-amber">1 款超预计日 · 连续 12 天零驳回</span>
+                <span class="tag tag-amber" id="listingQueueBadge">审核状态</span>
               </div>
               <div id="listingQueueList" style="display:flex;flex-direction:column;gap:10px;"></div>
             </div>
