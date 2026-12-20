@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YouTube Playables Sourcing &amp; Porting Report (Dec 20, 2026)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f0f0f;color:#f1f1f1;
+ font-family:Roboto,-apple-system,'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif;
+ font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 32px 64px}
+a{color:inherit;text-decoration:none}
+.crumb{font-size:12px;color:#6f6f6f;margin-bottom:22px}
+.crumb a:hover{color:#a0a0a0}
+h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:8px}
+.sub{color:#a0a0a0;font-size:13px;margin-bottom:8px}
+.sub b{color:#f1f1f1;font-weight:600}
+.defs{border-left:2px solid #2a2a2a;padding:2px 0 2px 14px;margin:18px 0 28px;
+ font-size:12.5px;color:#8a8a8a;line-height:1.7}
+.defs b{color:#c9c9c9;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:10px;margin-bottom:26px}
+.kpi{background:#181818;border:1px solid #272727;border-radius:10px;padding:15px 16px}
+.kpi .lab{color:#8a8a8a;font-size:11.5px}
+.kpi .val{font-size:24px;font-weight:700;margin-top:3px;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.kpi .hint{color:#6f6f6f;font-size:11.5px;margin-top:3px}
+.callout{background:#1a1710;border:1px solid #3a3020;border-left:2px solid #b98a4e;
+ border-radius:6px;padding:14px 18px;font-size:13px;color:#c9bda8;line-height:1.75;margin-bottom:30px}
+.callout b{color:#e8a355;font-weight:600}
+h2{font-size:15px;font-weight:600;letter-spacing:.2px;margin:38px 0 14px;
+ padding-bottom:10px;border-bottom:1px solid #1f1f1f;display:flex;align-items:baseline;gap:10px}
+h2 .n{color:#4d4d4d;font-size:12px;font-weight:600}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.lane{background:#141414;border:1px solid #232323;border-radius:10px;padding:14px 16px}
+.lane .t{font-weight:600;font-size:13px;margin-bottom:6px;color:#e8e8e8}
+.lane .d{color:#8a8a8a;font-size:12.5px;line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px}
+.card{background:#141414;border:1px solid #232323;border-radius:10px;overflow:hidden;
+ display:flex;flex-direction:column;transition:border-color .14s}
+.card:hover{border-color:#333}
+.card.p0{border-color:#5c2a2a}
+.card.p1{border-color:#4a3a24}
+.thumb{height:140px;background:#1a1a1a;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.nocov{display:flex;align-items:center;justify-content:center;height:100%;color:#4d4d4d;font-size:12px}
+.cbody{padding:14px 16px;flex:1;display:flex;flex-direction:column}
+.cl{display:flex;align-items:center;gap:7px;margin-bottom:8px;flex-wrap:wrap}
+.badge{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;letter-spacing:.3px}
+.badge.p0{background:#3d1a1a;color:#e07a7a}
+.badge.p1{background:#3a2a16;color:#d9a05b}
+.badge.p2{background:#242424;color:#9a9a9a}
+.src{font-size:10.5px;color:#8a8a8a;background:#1e1e1e;padding:2px 6px;border-radius:4px}
+.stat{font-size:10.5px;margin-left:auto;padding:2px 7px;border-radius:4px}
+.stat.ok{color:#4caf5f;background:#142a18}
+.stat.no{color:#d16565;background:#2c1618}
+.card h3{font-size:14.5px;font-weight:600;margin:0 0 5px;line-height:1.35;color:#f1f1f1}
+.meta{display:flex;gap:10px;align-items:baseline;margin-bottom:7px}
+.rate{color:#e8a355;font-size:12px;font-weight:600}
+.votes{color:#6f6f6f;font-size:11px}
+.tags{font-size:11px;color:#7a7a7a;margin-bottom:5px;line-height:1.5}
+.port{font-size:11px;color:#6f9de0;margin-bottom:9px}
+.card p{color:#a8a8a8;font-size:12.5px;line-height:1.75;margin:0 0 12px;flex:1}
+.card a{color:#7fa8e8;font-size:12px;font-weight:500}
+.card a:hover{color:#a8c4f0}
+.tbl{background:#141414;border:1px solid #232323;border-radius:10px;overflow:auto;
+ max-height:600px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:#191919;color:#8a8a8a;text-align:left;padding:10px 12px;font-size:11px;
+ font-weight:600;white-space:nowrap;letter-spacing:.3px;border-bottom:1px solid #262626;
+ position:sticky;top:0;z-index:1}
+td{padding:9px 12px;border-bottom:1px solid #1d1d1d;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#1a1a1a}
+.rk{color:#5c5c5c;font-weight:600;width:34px;font-variant-numeric:tabular-nums}
+.nm{font-weight:500;color:#e8e8e8}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dim{color:#6f6f6f;font-size:11.5px}
+.g{background:#1e2433;color:#7f9dd4;border-radius:4px;padding:2px 7px;font-size:11px;white-space:nowrap}
+.tag{border-radius:4px;padding:2px 7px;font-size:11px;white-space:nowrap}
+.tag.ok{background:#142a18;color:#4caf5f}
+.tag.off{background:#242424;color:#8a8a8a}
+.port-td{font-size:11.5px;color:#7a7a7a;white-space:nowrap}
+footer{color:#4d4d4d;font-size:11.5px;margin-top:44px;padding-top:18px;
+ border-top:1px solid #1a1a1a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){
+ .wrap{padding:26px 16px 48px}
+ h1{font-size:22px}
+ .kpis{grid-template-columns:repeat(2,1fr)}
+ .cards{grid-template-columns:1fr}
+}
+</style><link rel="canonical" href="https://goviraltrend.com/research/youtube-playables-sourcing-picks-2026-12-20.html">
+<meta name="description" content="YouTube Playables Sourcing &amp; Porting Report (Dec 20, 2026): CrazyGames &amp; Poki web hits audited against live Playables with P0/P1 HTML5 porting picks.">
+<meta property="og:title" content="YouTube Playables Sourcing &amp; Porting Report (Dec 20, 2026)">
+<meta property="og:description" content="YouTube Playables Sourcing &amp; Porting Report (Dec 20, 2026): CrazyGames &amp; Poki web hits audited against live Playables with P0/P1 HTML5 porting picks.">
+<link rel="stylesheet" href="/assets/report-editorial.css?v=light7">
+</head><body><div class="wrap">
+<div class="crumb"><a href="/">Playables Radar</a> / <a href="/research">Research</a> / 选品推荐</div>
+<h1>平台新热游 · 选品推荐</h1>
+<div class="sub">扫描于 <b>2026-12-20</b> · CrazyGames 新游 <b>70</b> 款 + Poki 新游 <b>129</b> 款 · 逐款核过评分、票数、引擎和适配方向 · 深挖 <b>26</b> 款</div>
+
+<div class="defs">
+评分和票数取自 CrazyGames / Poki 页面上的实时值。引擎和平台字段是页面公开信息，Poki 那边不公开这两项，所以标「—」。「已进 Playables」是按游戏名归一化后跟我们的全量库比对得出的，不是靠肉眼。
+</div>
+
+<div class="kpis"><div class="kpi"><div class="lab">扫描的平台新游</div><div class="val">199</div><div class="hint">CrazyGames 70 + Poki 129</div></div><div class="kpi"><div class="lab">已经进了 Playables</div><div class="val">0</div><div class="hint">占 0%</div></div><div class="kpi"><div class="lab">还没被搬过来</div><div class="val">199</div><div class="hint">这批是窗口</div></div><div class="kpi"><div class="lab">P0 / P1 优先标的</div><div class="val">4</div><div class="hint">建议先看这几款</div></div></div>
+
+<div class="callout">
+<b>结论先说：窗口还开着，但不会开太久。</b>这期扫的 199 款平台新游里，只有 0 款已经出现在 Playables（没有）。剩下那些大多 HTML5、全平台，搬起来不费劲。按 Playgama、Mediacube 最近的搬运节奏，下面 P0/P1 这几款大概率 4 到 8 周内就会被人拿走。要抢位就趁现在。
+</div>
+
+<h2><span class="n">01</span>先看我们数据里真正在起量的三条线</h2>
+<div class="lanes">
+<div class="lane">
+  <div class="t">模拟经营 · 清洁 / 美化 / 开店</div>
+  <div class="d">我们榜外起量的款里，模拟类占最多。这期 Bear's Fish Farm、Sunrise Hotel、Pool Rescue 都踩在这条线上。</div>
+</div>
+<div class="lane">
+  <div class="t">+1 增量 / 点击器</div>
+  <div class="d">障碍赛 +1 速度日均 34.9万，是 11 月跑得最快的一批。本期 Button Bounty 正好是 Clicker + Incremental + Idle。</div>
+</div>
+<div class="lane">
+  <div class="t">破坏物理沙盒</div>
+  <div class="d">库里汽车碰撞沙盒 727万、TNT 沙盒 322万。本期 Open Floor Plan、Dummy Smash Arena、Tank Clash 3D 都能对接。</div>
+</div></div>
+
+<h2><span class="n">02</span>候选清单，按抢位价值排</h2>
+<div class="cards"></div>
+
+<h2><span class="n">03</span>本批全部深挖候选（26 款）</h2>
+<div class="tbl"><table>
+<thead><tr><th class="num">#</th><th>游戏</th><th class="num">评分</th><th class="num">票数</th><th>来源</th><th>上线</th><th>移植判断</th><th>已进 Playables</th></tr></thead>
+<tbody><tr>
+      <td class="rk">1</td>
+      <td class="nm">Amulet Knight</td>
+      <td class="num">8.8</td>
+      <td class="num dim">112</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">2</td>
+      <td class="nm">Forge Fever</td>
+      <td class="num">8.8</td>
+      <td class="num dim">184</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">3</td>
+      <td class="nm">Outpost Z</td>
+      <td class="num">9.3</td>
+      <td class="num dim">234</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">4</td>
+      <td class="nm">Rubble Town</td>
+      <td class="num">9.4</td>
+      <td class="num dim">115</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">5</td>
+      <td class="nm">Auto Manufacturing Empire</td>
+      <td class="num">9.1</td>
+      <td class="num dim">159</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">6</td>
+      <td class="nm">Scrap Wild</td>
+      <td class="num">8.8</td>
+      <td class="num dim">113</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">—</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">7</td>
+      <td class="nm">Zorumbra</td>
+      <td class="num">8.7</td>
+      <td class="num dim">91</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">8</td>
+      <td class="nm">Block Car Lab</td>
+      <td class="num">8.4</td>
+      <td class="num dim">86</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">9</td>
+      <td class="nm">Loot &amp; Bolt</td>
+      <td class="num">9.0</td>
+      <td class="num dim">130</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">10</td>
+      <td class="nm">Ultimate Driving Simulator</td>
+      <td class="num">9.4</td>
+      <td class="num dim">594</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">Unity 6 · 移植贵</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">11</td>
+      <td class="nm">Snack Hole</td>
+      <td class="num">8.5</td>
+      <td class="num dim">80</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">12</td>
+      <td class="nm">Catch a Fish!</td>
+      <td class="num">8.6</td>
+      <td class="num dim">113</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">13</td>
+      <td class="nm">Moby Donk</td>
+      <td class="num">9.3</td>
+      <td class="num dim">167</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">14</td>
+      <td class="nm">Giant Salami Factory</td>
+      <td class="num">8.0</td>
+      <td class="num dim">89</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">15</td>
+      <td class="nm">Slop Drift</td>
+      <td class="num">9.2</td>
+      <td class="num dim">225</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">16</td>
+      <td class="nm">Elemental Fusion</td>
+      <td class="num">8.9</td>
+      <td class="num dim">90</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">17</td>
+      <td class="nm">Football Free Kick</td>
+      <td class="num">8.6</td>
+      <td class="num dim">193</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">18</td>
+      <td class="nm">Steel Knockout</td>
+      <td class="num">8.9</td>
+      <td class="num dim">263</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">19</td>
+      <td class="nm">Tap Dash: +1 Click for Speed</td>
+      <td class="num">8.9</td>
+      <td class="num dim">104</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">20</td>
+      <td class="nm">Gas Station 67</td>
+      <td class="num">8.9</td>
+      <td class="num dim">362</td>
+      <td><span class="g">CG</span></td>
+      <td class="dim">December 2026</td>
+      <td class="port-td">HTML5</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">21</td>
+      <td class="nm">Merge Battler</td>
+      <td class="num">4.5</td>
+      <td class="num dim">513</td>
+      <td><span class="g">Poki</span></td>
+      <td class="dim">—</td>
+      <td class="port-td">引擎未公开</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">22</td>
+      <td class="nm">Jumpy Tower</td>
+      <td class="num">4.5</td>
+      <td class="num dim">4521</td>
+      <td><span class="g">Poki</span></td>
+      <td class="dim">—</td>
+      <td class="port-td">引擎未公开</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">23</td>
+      <td class="nm">Boba, Please!</td>
+      <td class="num">4.5</td>
+      <td class="num dim">2142</td>
+      <td><span class="g">Poki</span></td>
+      <td class="dim">—</td>
+      <td class="port-td">引擎未公开</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">24</td>
+      <td class="nm">Brainrot Digger</td>
+      <td class="num">4.1</td>
+      <td class="num dim">2191</td>
+      <td><span class="g">Poki</span></td>
+      <td class="dim">—</td>
+      <td class="port-td">引擎未公开</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">25</td>
+      <td class="nm">Diva Bracelet Studio</td>
+      <td class="num">3.9</td>
+      <td class="num dim">4529</td>
+      <td><span class="g">Poki</span></td>
+      <td class="dim">—</td>
+      <td class="port-td">引擎未公开</td>
+      <td><span class="tag off">否</span></td>
+    </tr><tr>
+      <td class="rk">26</td>
+      <td class="nm">Snake 2048</td>
+      <td class="num">4.2</td>
+      <td class="num dim">2553</td>
+      <td><span class="g">Poki</span></td>
+      <td class="dim">—</td>
+      <td class="port-td">引擎未公开</td>
+      <td><span class="tag off">否</span></td>
+    </tr></tbody></table></div>
+
+<h2><span class="n">04</span>明确避开的三类</h2>
+<div class="lanes"><div class="lane"><div class="t">多人 / io 类</div><div class="d">Wobrix.io 这种，Playables 没有社交场景，io 玩法的核心体验直接失效，搬过去等于废掉一半。</div></div><div class="lane"><div class="t">中重度肉鸽 / 塔防</div><div class="d">Runebound Depths、Kingdom War: Tower Defense 这类，跟短会话（3–10 分钟）的用户行为不搭。</div></div><div class="lane"><div class="t">Unity 6 重资产</div><div class="d">Indian Bike Driving 3D（723 票）、Soviet Car Derby，引擎太重，移植成本吃掉利润，优先级往后放。</div></div></div>
+
+<footer>
+ <span>FutureBright · YouTube Playables 选品雷达</span>
+ <span>生成于 2026-12-20 · 封面取自 CrazyGames / Poki 页面</span>
+</footer>
+<!-- ED-COMPANION-START -->
+<section class="ed-companion" aria-label="Companion reports and inquiry">
+  <div class="ed-comp-cta">
+    <div>
+      <div class="ed-comp-cta-t">Need the raw dataset or a custom YouTube Playables market read?</div>
+      <div class="ed-comp-cta-d">Talk to the Playables Radar team for HTML5 porting, sourcing audits, or custom genre leaderboards.</div>
+    </div>
+    <a class="ed-comp-btn" href="/contact.html">Contact our team →</a>
+  </div>
+  <div class="ed-comp-head">Companion Reports &amp; Weekly Briefing</div>
+  <div class="ed-comp-grid"><a class="ed-comp-card" href="/blog/youtube-playables-game-report-2026-12-20.html"><div class="ed-comp-tag">Weekly Game Report</div><div class="ed-comp-title">YouTube Playables Game Report (Dec 20, 2026): 0 New Games</div></a><a class="ed-comp-card" href="/research/youtube-playables-top10-followup-2026-12-20.html"><div class="ed-comp-tag">Top 10 Follow-up</div><div class="ed-comp-title">YouTube Playables Top 10 Follow-up Report (Dec 20, 2026)</div></a><a class="ed-comp-card" href="/research/youtube-playables-new-releases-2026-12-20.html"><div class="ed-comp-tag">Weekly Scan</div><div class="ed-comp-title">YouTube Playables New Releases Game Report (Dec 20, 2026)</div></a></div>
+</section>
+<!-- ED-COMPANION-END -->
+<!-- SEO-FOOTER-START -->
+<footer class="seo-foot" style="margin-top:56px;padding-top:22px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;display:grid;gap:14px">
+  <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+    <strong style="color:#0f172a">Directory:</strong>
+    <a href="/">YouTube Playables Games List</a>
+    <a href="/youtube-playables-new-games">New YouTube Playables Games</a>
+    <a href="/youtube-playables-publishers">YouTube Playables Publishers</a>
+    <a href="/youtube-playables-genres">YouTube Playables Genres</a>
+    <a href="/blog">Blog</a>
+    <a href="/research">Research hub</a>
+    <a href="/mcp.html">MCP API</a>
+    <a href="/faq">FAQ &amp; How-To Guides</a>
+    <a href="/about">About Us</a>
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/contact">Contact Us</a>
+    <a href="/dmca">DMCA &amp; Copyright Policy</a>
+    <a href="/disclaimer">Disclaimer</a>
+    <a href="/terms">Terms and Conditions</a>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center">
+    <strong style="color:#0f172a">Latest game reports:</strong>
+    <a href="/blog/youtube-playables-game-report-2026-12-20.html">YouTube Playables Game Report (Dec 20, 2026): 0 New Games</a><a href="/blog/youtube-playables-game-report-2026-12-06.html">YouTube Playables Game Report (Dec 06, 2026): 81 New Games</a>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center">
+    <strong style="color:#0f172a">Latest research:</strong>
+    <a href="/research/youtube-playables-top10-followup-2026-12-20.html">YouTube Playables Top 10 Follow-up Report (Dec 20, 2026)</a><a href="/research/youtube-playables-top10-followup-2026-12-14.html">YouTube Playables Top 10 Follow-up Report (Dec 14, 2026)</a><a href="/research/youtube-playables-top10-followup-2026-12-13.html">YouTube Playables Top 10 Follow-up Report (Dec 13, 2026)</a><a href="/research/youtube-playables-top10-followup-2026-12-06.html">YouTube Playables Top 10 Follow-up Report (Dec 06, 2026)</a><a href="/research/youtube-playables-top10-followup-2026-12-02.html">YouTube Playables Top 10 Follow-up Report (Dec 02, 2026)</a><a href="/research/youtube-playables-top10-followup-2026-11-29.html">YouTube Playables Top 10 Follow-up Report (Nov 29, 2026)</a>
+  </div>
+</footer>
+<!-- SEO-FOOTER-END -->
+</div><script src="/assets/report-i18n.js"></script>
+<script src="/assets/report-enhance.js?v=1"></script>
+</body></html>
