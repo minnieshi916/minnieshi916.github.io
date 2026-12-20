@@ -1,357 +1,1409 @@
 // YouTube Playables 每周周报汇总分析看板 — 结构化周度数据集
-// 周期: 2026-12-07 ~ 2026-12-13 (W50 · 最新)
-// 已从 https://playables-0920.app.workbuddy.host 实时同步全量 6 页数据与 132 张竖版封面
+// 周期: 2026-12-14 ~ 2026-12-20 (W51 · 本机直抓全量更新)
 
 window.WEEKLY_REPORT_DATA = {
-  meta: {
-    weekLabel: "2026 W50 · 12-07 ~ 12-13",
-    period: "2026-12-07（周一）— 2026-12-13（周日）",
-    generatedAt: "2026-12-14",
-    dataNotes: "全量 6 份报告均已同步至 W50 (12-07 ~ 12-13)；我方 18 款业务明细已于 12-16 补抓完整 7 天后台 DAU/时长/崩溃率（含 3 款最新上线新游）。",
-    sourceUrl: "https://playables-0920.app.workbuddy.host/?sharecode=NF2FYGKEIF",
-    historyArchives: [
-      { category: "Playables 周报", count: 5, latest: "2026-12-14", dates: ["2026-12-14", "2026-11-30", "2026-11-29", "2026-11-23", "2026-11-16"] },
-      { category: "竞品发行每周追踪", count: 2, latest: "2026-11-30", dates: ["2026-11-30", "2026-11-23"] },
-      { category: "每周TOP10后效", count: 5, latest: "2026-12-14", dates: ["2026-12-14", "2026-12-06", "2026-12-02", "2026-11-29", "2026-11-24"] },
-      { category: "上架(Listing)看板", count: 4, latest: "2026-12-14", dates: ["2026-12-14", "2026-12-07", "2026-12-06", "2026-12-02"] },
-      { category: "平台新热游选品", count: 3, latest: "2026-12-14", dates: ["2026-12-14", "2026-12-06", "2026-12-02"] }
+  "meta": {
+    "weekLabel": "2026 W51 · 12-14 ~ 12-20",
+    "period": "2026-12-14（周一）— 2026-12-20（周日）",
+    "generatedAt": "2026-12-20",
+    "dataNotes": "全量 6 份报告均由本机独立直抓更新至 W51 (12-14 ~ 12-20)：我方 19 款在架游戏直连 Playables 后台已出数 5 天 (12-14~12-18，12-19/12-20 后台延迟暂标「—」，时长已出数 12-14~12-16 3 天)；上架台账直连腾讯文档 (截至 12-20)；竞品 Shorts 直抓 22 家官方 RSS；大盘/TOP10/选品截至 12-20（含 Roblox 实时 API）。",
+    "sourceUrl": "https://www.youtube.com/playables_portal/channel/analytics",
+    "historyArchives": [
+      {
+        "category": "Playables 周报",
+        "count": 6,
+        "latest": "2026-12-20",
+        "dates": [
+          "2026-12-20",
+          "2026-12-14",
+          "2026-11-30",
+          "2026-11-29",
+          "2026-11-23",
+          "2026-11-16"
+        ]
+      },
+      {
+        "category": "竞品发行每周追踪",
+        "count": 4,
+        "latest": "2026-12-20",
+        "dates": [
+          "2026-12-20",
+          "2026-12-13",
+          "2026-11-30",
+          "2026-11-23"
+        ]
+      },
+      {
+        "category": "每周TOP10后效",
+        "count": 6,
+        "latest": "2026-12-20",
+        "dates": [
+          "2026-12-20",
+          "2026-12-14",
+          "2026-12-06",
+          "2026-12-02",
+          "2026-11-29",
+          "2026-11-24"
+        ]
+      },
+      {
+        "category": "上架(Listing)看板",
+        "count": 5,
+        "latest": "2026-12-20",
+        "dates": [
+          "2026-12-20",
+          "2026-12-14",
+          "2026-12-07",
+          "2026-12-06",
+          "2026-12-02"
+        ]
+      },
+      {
+        "category": "平台新热游选品",
+        "count": 4,
+        "latest": "2026-12-20",
+        "dates": [
+          "2026-12-20",
+          "2026-12-14",
+          "2026-12-06",
+          "2026-12-02"
+        ]
+      }
     ]
   },
-
-  // 1. 跨报告核心 KPI 汇总 (W50: 2026-12-14)
-  executiveKpis: [
+  "executiveKpis": [
     {
-      id: "newPlays",
-      label: "我方本周新增游玩 (7天后台)",
-      value: "95.9万",
-      raw: 959359,
-      delta: "18款全出数",
-      deltaType: "up",
-      sub: "全系累计 488.9万 · 周时长 5.04万h",
-      source: "Playables 后台 12-16",
-      tab: "portfolio"
+      "id": "newPlays",
+      "label": "我方本周新增游玩 (5天后台)",
+      "value": "80.7万",
+      "raw": 807479,
+      "delta": "+19.5% 同5天环比",
+      "deltaType": "up",
+      "sub": "全系累计 80.7万 · 3天时长 4.50万h",
+      "source": "Playables 后台直抓 12-20",
+      "tab": "portfolio"
     },
     {
-      id: "liveGames",
-      label: "账户日均 DAU (7天)",
-      value: "116,304",
-      raw: 116304,
-      delta: "▼22.8% 环比",
-      deltaType: "warn",
-      sub: "12-11 峰值 137,759 · 18款在架",
-      source: "Playables 后台 12-16",
-      tab: "portfolio"
+      "id": "liveGames",
+      "label": "账户日均 DAU (5天)",
+      "value": "135,182",
+      "raw": 135182,
+      "delta": "+19.7% 同5天环比",
+      "deltaType": "up",
+      "sub": "12-15 峰值 187,499 · 19款在架 · 崩溃率 1.23%",
+      "source": "Playables 后台直抓 12-20",
+      "tab": "portfolio"
     },
     {
-      id: "topGrowth",
-      label: "新游时长王 (+1拍击)",
-      value: "10.33 分钟",
-      raw: 10.33,
-      delta: "崩溃仅 0.86%",
-      deltaType: "up",
-      sub: "+1肌肉碾墙 8.53m (+136%) · 土耳其 +129%",
-      source: "Playables 后台 12-16",
-      tab: "portfolio"
+      "id": "topGrowth",
+      "label": "本周爆发双引擎",
+      "value": "+692.6%",
+      "raw": 692.6,
+      "delta": "+1肌肉 21.5万 · 土耳其 +307%",
+      "deltaType": "up",
+      "sub": "牛排馆占比由 61.2% 降至 35.0%，三驾马车成型",
+      "source": "Playables 后台直抓 12-20",
+      "tab": "portfolio"
     },
     {
-      id: "listing",
-      label: "上架管线 (Listing)",
-      value: "18 在架 / 8 审",
-      delta: "1款超预计日",
-      deltaType: "warn",
-      sub: "4首版 + 4更新 · Coffee Bar已重提",
-      source: "上架看板 12-14",
-      tab: "listing"
+      "id": "listing",
+      "label": "上架管线 (Listing)",
+      "value": "19 在架 / 9 审",
+      "delta": "3款超14天 · 1新驳回",
+      "deltaType": "warn",
+      "sub": "Drop 100 Floors 12/16上线 · 牛排馆v2现no ads驳回",
+      "source": "腾讯文档直抓 12-20",
+      "tab": "listing"
     },
     {
-      id: "hiddenGems",
-      label: "榜外真金 (截至12-14)",
-      value: "64 款",
-      delta: "合计 1.15亿",
-      deltaType: "warn",
-      sub: "TOP10 仍在架 53/60 (下架12%)",
-      source: "TOP10 后效",
-      tab: "top10"
+      "id": "hiddenGems",
+      "label": "榜外真金 (截至12-20)",
+      "value": "89 款",
+      "delta": "合计 1.65亿",
+      "deltaType": "warn",
+      "sub": "TOP10 仍在架 61/70 (下架13%) · 较上周 +25款",
+      "source": "TOP10 后效 12-20",
+      "tab": "top10"
     },
     {
-      id: "sourcing",
-      label: "新热游选品 (Playables优选)",
-      value: "10 强适配标的",
-      delta: "4 P0 · CG+Roblox",
-      deltaType: "up",
-      sub: "对标64款榜外真金 · 均未进Playables",
-      source: "新热游选品",
-      tab: "sourcing"
+      "id": "sourcing",
+      "label": "新热游选品 (CG+Poki+Roblox)",
+      "value": "10 优先标的",
+      "delta": "Roblox缩小Obby 3.98万在线",
+      "deltaType": "up",
+      "sub": "扫描 199 款均未进 Playables · Roblox CCU 翻倍",
+      "source": "直抓+选品 12-20",
+      "tab": "sourcing"
     }
   ],
-
-  // 跨报告核心结论与预警 (W50)
-  executiveHighlights: {
-    wins: [
+  "executiveHighlights": {
+    "wins": [
       {
-        title: "全系累计突破 483.5 万，牛排馆单款冲至 185 万",
-        detail: "《主厨请——牛排馆》本周再增 59.0 万（+25.5% 环比，占全系 61.9%），稳居核心增长引擎。",
-        tag: "主力稳健"
+        "title": "账户日均 DAU 反弹至 135,182（同 5 天环比 +19.7%），12-15 峰值冲至 187,499",
+        "detail": "前 5 天 (12-14~12-18) 合计新增游玩 807,479（同 5 天环比 +19.5%），全系累计突破 80.7 万，大盘崩溃率降至 1.23%。",
+        "tag": "大盘反弹"
       },
       {
-        title: "第二梯队集体起量：+1 肌肉 (+236%) 与城市要塞 (+192%)",
-        detail: "《+1 肌肉，可碾碎墙壁》本周新增 4.1 万（+235.7%）成功兑现 D9–D14 第二波窗口；《城市要塞》+192.3%，《土耳其厨房》+96.7% 破 10 万。",
-        tag: "梯队接棒"
+        "title": "《+1 肌肉碾墙》(+692.6%) 与《土耳其厨房》(+307.0%) 双双爆发，打破单款依赖",
+        "detail": "《+1 肌肉，可碾碎墙壁》5 天新增 214,988（日均 DAU 37,777，3 天时长 17,938h 跃居第一）；《土耳其厨房》新增 171,543。牛排馆占比从 61.2% 降至 35.0%，形成三驾马车。",
+        "tag": "梯队爆发"
       },
       {
-        title: "本周 3 款新游一次过审上线，已连续 12 天零驳回",
-        detail: "Copperline Rally (12/08, 1.4万)、Obby: Puffy Keycaps (12/09, 1.0万)、+1 Muscle Power Slap (12/10, 1.0万) 净审仅 10–11 天；11/21 后提审 5 款全一次过。",
-        tag: "审核提速"
+        "title": "《+1 Muscle Power Slap》起量 +320.5%，Drop 100 Floors 12/16 过审上线",
+        "detail": "《+1 Muscle Power Slap》5 天新增 3.02 万（同 5 天 +320.5%），《Copperline Rally》+72.8%；新游《Drop 100 Floors》净审 14 天于 12/16 上线，已获 4,179 游玩。",
+        "tag": "新游接棒"
       },
       {
-        title: "Coffee Bar 已于 12/11 完成整改重提",
-        detail: "12/11 单日提交 3 个 Chef Please 版本（Coffee Bar 重提 + Pizza v2 + Turkish v2），预计 12/21–12/22 过审。",
-        tag: "阻断解除"
+        "title": "本周新增 2 款首版提审（Chef Please — Masala Rush / Snow Shift），在架达 19 款",
+        "detail": "12/14 提审 Chef Please 系列新作 Masala Rush，12/17 提审 Snow Shift: Plow & Tow，在审管线扩容至 9 个版本（5 首版 + 4 更新）。",
+        "tag": "产能扩充"
       }
     ],
-    risks: [
+    "risks": [
       {
-        title: "Drop 100 Floors 已越过预计过审日 (12/13)",
-        detail: "12/02 提审至今已等 12 天，距 14 天慢线仅剩 2 天，是本期审核队列唯一超期项，需重点盯防。",
-        severity: "high",
-        tag: "审核预警"
+        "title": "腾讯文档上架管线 3 个 12/04 提审版本已等 16 天超慢线，且牛排馆 v2 新增「no ads」驳回",
+        "detail": "Steak House v2（广告修复）、+1 Muscle v2（bug修复）、Mow the Isles v1 均于 12/04 提审已等 16 天；驳回台账新增 Steak House 的 no ads 问题（requestRewardedAd 须传有效 rewardId 并移除误导性 no ads UI）。",
+        "severity": "high",
+        "tag": "审核阻断"
       },
       {
-        title: "披萨角 (-28.6%) 与追逐大亨 (-20.0%) 环比回落",
-        detail: "《厨师请——披萨角》本周新增 10.0 万（上周 14.0 万），《物理球》续跌 -33.3%，《突袭战》《阁楼主》本周零新增。",
-        severity: "medium",
-        tag: "老游衰减"
+        "title": "牛排馆 (-32.3%)、披萨角 (-65.8%)、物理球 (-79.3%)、追逐大亨 (-52.3%) 同 5 天环比回落",
+        "detail": "老主力进入自然回落期，需尽快修复牛排馆 v2 广告问题重提，并盯紧 12/11 提审的 Pizza v2 / Turkish v2 过审承接。",
+        "severity": "medium",
+        "tag": "老游回落"
       },
       {
-        title: "「榜外真金」激增至 64 款（合计 1.15 亿）",
-        detail: "较上周 44 款（6,636 万）大幅扩容，ASMR清洁大师已冲至 607 万（×202 倍），快去厕所 556 万（日均 25 万/天），头部竞品起量速度极快。",
-        severity: "medium",
-        tag: "竞争加速"
+        "title": "全站「榜外真金」暴增至 89 款（合计 1.65 亿），竞品 Playgama 单周 Shorts 19.9 万播放",
+        "detail": "榜外真金较上周 64 款 (+25 款) 加速扩容，ASMR清洁大师累计增量达 +743 万；竞品侧 Playgama 15+ 条 Shorts 获 19.9 万播放（最高单条 4.2 万）。",
+        "severity": "medium",
+        "tag": "竞争加速"
       },
       {
-        title: "头部集中度仍在 61.9%（牛排馆单款占比）",
-        detail: "牛排馆 v2 广告修复版预计今天 (12/14) 过审，需确保更新平稳承接流量，同时加快 3 款刚上线新游的第二波爬坡。",
-        severity: "medium",
-        tag: "结构集中"
+        "title": "高崩溃告警关注：请持续监控崩溃率超 3.5% 的单品",
+        "detail": "《+1 肌肉，可碾碎墙壁》(5.14%)、《请主厨——土耳其厨房》(5.84%)、《+1 Muscle Power Slap》(38.78%)、《厨师请——披萨角》(44.02%)、《Copperline Rally》(45.87%)、《城市要塞》(61.12%)、《弹跳推动器》(63.97%)、《追逐大亨》(80.42%)、《Obby: Puffy Keycaps》(110.86%)、《Drop 100 Floors》(292.95%)、《物理球》(477.01%)、《阁楼主》(606.05%)、《突袭战》(1573.57%)、《喷气农场大亨》(2128.5%)、《我的鱼》(2648.9%)、《黏糊糊大餐：黏液盛宴》(3017.81%)、《泡泡链接：数字合并》(9509.35%)、《电路工匠：拼图》(10090.08%)",
+        "severity": "high",
+        "tag": "质量监控"
       }
     ]
   },
-
-  // 下周跨团队待办动作 (W50 P0-P2)
-  actionItems: [
-    { id: "w50-a1", priority: "P0", owner: "发行/QA", title: "盯防 Drop 100 Floors（已等 12 天越过预计日），做好 14 天慢线兜底", source: "上架看板 12-14", status: "todo" },
-    { id: "w50-a2", priority: "P0", owner: "研发/运营", title: "承接今日 (12/14) 预计过审的牛排馆 v2（广告修复）与 +1 肌肉 v2（Bug修复）", source: "上架看板 12-14", status: "todo" },
-    { id: "w50-a3", priority: "P0", owner: "选品/研发", title: "立刻评估本期 P0 标的 Idle Lava King (CG ★9.4, 161票, 纯 HTML5 +1增量)", source: "新热游选品 12-14", status: "todo" },
-    { id: "w50-a4", priority: "P1", owner: "选品", title: "跟进 3 款 P1 纯 HTML5 标的：Wall Puncher / Airport Tycoon / Rollworks", source: "新热游选品 12-14", status: "todo" },
-    { id: "w50-a5", priority: "P1", owner: "数据/发行", title: "追踪本周 3 款新游（Copperline Rally / Power Slap / Puffy Keycaps）D9–D14 窗口", source: "Playables 周报", status: "todo" },
-    { id: "w50-a6", priority: "P1", owner: "发行", title: "跟进 12/11 提审的 3 个 Chef 系列版本（Coffee Bar 重提 / Pizza v2 / Turkish v2）", source: "上架看板 12-14", status: "todo" },
-    { id: "w50-a7", priority: "P2", owner: "数据", title: "补充核查本期全站 TOP 10 跨平台同款（目前 10 款均为「待核」）", source: "新游追踪 12-14", status: "todo" },
-    { id: "w50-a8", priority: "P2", owner: "产品", title: "复盘《+1 肌肉》(+236%) 与《城市要塞》(+192%) 起量因子，复制到后续立项", source: "Playables 周报", status: "todo" }
+  "actionItems": [
+    {
+      "id": "w51-a1",
+      "priority": "P0",
+      "owner": "研发/发行",
+      "title": "立刻按驳回要求修复《牛排馆 v2》requestRewardedAd rewardId 并移除 no ads 提示后重提",
+      "source": "腾讯文档驳回表 12-20",
+      "status": "todo"
+    },
+    {
+      "id": "w51-a2",
+      "priority": "P0",
+      "owner": "发行/QA",
+      "title": "排查 12/04 提审已等 16 天的《+1 肌肉 v2》与《Mow the Isles v1》审核状态",
+      "source": "腾讯文档主表 12-20",
+      "status": "todo"
+    },
+    {
+      "id": "w51-a3",
+      "priority": "P0",
+      "owner": "产品/研发",
+      "title": "推进 Roblox 爆款原型《obby but you shrink every stage》(实时 3.98 万在线, Playables 0 款) 立项",
+      "source": "Roblox 实时API 12-20",
+      "status": "todo"
+    },
+    {
+      "id": "w51-a4",
+      "priority": "P1",
+      "owner": "发行",
+      "title": "盯防下周 (12/21–12/22) 预计过审的 4 个版本：Skyline Siege / Coffee Bar 重提 / Pizza v2 / Turkish v2",
+      "source": "腾讯文档主表 12-20",
+      "status": "todo"
+    },
+    {
+      "id": "w51-a5",
+      "priority": "P1",
+      "owner": "数据/运营",
+      "title": "复盘《+1 肌肉碾墙》(+692.6%) 与《土耳其厨房》(+307%) 起量曲线，并补抓 12-19~12-20 完整 7 天后台",
+      "source": "Playables 后台 12-20",
+      "status": "todo"
+    },
+    {
+      "id": "w51-a6",
+      "priority": "P1",
+      "owner": "内容/Shorts",
+      "title": "本周我方 Shorts 9 条播放 3,664（环比上周 4.4 万回落），加大《+1 肌肉》《土耳其厨房》高光切片投放",
+      "source": "竞品 RSS 12-20",
+      "status": "todo"
+    }
   ],
-
-  // 2. 我方业务周报 (W50 完整 7 天后台 12-07 ~ 12-13 + 3 款新游 12-16 实时后台补抓)
-  portfolio: {
-    dailyDau: [
-      { date: "12-07", label: "周一", dau: 119575 },
-      { date: "12-08", label: "周二", dau: 106081 },
-      { date: "12-09", label: "周三", dau: 122621 },
-      { date: "12-10", label: "周四", dau: 85284 },
-      { date: "12-11", label: "周五 (峰值)", dau: 137759 },
-      { date: "12-12", label: "周六", dau: 135274 },
-      { date: "12-13", label: "周日", dau: 107531 }
+  "portfolio": {
+    "dailyDau": [
+      {
+        "date": "12-14",
+        "label": "周一",
+        "dau": 153302
+      },
+      {
+        "date": "12-15",
+        "label": "周二 (峰值)",
+        "dau": 187499
+      },
+      {
+        "date": "12-16",
+        "label": "周三",
+        "dau": 102322
+      },
+      {
+        "date": "12-17",
+        "label": "周四",
+        "dau": 124692
+      },
+      {
+        "date": "12-18",
+        "label": "周五",
+        "dau": 108096
+      }
     ],
-    games: [
-      { name: "主厨请——牛排馆", en: "Chef Please - Steak House", launch: "11-16", totalPlays: 1871955, weeklyNew: 587255, wowPct: -17.2, sharePct: 61.2, avgDau: 74637, peakDau: 87015, peakDate: "12-12", hours: 30916, avgMin: 4.99, sessions: 1.12, crashRate: 1.63, tag: "核心主力" },
-      { name: "厨师请——披萨角", en: "Chef Please - Pizza Corner", launch: "11-18", totalPlays: 390653, weeklyNew: 99654, wowPct: -55.6, sharePct: 10.4, avgDau: 12576, peakDau: 17694, peakDate: "12-09", hours: 4625, avgMin: 4.57, sessions: 1.13, crashRate: 1.28, tag: "回落关注" },
-      { name: "请主厨——土耳其厨房", en: "Chef Please - Turkish Kitchen", launch: "11-27", totalPlays: 118029, weeklyNew: 75337, wowPct: 129.4, sharePct: 7.9, avgDau: 9524, peakDau: 17963, peakDate: "12-12", hours: 2824, avgMin: 4.54, sessions: 1.13, crashRate: 1.79, tag: "爆发增长" },
-      { name: "+1 肌肉，可碾碎墙壁", en: "+1 Muscle to Crush Walls", launch: "12-01", totalPlays: 59843, weeklyNew: 42052, wowPct: 136.4, sharePct: 4.4, avgDau: 5181, peakDau: 7518, peakDate: "12-13", hours: 3366, avgMin: 8.53, sessions: 1.16, crashRate: 2.14, tag: "爆发/高时长" },
-      { name: "城市要塞", en: "City Fortress", launch: "11-24", totalPlays: 68176, weeklyNew: 37975, wowPct: 84.6, sharePct: 4.0, avgDau: 4267, peakDau: 12641, peakDate: "12-08", hours: 2831, avgMin: 6.39, sessions: 1.27, crashRate: 6.04, tag: "爆发/高崩溃" },
-      { name: "追逐大亨", en: "Chase Tycoon", launch: "09-16", totalPlays: 532193, weeklyNew: 32193, wowPct: -63.9, sharePct: 3.4, avgDau: 4211, peakDau: 6487, peakDate: "12-12", hours: 892, avgMin: 2.75, sessions: 1.09, crashRate: 1.11, tag: "回落关注" },
-      { name: "弹跳推动器", en: "Bounce Pusher", launch: "10-15", totalPlays: 527997, weeklyNew: 27997, wowPct: -10.0, sharePct: 2.9, avgDau: 3513, peakDau: 5086, peakDate: "12-09", hours: 1575, avgMin: 5.32, sessions: 1.14, crashRate: 1.25, tag: "稳态" },
-      { name: "Copperline Rally", en: "Copperline Rally", launch: "12-08", totalPlays: 20041, weeklyNew: 15470, wowPct: null, sharePct: 1.6, avgDau: 1940, peakDau: 5826, peakDate: "12-08", hours: 694, avgMin: 4.30, sessions: 1.14, crashRate: 1.22, tag: "本周新游" },
-      { name: "物理球", en: "Physics Ball", launch: "08-22", totalPlays: 974194, weeklyNew: 14194, wowPct: -63.7, sharePct: 1.5, avgDau: 1702, peakDau: 4546, peakDate: "12-11", hours: 884, avgMin: 4.84, sessions: 1.19, crashRate: 1.16, tag: "下滑预警" },
-      { name: "+1 Muscle Power Slap", en: "+1 Muscle Power Slap", launch: "12-10", totalPlays: 13568, weeklyNew: 11397, wowPct: null, sharePct: 1.2, avgDau: 2353, peakDau: 3353, peakDate: "12-10", hours: 1037, avgMin: 10.33, sessions: 1.21, crashRate: 0.86, tag: "本周新游" },
-      { name: "Obby: Puffy Keycaps", en: "Obby: Puffy Keycaps", launch: "12-09", totalPlays: 11872, weeklyNew: 10201, wowPct: null, sharePct: 1.1, avgDau: 1500, peakDau: 4626, peakDate: "12-09", hours: 472, avgMin: 3.33, sessions: 1.13, crashRate: 1.34, tag: "本周新游" },
-      { name: "阁楼主", en: "Loft Master", launch: "10-21", totalPlays: 162449, weeklyNew: 2449, wowPct: -30.7, sharePct: 0.3, avgDau: 309, peakDau: 389, peakDate: "12-11", hours: 113, avgMin: 4.48, sessions: 1.13, crashRate: 4.15, tag: "高崩溃" },
-      { name: "突袭战", en: "Raid Battle", launch: "10-21", totalPlays: 111369, weeklyNew: 1369, wowPct: -90.2, sharePct: 0.1, avgDau: 161, peakDau: 228, peakDate: "12-07", hours: 86, avgMin: 6.01, sessions: 1.21, crashRate: 2.07, tag: "下滑预警" },
-      { name: "我的鱼", en: "My Fish", launch: "11-10", totalPlays: 7849, weeklyNew: 556, wowPct: -23.3, sharePct: 0.1, avgDau: 68, peakDau: 86, peakDate: "12-12", hours: 32, avgMin: 5.92, sessions: 1.17, crashRate: 3.74, tag: "高崩溃" },
-      { name: "黏糊糊大餐：黏液盛宴", en: "Goo Gobble: Slime Feast", launch: "12-04", totalPlays: 6139, weeklyNew: 543, wowPct: -90.3, sharePct: 0.1, avgDau: 69, peakDau: 113, peakDate: "12-07", hours: 24, avgMin: 3.77, sessions: 1.12, crashRate: 1.21, tag: "下滑预警" },
-      { name: "喷气农场大亨", en: "Jet Farm Tycoon", launch: "11-26", totalPlays: 6427, weeklyNew: 345, wowPct: -45.8, sharePct: 0.0, avgDau: 46, peakDau: 69, peakDate: "12-07", hours: 6, avgMin: 1.36, sessions: 1.06, crashRate: 2.30, tag: "长尾" },
-      { name: "泡泡链接：数字合并", en: "Bubble Link: Number Merge", launch: "12-03", totalPlays: 2155, weeklyNew: 256, wowPct: -86.5, sharePct: 0.0, avgDau: 22, peakDau: 31, peakDate: "12-09", hours: 16, avgMin: 7.94, sessions: 1.68, crashRate: 0.29, tag: "高时长/长尾" },
-      { name: "电路工匠：拼图", en: "Circuit Craftsman: Puzzle", launch: "11-09", totalPlays: 3829, weeklyNew: 116, wowPct: -27.5, sharePct: 0.0, avgDau: 16, peakDau: 25, peakDate: "12-13", hours: 3, avgMin: 2.75, sessions: 1.02, crashRate: 1.30, tag: "长尾" }
+    "games": [
+      {
+        "name": "主厨请——牛排馆",
+        "en": "Chef Please — Steak House",
+        "launch": "11-16",
+        "totalPlays": 282746,
+        "weeklyNew": 282746,
+        "wowPct": -32.3,
+        "sharePct": 35.0,
+        "avgDau": 50222,
+        "peakDau": 57775,
+        "peakDate": "12-17",
+        "hours": 11569,
+        "avgMin": 4.37,
+        "sessions": 1.13,
+        "crashRate": 3.2,
+        "tag": "核心主力"
+      },
+      {
+        "name": "+1 肌肉，可碾碎墙壁",
+        "en": "+1 Muscle to Crush Walls",
+        "launch": "12-01",
+        "totalPlays": 214988,
+        "weeklyNew": 214988,
+        "wowPct": 692.6,
+        "sharePct": 26.6,
+        "avgDau": 37777,
+        "peakDau": 88329,
+        "peakDate": "12-15",
+        "hours": 17938,
+        "avgMin": 7.43,
+        "sessions": 1.14,
+        "crashRate": 5.14,
+        "tag": "高崩溃预警"
+      },
+      {
+        "name": "请主厨——土耳其厨房",
+        "en": "Chef Please — Turkish Kitchen",
+        "launch": "11-27",
+        "totalPlays": 171543,
+        "weeklyNew": 171543,
+        "wowPct": 307.0,
+        "sharePct": 21.2,
+        "avgDau": 30872,
+        "peakDau": 87712,
+        "peakDate": "12-14",
+        "hours": 9527,
+        "avgMin": 3.82,
+        "sessions": 1.11,
+        "crashRate": 5.84,
+        "tag": "高崩溃预警"
+      },
+      {
+        "name": "+1 Muscle Power Slap",
+        "en": "+1 Muscle Power Slap",
+        "launch": "12-10",
+        "totalPlays": 30238,
+        "weeklyNew": 30238,
+        "wowPct": 320.5,
+        "sharePct": 3.7,
+        "avgDau": 5215,
+        "peakDau": 9431,
+        "peakDate": "12-17",
+        "hours": 1613,
+        "avgMin": 7.69,
+        "sessions": 1.16,
+        "crashRate": 38.78,
+        "tag": "高崩溃预警"
+      },
+      {
+        "name": "厨师请——披萨角",
+        "en": "Chef Please — Pizza Corner",
+        "launch": "11-18",
+        "totalPlays": 23503,
+        "weeklyNew": 23503,
+        "wowPct": -65.8,
+        "sharePct": 2.9,
+        "avgDau": 4185,
+        "peakDau": 6187,
+        "peakDate": "12-17",
+        "hours": 1019,
+        "avgMin": 4.3,
+        "sessions": 1.12,
+        "crashRate": 44.02,
+        "tag": "高崩溃预警"
+      },
+      {
+        "name": "Copperline Rally",
+        "en": "Copperline Rally",
+        "launch": "12-08",
+        "totalPlays": 19044,
+        "weeklyNew": 19044,
+        "wowPct": 72.8,
+        "sharePct": 2.4,
+        "avgDau": 3402,
+        "peakDau": 5318,
+        "peakDate": "12-18",
+        "hours": 591,
+        "avgMin": 3.24,
+        "sessions": 1.12,
+        "crashRate": 45.87,
+        "tag": "高崩溃预警"
+      },
+      {
+        "name": "城市要塞",
+        "en": "City Fortress",
+        "launch": "11-24",
+        "totalPlays": 18491,
+        "weeklyNew": 18491,
+        "wowPct": -45.1,
+        "sharePct": 2.3,
+        "avgDau": 3021,
+        "peakDau": 4485,
+        "peakDate": "12-15",
+        "hours": 1054,
+        "avgMin": 5.18,
+        "sessions": 1.22,
+        "crashRate": 61.12,
+        "tag": "高崩溃预警"
+      },
+      {
+        "name": "弹跳推动器",
+        "en": "Bounce Pusher",
+        "launch": "10-15",
+        "totalPlays": 16894,
+        "weeklyNew": 16894,
+        "wowPct": -16.0,
+        "sharePct": 2.1,
+        "avgDau": 3002,
+        "peakDau": 4086,
+        "peakDate": "12-18",
+        "hours": 669,
+        "avgMin": 4.87,
+        "sessions": 1.13,
+        "crashRate": 63.97,
+        "tag": "高崩溃预警"
+      },
+      {
+        "name": "追逐大亨",
+        "en": "Chase Tycoon",
+        "launch": "09-16",
+        "totalPlays": 10174,
+        "weeklyNew": 10174,
+        "wowPct": -52.3,
+        "sharePct": 1.3,
+        "avgDau": 1894,
+        "peakDau": 2879,
+        "peakDate": "12-14",
+        "hours": 296,
+        "avgMin": 2.67,
+        "sessions": 1.07,
+        "crashRate": 80.42,
+        "tag": "高崩溃预警"
+      },
+      {
+        "name": "Obby: Puffy Keycaps",
+        "en": "Obby: Puffy Keycaps",
+        "launch": "12-09",
+        "totalPlays": 9236,
+        "weeklyNew": 9236,
+        "wowPct": -4.2,
+        "sharePct": 1.1,
+        "avgDau": 1678,
+        "peakDau": 2937,
+        "peakDate": "12-17",
+        "hours": 218,
+        "avgMin": 2.97,
+        "sessions": 1.1,
+        "crashRate": 110.86,
+        "tag": "高崩溃预警"
+      },
+      {
+        "name": "Drop 100 Floors",
+        "en": "Drop 100 Floors",
+        "launch": "12-16",
+        "totalPlays": 4179,
+        "weeklyNew": 4179,
+        "wowPct": null,
+        "sharePct": 0.5,
+        "avgDau": 1329,
+        "peakDau": 1962,
+        "peakDate": "12-16",
+        "hours": 37,
+        "avgMin": 1.09,
+        "sessions": 1.05,
+        "crashRate": 292.95,
+        "tag": "本周新游"
+      },
+      {
+        "name": "物理球",
+        "en": "Physics Ball",
+        "launch": "08-22",
+        "totalPlays": 2655,
+        "weeklyNew": 2655,
+        "wowPct": -79.3,
+        "sharePct": 0.3,
+        "avgDau": 348,
+        "peakDau": 398,
+        "peakDate": "12-14",
+        "hours": 297,
+        "avgMin": 11.13,
+        "sessions": 1.53,
+        "crashRate": 477.01,
+        "tag": "高崩溃预警"
+      },
+      {
+        "name": "阁楼主",
+        "en": "Loft Master",
+        "launch": "10-21",
+        "totalPlays": 1442,
+        "weeklyNew": 1442,
+        "wowPct": -15.7,
+        "sharePct": 0.2,
+        "avgDau": 259,
+        "peakDau": 334,
+        "peakDate": "12-14",
+        "hours": 60,
+        "avgMin": 3.8,
+        "sessions": 1.11,
+        "crashRate": 606.05,
+        "tag": "高崩溃预警"
+      },
+      {
+        "name": "突袭战",
+        "en": "Raid Battle",
+        "launch": "10-21",
+        "totalPlays": 705,
+        "weeklyNew": 705,
+        "wowPct": -31.9,
+        "sharePct": 0.1,
+        "avgDau": 117,
+        "peakDau": 179,
+        "peakDate": "12-14",
+        "hours": 36,
+        "avgMin": 4.64,
+        "sessions": 1.21,
+        "crashRate": 1573.57,
+        "tag": "高崩溃预警"
+      },
+      {
+        "name": "喷气农场大亨",
+        "en": "Jet Farm Tycoon",
+        "launch": "11-26",
+        "totalPlays": 559,
+        "weeklyNew": 559,
+        "wowPct": 117.5,
+        "sharePct": 0.1,
+        "avgDau": 109,
+        "peakDau": 246,
+        "peakDate": "12-16",
+        "hours": 8,
+        "avgMin": 1.17,
+        "sessions": 1.03,
+        "crashRate": 2128.5,
+        "tag": "高崩溃预警"
+      },
+      {
+        "name": "我的鱼",
+        "en": "My Fish",
+        "launch": "11-10",
+        "totalPlays": 452,
+        "weeklyNew": 452,
+        "wowPct": 23.2,
+        "sharePct": 0.1,
+        "avgDau": 79,
+        "peakDau": 106,
+        "peakDate": "12-15",
+        "hours": 20,
+        "avgMin": 3.97,
+        "sessions": 1.15,
+        "crashRate": 2648.9,
+        "tag": "高崩溃预警"
+      },
+      {
+        "name": "黏糊糊大餐：黏液盛宴",
+        "en": "Goo Gobble: Slime Feast",
+        "launch": "12-04",
+        "totalPlays": 383,
+        "weeklyNew": 383,
+        "wowPct": -10.1,
+        "sharePct": 0.0,
+        "avgDau": 72,
+        "peakDau": 115,
+        "peakDate": "12-15",
+        "hours": 13,
+        "avgMin": 3.05,
+        "sessions": 1.06,
+        "crashRate": 3017.81,
+        "tag": "高崩溃预警"
+      },
+      {
+        "name": "泡泡链接：数字合并",
+        "en": "Bubble Link: Number Merge",
+        "launch": "12-03",
+        "totalPlays": 118,
+        "weeklyNew": 118,
+        "wowPct": -39.5,
+        "sharePct": 0.0,
+        "avgDau": 19,
+        "peakDau": 29,
+        "peakDate": "12-16",
+        "hours": 5,
+        "avgMin": 3.9,
+        "sessions": 1.22,
+        "crashRate": 9509.35,
+        "tag": "高崩溃预警"
+      },
+      {
+        "name": "电路工匠：拼图",
+        "en": "Circuit Craftsman: Puzzle",
+        "launch": "11-09",
+        "totalPlays": 117,
+        "weeklyNew": 117,
+        "wowPct": 62.5,
+        "sharePct": 0.0,
+        "avgDau": 22,
+        "peakDau": 36,
+        "peakDate": "12-15",
+        "hours": 4,
+        "avgMin": 3.17,
+        "sessions": 1.05,
+        "crashRate": 10090.08,
+        "tag": "高崩溃预警"
+      }
     ],
-    chefSeries: [
-      { name: "牛排馆 (11-16)", d1: 3758, trough: 352, troughDay: "D3", peak: 223940, peakDay: "D12", multiplier: "25.6x", postWindowRetain: "46%", last3Avg: 93115 },
-      { name: "披萨角 (11-18)", d1: 2339, trough: 115, troughDay: "D4", peak: 51289, peakDay: "D14", multiplier: "4.5x", postWindowRetain: "41%", last3Avg: 21034 },
-      { name: "土耳其厨房 (11-27)", d1: 2791, trough: 299, troughDay: "D4", peak: 9595, peakDay: "D9", multiplier: "9.7x", postWindowRetain: "已破10万", last3Avg: 7023 }
+    "chefSeries": [
+      {
+        "name": "牛排馆 (11-16)",
+        "d1": 3758,
+        "trough": 352,
+        "troughDay": "D3",
+        "peak": 223940,
+        "peakDay": "D12",
+        "multiplier": "25.6x",
+        "postWindowRetain": "累计215万",
+        "last3Avg": 50222
+      },
+      {
+        "name": "披萨角 (11-18)",
+        "d1": 2339,
+        "trough": 115,
+        "troughDay": "D4",
+        "peak": 51289,
+        "peakDay": "D14",
+        "multiplier": "4.5x",
+        "postWindowRetain": "累计41万",
+        "last3Avg": 4185
+      },
+      {
+        "name": "土耳其厨房 (11-27)",
+        "d1": 2791,
+        "trough": 299,
+        "troughDay": "D4",
+        "peak": 87712,
+        "peakDay": "12-14",
+        "multiplier": "16.5x",
+        "postWindowRetain": "本周+307%",
+        "last3Avg": 30872
+      }
     ],
-    mechanismInsights: {
-      verified: [
-        "三段式起量持续验证：《+1 肌肉，可碾碎墙壁》(12-01上线) 在 W50 爆发 +235.7%，精准命中 D9–D14 第二波窗口。",
-        "同 IP 系列化有效提前第二波：土耳其厨房 W50 再增 +96.7%，累计突破 10.0 万。",
-        "决定长期量级的是窗口后留存：牛排馆站稳 185 万且本周再增 59 万 (+25.5%)。",
-        "小基数公开快照按万位取整，W50 后台 DAU/崩溃率暂沿用 W49 参考口径。"
+    "mechanismInsights": {
+      "verified": [
+        "《+1 肌肉，可碾碎墙壁》(12-01上线) 在 W51 迎来超级主浪，5 天新增 21.5 万（+692.6%），3 天播放时长达 1.79 万小时跃居全系第一。",
+        "《请主厨——土耳其厨房》(11-27上线) 在 W51 爆发 +307.0%（5 天 17.2 万），验证 Chef Please 系列持续破圈能力。",
+        "《+1 Muscle Power Slap》(12-10上线) 在 D5–D8 即起量 +320.5%，与《+1 肌肉碾墙》形成 +1 赛道双引擎。"
       ],
-      refuted: [
-        "「长窗口 = 平台持续加码」被推翻：《追逐大亨》此前高增长系外部导量驱动，本周回落 -20.0%。",
-        "崩溃率/人均时长不决定平台是否给量，只决定拿到量后掉得多快。"
+      "refuted": [
+        "Playables 后台数据存在约 2 天延迟（12-20 晚间仅出数至 12-18，其中 Play time 出数至 12-16），跨周环比须严格采用同 5 天（周一~周五）对齐口径，避免误判下滑。"
       ]
     }
   },
-
-  // 3. 竞品追踪与大盘 (大盘已更新至 2026-12-14；竞品追踪暂沿用 W49)
-  marketAndCompetitors: {
-    marketSnapshot: {
-      totalGames: 2882,
-      newGamesSinceAug22: 1548,
-      weeklyAdded: 77,
-      weeklyRemoved: 5,
-      allTimeTop: { name: "Build a Queen", plays: "1.10亿", genre: "竞速" },
-      newTop: { name: "迷你放松游戏 - 弹出", plays: "6,132万", genre: "模拟" }
+  "marketAndCompetitors": {
+    "marketSnapshot": {
+      "totalGames": 2975,
+      "newGamesSinceAug22": 1633,
+      "weeklyAdded": 85,
+      "weeklyRemoved": 4,
+      "allTimeTop": {
+        "name": "Build a Queen",
+        "plays": "1.10亿",
+        "genre": "竞速"
+      },
+      "newTop": {
+        "name": "迷你放松游戏 - 弹出",
+        "plays": "6,431万",
+        "genre": "模拟"
+      }
     },
-    weeklyGenreDistribution: [
-      { genre: "模拟", count: 30, pct: 39.0 },
-      { genre: "街机", count: 17, pct: 22.1 },
-      { genre: "动作", count: 15, pct: 19.5 },
-      { genre: "竞速", count: 7, pct: 9.1 },
-      { genre: "益智", count: 7, pct: 9.1 },
-      { genre: "体育", count: 1, pct: 1.3 }
+    "weeklyGenreDistribution": [
+      {
+        "genre": "模拟",
+        "count": 34,
+        "pct": 40.0
+      },
+      {
+        "genre": "街机",
+        "count": 17,
+        "pct": 20.0
+      },
+      {
+        "genre": "动作",
+        "count": 16,
+        "pct": 18.8
+      },
+      {
+        "genre": "竞速",
+        "count": 10,
+        "pct": 11.8
+      },
+      {
+        "genre": "角色扮演和策略",
+        "count": 3,
+        "pct": 3.5
+      },
+      {
+        "genre": "益智",
+        "count": 2,
+        "pct": 2.4
+      },
+      {
+        "genre": "体育",
+        "count": 1,
+        "pct": 1.2
+      },
+      {
+        "genre": "知识问答和文字",
+        "count": 1,
+        "pct": 1.2
+      },
+      {
+        "genre": "棋牌",
+        "count": 1,
+        "pct": 1.2
+      }
     ],
-    summaryKpis: {
-      activeChannels: 14,
-      totalShorts: 90,
-      totalShortsViews: "27.7万",
-      poolLiveGames: 1085,
-      poolWeeklyAdded: 37
+    "summaryKpis": {
+      "activeChannels": 11,
+      "totalShorts": 103,
+      "totalShortsViews": "25.6万",
+      "poolLiveGames": 844,
+      "poolWeeklyAdded": 57
     },
-    publishers: [
-      { name: "Playgama", isUs: false, shorts: 14, shortsLabel: "14", views: 187000, maxView: 40000, liveGames: 180, weeklyNew: 9, latestShort: "12-13 21:00", bestShortTitle: "W50 最高 4.0万" },
-      { name: "FutureBright (我们)", isUs: true, shorts: 14, shortsLabel: "14", views: 44000, maxView: 39000, liveGames: 18, weeklyNew: 3, latestShort: "12-13 08:45", bestShortTitle: "W50 Shorts 4.4万 · 上架台账核实本周上新 3 款 (12/08–12/10)" },
-      { name: "Mediacube", isUs: false, shorts: 12, shortsLabel: "12", views: 10000, maxView: 1637, liveGames: 127, weeklyNew: 21, latestShort: "12-13 22:00", bestShortTitle: "W50 狂上 +21 款新游" },
-      { name: "MC Play", isUs: false, shorts: 12, shortsLabel: "12", views: 10000, maxView: 1364, liveGames: 123, weeklyNew: 0, latestShort: "12-13 22:00", bestShortTitle: "高频切片日更" },
-      { name: "Supercent Inc.", isUs: false, shorts: 3, shortsLabel: "3", views: 9896, maxView: 4539, liveGames: 18, weeklyNew: 0, latestShort: "12-11 19:30", bestShortTitle: "单条最高 4,539" },
-      { name: "SOFTGAMES", isUs: false, shorts: 10, shortsLabel: "10", views: 5889, maxView: 1729, liveGames: 24, weeklyNew: 0, latestShort: "12-12 22:00", bestShortTitle: "本周 10 条" },
-      { name: "Uk4dee Games Ltd", isUs: false, shorts: 8, shortsLabel: "8", views: 4259, maxView: 1596, liveGames: 55, weeklyNew: 0, latestShort: "12-12 01:35", bestShortTitle: "本周 8 条" },
-      { name: "Cloudz.fun", isUs: false, shorts: 6, shortsLabel: "6", views: 2260, maxView: 865, liveGames: 63, weeklyNew: 0, latestShort: "12-10 20:28", bestShortTitle: "本周 6 条" },
-      { name: "CGDealers Ltd", isUs: false, shorts: 7, shortsLabel: "7", views: 1769, maxView: 569, liveGames: 82, weeklyNew: 0, latestShort: "12-13 00:00", bestShortTitle: "本周 7 条" },
-      { name: "Oops Arcade", isUs: false, shorts: 3, shortsLabel: "3", views: 1039, maxView: 507, liveGames: 13, weeklyNew: 0, latestShort: "12-13", bestShortTitle: "公共库 0 · 货架另有 3 款带新徽章未进公共库(日期待核)" },
-      { name: "Yes2Games", isUs: false, shorts: 1, shortsLabel: "1", views: 401, maxView: 401, liveGames: 0, weeklyNew: 1, latestShort: "12-13", bestShortTitle: "新游 +1 (重型火车模拟器 60万)" },
-      { name: "Bazooka Limited", isUs: false, shorts: 0, shortsLabel: "0 (纯Playables)", views: 0, maxView: 0, liveGames: 72, weeklyNew: 1, latestShort: "—", bestShortTitle: "无 Shorts 频道 · 公共库 +1 (我是囚徒) · 货架另有 3 款日期待核" },
-      { name: "TapFire", isUs: false, shorts: 0, shortsLabel: "0 (无频道)", views: 0, maxView: 0, liveGames: 3, weeklyNew: 1, latestShort: "—", bestShortTitle: "无 Shorts 频道" },
-      { name: "Voodoo", isUs: false, shorts: 0, shortsLabel: "0", views: 0, maxView: 0, liveGames: 0, weeklyNew: 1, latestShort: "—", bestShortTitle: "新游 +1" }
+    "publishers": [
+      {
+        "name": "Playgama",
+        "isUs": false,
+        "shorts": 15,
+        "shortsLabel": "15+",
+        "views": 198786,
+        "maxView": 41882,
+        "liveGames": 196,
+        "weeklyNew": 7,
+        "latestShort": "12-20 22:00",
+        "bestShortTitle": "He Couldn't Wait Until Christmas Morning 🧦😹"
+      },
+      {
+        "name": "Oops Arcade",
+        "isUs": false,
+        "shorts": 13,
+        "shortsLabel": "13",
+        "views": 11099,
+        "maxView": 1328,
+        "liveGames": 13,
+        "weeklyNew": 0,
+        "latestShort": "12-20 18:30",
+        "bestShortTitle": "Ranking the Top 4 Most EVIL Traps in Level Devil 💀 (Wait for"
+      },
+      {
+        "name": "Supercent Inc.",
+        "isUs": false,
+        "shorts": 3,
+        "shortsLabel": "3",
+        "views": 10173,
+        "maxView": 4166,
+        "liveGames": 19,
+        "weeklyNew": 1,
+        "latestShort": "12-18 19:30",
+        "bestShortTitle": "Zombie Apocalypse? Just Bring a Bulldozer 🧟"
+      },
+      {
+        "name": "MC Play",
+        "isUs": false,
+        "shorts": 15,
+        "shortsLabel": "15+",
+        "views": 8261,
+        "maxView": 1301,
+        "liveGames": 123,
+        "weeklyNew": 0,
+        "latestShort": "12-20 22:00",
+        "bestShortTitle": "I Spent Almost Every Trophy on a Tiny Hatchback 🏆"
+      },
+      {
+        "name": "Mediacube",
+        "isUs": false,
+        "shorts": 15,
+        "shortsLabel": "15+",
+        "views": 5452,
+        "maxView": 1322,
+        "liveGames": 185,
+        "weeklyNew": 37,
+        "latestShort": "12-20 22:00",
+        "bestShortTitle": "Push the crate or jump it? • Red Ball 4"
+      },
+      {
+        "name": "Yes2 Games",
+        "isUs": false,
+        "shorts": 12,
+        "shortsLabel": "12",
+        "views": 5330,
+        "maxView": 1692,
+        "liveGames": 16,
+        "weeklyNew": 4,
+        "latestShort": "12-20 10:00",
+        "bestShortTitle": "Can you trigger Sugar Rush? | Sugar Drop #shorts"
+      },
+      {
+        "name": "Cloudz.fun",
+        "isUs": false,
+        "shorts": 7,
+        "shortsLabel": "7",
+        "views": 4124,
+        "maxView": 1460,
+        "liveGames": 63,
+        "weeklyNew": 0,
+        "latestShort": "12-19 18:57",
+        "bestShortTitle": "🛒 Shopping Cart Chaos! 🎮 Play Cart Chaos on YouTube Playable"
+      },
+      {
+        "name": "FutureBright (我们)",
+        "isUs": true,
+        "shorts": 9,
+        "shortsLabel": "9",
+        "views": 3664,
+        "maxView": 1131,
+        "liveGames": 19,
+        "weeklyNew": 1,
+        "latestShort": "12-20 00:00",
+        "bestShortTitle": "Stage 3 and the other guy still won't go down 🥊#hypercasual "
+      },
+      {
+        "name": "Vellichor Games",
+        "isUs": false,
+        "shorts": 2,
+        "shortsLabel": "2",
+        "views": 3549,
+        "maxView": 1999,
+        "liveGames": 9,
+        "weeklyNew": 0,
+        "latestShort": "12-20 00:00",
+        "bestShortTitle": "I had 10 seconds to escape the Backrooms 💀"
+      },
+      {
+        "name": "SOFTGAMES",
+        "isUs": false,
+        "shorts": 10,
+        "shortsLabel": "10",
+        "views": 3253,
+        "maxView": 1177,
+        "liveGames": 24,
+        "weeklyNew": 0,
+        "latestShort": "12-19 22:00",
+        "bestShortTitle": "Swap Your Piece… Then Clear BIG! 🔄🧩 #Shorts"
+      },
+      {
+        "name": "CGDealers Ltd",
+        "isUs": false,
+        "shorts": 2,
+        "shortsLabel": "2",
+        "views": 2279,
+        "maxView": 1154,
+        "liveGames": 83,
+        "weeklyNew": 1,
+        "latestShort": "12-16 17:01",
+        "bestShortTitle": "Would You Check In a Tiger? | Pet Hotel: Paw Palace Tycoon"
+      },
+      {
+        "name": "BAZOOKA LIMITED",
+        "isUs": false,
+        "shorts": 0,
+        "shortsLabel": "0 (纯Playables)",
+        "views": 0,
+        "maxView": 0,
+        "liveGames": 75,
+        "weeklyNew": 2,
+        "latestShort": "—",
+        "bestShortTitle": "无 Shorts 频道"
+      },
+      {
+        "name": "Pupu Games Studio",
+        "isUs": false,
+        "shorts": 0,
+        "shortsLabel": "0",
+        "views": 0,
+        "maxView": 0,
+        "liveGames": 2,
+        "weeklyNew": 2,
+        "latestShort": "—",
+        "bestShortTitle": "新游 +2"
+      },
+      {
+        "name": "VOODOO",
+        "isUs": false,
+        "shorts": 0,
+        "shortsLabel": "0",
+        "views": 0,
+        "maxView": 0,
+        "liveGames": 16,
+        "weeklyNew": 1,
+        "latestShort": "—",
+        "bestShortTitle": "新游 +1"
+      },
+      {
+        "name": "Azur Games",
+        "isUs": false,
+        "shorts": 0,
+        "shortsLabel": "0",
+        "views": 0,
+        "maxView": 0,
+        "liveGames": 1,
+        "weeklyNew": 1,
+        "latestShort": "—",
+        "bestShortTitle": "新游 +1"
+      }
     ],
-    newWatchlistPool: [
-      { name: "Supercent Inc.", inLib: 19, live: 18, topGame: "Snake Clash! (1.10亿)", style: "街机15 + 模拟3 · 超级爆款型" },
-      { name: "Bravestars Games", inLib: 9, live: 6, topGame: "Hair Salon: Beauty Salon (1,663万)", style: "美容模拟垂直深耕" },
-      { name: "TapFire", inLib: 3, live: 3, topGame: "Chameleon Hide and Seek (138万)", style: "小而精 100% 在架" },
-      { name: "CozyGames", inLib: 9, live: 2, topGame: "Bubble Pop... (130万)", style: "高淘汰率（7款已下架）" },
-      { name: "Triz", inLib: 8, live: 3, topGame: "空岛生存 (115万)", style: "快铺快筛型" }
+    "newWatchlistPool": [
+      {
+        "name": "Supercent Inc.",
+        "inLib": 19,
+        "live": 18,
+        "topGame": "Snake Clash! (1.10亿)",
+        "style": "街机15 + 模拟3 · 超级爆款型"
+      },
+      {
+        "name": "Bravestars Games",
+        "inLib": 9,
+        "live": 6,
+        "topGame": "Hair Salon: Beauty Salon (1,663万)",
+        "style": "美容模拟垂直深耕"
+      },
+      {
+        "name": "TapFire",
+        "inLib": 3,
+        "live": 3,
+        "topGame": "Chameleon Hide and Seek (138万)",
+        "style": "小而精 100% 在架"
+      },
+      {
+        "name": "CozyGames",
+        "inLib": 9,
+        "live": 2,
+        "topGame": "Bubble Pop... (130万)",
+        "style": "高淘汰率"
+      },
+      {
+        "name": "Triz",
+        "inLib": 8,
+        "live": 3,
+        "topGame": "空岛生存 (115万)",
+        "style": "快铺快筛型"
+      }
     ],
-    weeklyNewGamesHighlight: [
-      { name: "真难吃", publisher: "Mediacube", plays: "81万", isUs: false },
-      { name: "Obby：攀爬和滑行", publisher: "Mediacube", plays: "74万", isUs: false },
-      { name: "Zoo Dentist", publisher: "Playgama", plays: "63万", isUs: false },
-      { name: "重型：火车模拟器 Nusantara", publisher: "Yes2 Games", plays: "60万", isUs: false },
-      { name: "Copperline Rally", publisher: "FutureBright (我们)", plays: "1.4万", isUs: true }
+    "weeklyNewGamesHighlight": [
+      {
+        "name": "动物障碍赛",
+        "publisher": "Playgama",
+        "plays": "90万",
+        "isUs": false
+      },
+      {
+        "name": "+1 Sword Fighter",
+        "publisher": "Store Rider",
+        "plays": "25万",
+        "isUs": false
+      },
+      {
+        "name": "Moon Dust Inc.",
+        "publisher": "WebVentures",
+        "plays": "25万",
+        "isUs": false
+      },
+      {
+        "name": "Pocket Sticker Dolls",
+        "publisher": "FRVR",
+        "plays": "6万",
+        "isUs": false
+      },
+      {
+        "name": "Drop 100 Floors",
+        "publisher": "FutureBright (我们)",
+        "plays": "4,179(5天)",
+        "isUs": true
+      }
     ]
   },
-
-  // 4. 每周 TOP10 后效与榜外真金 (截至 2026-12-14)
-  top10Tracker: {
-    kpis: {
-      totalEntered: 60,
-      stillLive: 53,
-      removalRate: "12%",
-      maxGrowthGame: "ASMR清洁大师 (+604万)",
-      maxDailySpeedGame: "快去厕所！ (25.0万/天 · x79)",
-      hiddenGemsCount: 64,
-      hiddenGemsTotalPlays: "1.15亿",
-      top10CoveragePct: 31,
-      top10CoveredOver500k: 28,
-      totalOver500k: 92
+  "top10Tracker": {
+    "kpis": {
+      "totalEntered": 70,
+      "stillLive": 61,
+      "removalRate": "13%",
+      "maxGrowthGame": "ASMR清洁大师 (+743万)",
+      "maxDailySpeedGame": "Police Takedown Be (26.6万/天 · x7)",
+      "hiddenGemsCount": 89,
+      "hiddenGemsTotalPlays": "1.65亿",
+      "top10CoveragePct": 28,
+      "top10CoveredOver500k": 34,
+      "totalOver500k": 123
     },
-    longWindowTop: [
-      { rank: 1, name: "快去厕所！", publisher: "BAZOOKA LIMITED", genre: "益智", week: "11-22", initial: 7.0, current: 556, delta: 549, mult: 79.4, days: 22, dailyAvg: 25.0, siteRank: "#229", status: "在架", isUs: false },
-      { rank: 2, name: "Hatch & Rush", publisher: "Store Rider", genre: "动作", week: "11-22", initial: 38.0, current: 542, delta: 504, mult: 14.3, days: 22, dailyAvg: 22.9, siteRank: "#233", status: "在架", isUs: false },
-      { rank: 3, name: "ASMR清洁大师", publisher: "BAZOOKA LIMITED", genre: "模拟", week: "11-15", initial: 3.0, current: 607, delta: 604, mult: 202.3, days: 29, dailyAvg: 20.8, siteRank: "#219", status: "在架", isUs: false },
-      { rank: 4, name: "美发化妆师沙龙", publisher: "Mediacube", genre: "模拟", week: "11-15", initial: 3.0, current: 498, delta: 495, mult: 166.0, days: 29, dailyAvg: 17.1, siteRank: "#247", status: "在架", isUs: false },
-      { rank: 5, name: "阳光湾英雄", publisher: "Playgama", genre: "动作", week: "11-22", initial: 10.0, current: 336, delta: 326, mult: 33.6, days: 22, dailyAvg: 14.8, siteRank: "#316", status: "在架", isUs: false },
-      { rank: 6, name: "扭臀舞比赛", publisher: "Mediacube", genre: "动作", week: "11-22", initial: 9.0, current: 309, delta: 300, mult: 34.3, days: 22, dailyAvg: 13.6, siteRank: "#330", status: "在架", isUs: false },
-      { rank: 7, name: "TNT 沙盒", publisher: "Mediacube", genre: "街机", week: "11-01", initial: 3.0, current: 498, delta: 495, mult: 166.0, days: 43, dailyAvg: 11.5, siteRank: "#246", status: "在架", isUs: false }
+    "longWindowTop": [
+      {
+        "rank": 1,
+        "name": "Police Takedown Beat The Racers",
+        "publisher": "Uk4dee Games Ltd",
+        "genre": "竞速",
+        "week": "12-06",
+        "initial": 62.0,
+        "current": 434.0,
+        "delta": 372.0,
+        "mult": 7.0,
+        "days": 14,
+        "dailyAvg": 26.6,
+        "siteRank": "第 275 名",
+        "status": "在架",
+        "isUs": false
+      },
+      {
+        "rank": 2,
+        "name": "快去厕所！",
+        "publisher": "BAZOOKA LIMITED",
+        "genre": "益智",
+        "week": "11-22",
+        "initial": 7.0,
+        "current": 650.0,
+        "delta": 643.0,
+        "mult": 92.9,
+        "days": 28,
+        "dailyAvg": 23.0,
+        "siteRank": "第 211 名",
+        "status": "在架",
+        "isUs": false
+      },
+      {
+        "rank": 3,
+        "name": "Hatch & Rush",
+        "publisher": "Store Rider",
+        "genre": "动作",
+        "week": "11-22",
+        "initial": 38.0,
+        "current": 635.0,
+        "delta": 597.0,
+        "mult": 16.7,
+        "days": 28,
+        "dailyAvg": 21.3,
+        "siteRank": "第 213 名",
+        "status": "在架",
+        "isUs": false
+      },
+      {
+        "rank": 4,
+        "name": "ASMR清洁大师",
+        "publisher": "BAZOOKA LIMITED",
+        "genre": "模拟",
+        "week": "11-15",
+        "initial": 3.0,
+        "current": 746.0,
+        "delta": 743.0,
+        "mult": 248.7,
+        "days": 35,
+        "dailyAvg": 21.2,
+        "siteRank": "第 183 名",
+        "status": "在架",
+        "isUs": false
+      },
+      {
+        "rank": 5,
+        "name": "键盘跑酷",
+        "publisher": "Mediacube",
+        "genre": "街机",
+        "week": "12-06",
+        "initial": 32.0,
+        "current": 307.0,
+        "delta": 275.0,
+        "mult": 9.6,
+        "days": 14,
+        "dailyAvg": 19.6,
+        "siteRank": "第 337 名",
+        "status": "在架",
+        "isUs": false
+      },
+      {
+        "rank": 6,
+        "name": "美发化妆师沙龙",
+        "publisher": "Mediacube",
+        "genre": "模拟",
+        "week": "11-15",
+        "initial": 3.0,
+        "current": 558.0,
+        "delta": 555.0,
+        "mult": 186.0,
+        "days": 35,
+        "dailyAvg": 15.9,
+        "siteRank": "第 230 名",
+        "status": "在架",
+        "isUs": false
+      },
+      {
+        "rank": 7,
+        "name": "阳光湾英雄",
+        "publisher": "Playgama",
+        "genre": "动作",
+        "week": "11-22",
+        "initial": 10.0,
+        "current": 397.0,
+        "delta": 387.0,
+        "mult": 39.7,
+        "days": 28,
+        "dailyAvg": 13.8,
+        "siteRank": "第 292 名",
+        "status": "在架",
+        "isUs": false
+      }
     ],
-    observations: [
-      "截至 12-14，榜外真金已从 44 款激增至 64 款（合计 1.15 亿游玩），说明单靠周 TOP10 会漏掉近 7 成真正跑出来的爆款。",
-      "ASMR清洁大师累计增量突破 604 万（×202.3 倍），美发化妆师沙龙与 TNT 沙盒双双逼近 500 万（×166 倍），全部是从榜尾 3 万起步。",
-      "进榜 60 款中仍在架 53 款（下架率降至 12%，部分此前下架款如扭臀舞比赛已恢复在架并冲至 309 万）。",
-      "模拟与动作/街机仍是绝对主战场，BAZOOKA LIMITED、Mediacube、Playgama 持续领跑长尾增速。"
+    "observations": [
+      "截至 12-20，榜外真金已从 64 款暴增至 89 款（合计 1.65 亿游玩），一周净增 25 款。",
+      "ASMR清洁大师累计增量突破 +743 万，Police Takedown Beat The Racers 日均增速高达 26.6 万/天。",
+      "进榜 70 款中仍在架 61 款（下架率 13%），模拟与动作/街机持续领跑长尾增量。"
     ]
   },
-
-  // 5. 上架(Listing)看板 (2026/12/14)
-  listing: {
-    asOf: "2026/12/14",
-    totalGames: 22,
-    totalVersions: 41,
-    liveCount: 18,
-    inReviewCount: 8,
-    inReviewGames: 8,
-    rejectedPendingCount: 0,
-    medianFirstReview: 11,
-    medianUpdateReview: 10,
-    slowLineDays: 14,
-    queue: [
-      { game: "Drop 100 Floors", version: "v1 首版", purpose: "变现", submitted: "12/02", waited: 12, eta: "12/13 已过预计日", status: "已达中位", bucket: "本周重点盯防" },
-      { game: "+1 Muscle to Crush Walls", version: "v2 更新", purpose: "Bug修复", submitted: "12/04", waited: 10, eta: "12/14 今天", status: "已达中位", bucket: "本周 (12/14–12/20)" },
-      { game: "Chef Please — Steak House", version: "v2 更新", purpose: "广告修复", submitted: "12/04", waited: 10, eta: "12/14 今天", status: "已达中位", bucket: "本周 (12/14–12/20)" },
-      { game: "Mow the Isles", version: "v1 首版", purpose: "游戏跳转+变现", submitted: "12/04", waited: 10, eta: "12/15", status: "即将过审", bucket: "本周 (12/14–12/20)" },
-      { game: "Skyline Siege: Zombie Horde", version: "v1 首版", purpose: "游戏跳转test1+变现", submitted: "12/10", waited: 4, eta: "12/21", status: "正常排队", bucket: "下周 (12/21–12/27)" },
-      { game: "Chef Please — Coffee Bar", version: "v1 首版 (重提)", purpose: "test3 YouTube+广告图", submitted: "10/17→12/11", waited: 3, eta: "12/22", status: "正常排队", bucket: "下周 (12/21–12/27)" },
-      { game: "Chef Please — Pizza Corner", version: "v2 更新", purpose: "test6 icon+广告图", submitted: "12/11", waited: 3, eta: "12/21", status: "正常排队", bucket: "下周 (12/21–12/27)" },
-      { game: "Chef Please — Turkish Kitchen", version: "v2 更新", purpose: "test7 gif+广告图", submitted: "12/11", waited: 3, eta: "12/21", status: "正常排队", bucket: "下周 (12/21–12/27)" }
+  "listing": {
+    "asOf": "2026/12/20",
+    "totalGames": 24,
+    "totalVersions": 43,
+    "liveCount": 19,
+    "inReviewCount": 9,
+    "inReviewGames": 9,
+    "rejectedPendingCount": 1,
+    "medianFirstReview": 11,
+    "medianUpdateReview": 10,
+    "slowLineDays": 14,
+    "queue": [
+      {
+        "game": "Chef Please — Steak House",
+        "version": "v2 更新",
+        "purpose": "广告修复",
+        "submitted": "12/04",
+        "waited": 16,
+        "eta": "12/14 已超14天慢线",
+        "status": "超慢线预警",
+        "bucket": "本周重点盯防"
+      },
+      {
+        "game": "+1 Muscle to Crush Walls",
+        "version": "v2 更新",
+        "purpose": "bug修复",
+        "submitted": "12/04",
+        "waited": 16,
+        "eta": "12/14 已超14天慢线",
+        "status": "超慢线预警",
+        "bucket": "本周重点盯防"
+      },
+      {
+        "game": "Mow the Isles",
+        "version": "v1 首版",
+        "purpose": "游戏跳转+变现",
+        "submitted": "12/04",
+        "waited": 16,
+        "eta": "12/15 已超14天慢线",
+        "status": "超慢线预警",
+        "bucket": "本周重点盯防"
+      },
+      {
+        "game": "Skyline Siege: Zombie Horde",
+        "version": "v1 首版",
+        "purpose": "游戏跳转test1+变现",
+        "submitted": "12/10",
+        "waited": 10,
+        "eta": "12/21",
+        "status": "即将过审",
+        "bucket": "下周 (12/21–12/27)"
+      },
+      {
+        "game": "Chef Please — Pizza Corner",
+        "version": "v2 更新",
+        "purpose": "test6 icon+广告图",
+        "submitted": "12/11",
+        "waited": 9,
+        "eta": "12/21",
+        "status": "即将过审",
+        "bucket": "下周 (12/21–12/27)"
+      },
+      {
+        "game": "Chef Please — Coffee Bar",
+        "version": "v1 首版 (重提)",
+        "purpose": "test3 YouTube+广告图",
+        "submitted": "10/17→12/11",
+        "waited": 9,
+        "eta": "12/22",
+        "status": "即将过审",
+        "bucket": "下周 (12/21–12/27)"
+      },
+      {
+        "game": "Chef Please — Turkish Kitchen",
+        "version": "v2 更新",
+        "purpose": "test7 gif+广告图",
+        "submitted": "12/11",
+        "waited": 9,
+        "eta": "12/21",
+        "status": "即将过审",
+        "bucket": "下周 (12/21–12/27)"
+      },
+      {
+        "game": "Chef Please — Masala Rush",
+        "version": "v1 首版",
+        "purpose": "test3 YouTube+广告图",
+        "submitted": "12/14",
+        "waited": 6,
+        "eta": "12/25",
+        "status": "正常排队",
+        "bucket": "下周 (12/21–12/27)"
+      },
+      {
+        "game": "Snow Shift: Plow & Tow",
+        "version": "v1 首版",
+        "purpose": "游戏跳转test2+变现",
+        "submitted": "12/17",
+        "waited": 3,
+        "eta": "12/28",
+        "status": "正常排队",
+        "bucket": "下下周 (12/28+)"
+      }
     ],
-    recentLaunches: [
-      { game: "Copperline Rally", date: "12/08", netDays: 11 },
-      { game: "Obby: Puffy Keycaps", date: "12/09", netDays: 10 },
-      { game: "+1 Muscle Power Slap", date: "12/10", netDays: 10 }
+    "recentLaunches": [
+      {
+        "game": "Drop 100 Floors",
+        "date": "12/16",
+        "netDays": 14
+      },
+      {
+        "game": "+1 Muscle Power Slap",
+        "date": "12/10",
+        "netDays": 10
+      },
+      {
+        "game": "Obby: Puffy Keycaps",
+        "date": "12/09",
+        "netDays": 10
+      },
+      {
+        "game": "Copperline Rally",
+        "date": "12/08",
+        "netDays": 11
+      }
     ],
-    keyTakeaways: [
-      "零新增驳回已连续 12 天！11/21 后提审的 5 款新游（Muscle、Bubble、Copperline、Power Slap、Obby）全部一次过审。",
-      "在审队列结构转为「4 首版 + 4 更新」，12/11 单日提交 3 个 Chef Please 版本（含 Coffee Bar 整改重提）。",
-      "Drop 100 Floors 12/02 提审已等 12 天越过预计日 12/13，距 14 天慢线仅剩 2 天，为本期唯一超期项。"
+    "keyTakeaways": [
+      "Drop 100 Floors 于 12/16 过审上线（净审 14 天），我方在架游戏增至 19 款；本周新增 2 款首版提审（Chef Please — Masala Rush、Snow Shift: Plow & Tow）。",
+      "驳回台账新增 1 条：Chef Please — Steak House 触发「no ads 问题」（requestRewardedAd 须传有效 rewardId，且需移除误导性 no ads UI）。",
+      "12/04 提审的 3 个版本（Steak House v2、+1 Muscle v2、Mow the Isles v1）均已等 16 天超过 14 天慢线，需立刻排查。"
     ]
   },
-
-  // 6. 平台新热游选品 (2026-12-14 · 按「起量快 & 榜外真金」Playables 适配度重排)
-  sourcing: {
-    scanDate: "2026-12-14",
-    totalScanned: 199,
-    cgCount: 70,
-    pokiCount: 129,
-    alreadyInPlayables: 2,
-    untapped: 197,
-    deepDived: 26,
-    tracks: [
-      { num: "01", title: "模拟经营 · 清洁/美容/修车/诊所", ref: "榜外真金 32 款占 50%｜对标：梦幻蛋糕 823万(24.2万/天)、水疗沙龙 778万、犯罪现场ASMR(29.7万/天)、光亮车库 375万(20.8万/天)", color: "blue" },
-      { num: "02", title: "+1 增量 / 点击器 / Obby 爬高", ref: "全站日均增速第一｜对标：障碍赛+1速度 909万(35.0万/天)、+1翅膀逃脱 279万、我方+1肌肉碾墙(+105%, 人均8.4m)", color: "violet" },
-      { num: "03", title: "物理破坏 / 汽车碰撞 / 解压切割", ref: "长尾倍数王 ×166~202倍｜对标：ASMR清洁 607万(×202)、TNT沙盒 498万(×166)、汽车碰撞 727万、快去厕所 556万(25万/天)", color: "amber" },
-      { num: "04", title: "轻度益智 / 脑洞解压（黑马）", ref: "零语言门槛高留存｜对标：疯狂大脑 344万(18.1万/天)、Dig to Dog 286万、小游戏清洁ASMR 227万", color: "green" }
+  "sourcing": {
+    "scanDate": "2026-12-20",
+    "totalScanned": 199,
+    "cgCount": 70,
+    "pokiCount": 129,
+    "alreadyInPlayables": 0,
+    "untapped": 199,
+    "deepDived": 26,
+    "tracks": [
+      {
+        "num": "01",
+        "title": "模拟经营 · 清洁/美容/烘焙/诊所",
+        "ref": "本周新游 TOP 10 占 6 席｜对标 ASMR清洁 (+743万)、玫瑰水烘焙坊、Glow Spa",
+        "color": "blue"
+      },
+      {
+        "num": "02",
+        "title": "+1 增量 / Obby 爬高 / 创意钩子",
+        "ref": "我方 +1 肌肉 (+692.6%)、+1 拍击 (+320.5%) 双爆发；Roblox 缩小 Obby 飙至 3.98 万在线",
+        "color": "violet"
+      },
+      {
+        "num": "03",
+        "title": "物理破坏 / 竞速追逐 / 街机动作",
+        "ref": "对标 Police Takedown (26.6万/天)、+1 Sword Fighter (25万)",
+        "color": "amber"
+      },
+      {
+        "num": "04",
+        "title": "轻度益智 / 贴纸解压",
+        "ref": "零语言门槛｜对标 Pocket Sticker Dolls (FRVR, 6万)",
+        "color": "green"
+      }
     ],
-    avoidList: [
-      { type: "多人 / .io 联机类", example: "Gelly.io / kingsclash.io / Windlings / Ramp Car Chase", reason: "Playables 缺乏强联机社交场景，且冷启动留存差，直接排除" },
-      { type: "Unity 6 重资产 / 3D 射击", example: "CQB: Engagement Warfare / Final Barricade", reason: "包体大、加载慢、移植成本高，不符合 Playables 秒开体验" },
-      { type: "中重度肉鸽 / 长局策略", example: "Runebound Depths / Kingdom War: TD", reason: "违背 3–8 分钟短会话心智，次留与完播率低" }
+    "avoidList": [
+      {
+        "type": "多人 / .io 联机类",
+        "example": "Gelly.io / kingsclash.io",
+        "reason": "Playables 缺乏强联机社交场景，冷启动留存差"
+      },
+      {
+        "type": "Unity 6 重资产 / 3D 射击",
+        "example": "重度 3D FPS",
+        "reason": "包体大加载慢，违背 Playables 秒开体验"
+      },
+      {
+        "type": "中重度肉鸽 / 长局策略",
+        "example": "长局塔防/肉鸽",
+        "reason": "违背 3–8 分钟短会话心智"
+      }
     ],
-    featuredPicks: [
-      { priority: "P0", fitScore: 95, name: "obby but you shrink every stage", platform: "Roblox", rating: "1.9万在线", votes: "1,773万访", engine: "Roblox原型(自研)", fit: "自研改编 · 竖/横屏", track: "Obby / 强视觉钩子", benchmark: "Playables 全站 1,349 款中「0 款」缩小题材！对标 Obby 攀爬滑行 (165万, 日均27万)", reason: "Roblox 当前 18,993 人实时在线、累计 1,773 万访问（今日刚更新）！「每过一关角色越变越小」自带极强 Shorts 前 3 秒反差钩子与 Obby 闯关爽感，Playables 尚属空白，强烈建议作为 P0 自研原型立项抢位。" },
-      { priority: "P0", fitScore: 97, name: "Airport Tycoon", platform: "CrazyGames", rating: "★ 9.0", votes: 498, engine: "HTML5", fit: "横竖屏双适配", track: "模拟经营/大亨", benchmark: "对标榜外真金 32 款模拟大盘 (梦幻蛋糕 823万 / 我方牛排馆 185万)", reason: "9.0 分 / 498 票高口碑验证，模拟经营+放置循环正中「榜外真金」占比 50% 的第一大品类；纯 HTML5 双屏全适配，抢跑优先级最高。" },
-      { priority: "P0", fitScore: 96, name: "Idle Lava King", platform: "CrazyGames", rating: "★ 9.4", votes: 161, engine: "HTML5", fit: "横竖屏双适配", track: "+1增量/点击", benchmark: "对标全站最快赛道：障碍赛+1速度 (日均 35.0万/天)", reason: "9.4 分本批最高口碑，Clicker + Incremental + Idle 数值爽感极强；纯 HTML5 横竖屏全适配，4–8 周内极易被 Playgama/Mediacube 搬走。" },
-      { priority: "P0", fitScore: 93, name: "Slicely Done!", platform: "CrazyGames", rating: "★ 8.6", votes: 347, engine: "HTML5", fit: "原生竖屏 Portrait", track: "物理切割/ASMR解压", benchmark: "对标 ASMR清洁大师 (607万, ×202倍) / 犯罪现场ASMR (29.7万/天)", reason: "原报告漏掉的宝藏！原生竖屏 HTML5 + 物理切割解压（Relaxing·Physics·Puzzle），347 票验证，零语言门槛，天然契合 Playables 竖屏单指与 Shorts 前 3 秒钩子。" },
-      { priority: "P1", fitScore: 91, name: "Deadly Drive", platform: "CrazyGames", rating: "★ 9.2", votes: 316, engine: "HTML5", fit: "横屏 Landscape", track: "物理汽车破坏", benchmark: "对标汽车碰撞沙盒 (727万) / TNT沙盒 (498万, ×166倍)", reason: "9.2 超高分 / 316 票，纯 HTML5 物理驾驶破坏题材；碰撞/飞车反馈在 Playables 与 Shorts 上极易起量。" },
-      { priority: "P1", fitScore: 90, name: "Junk To Jackpot: Car Dealer Sim", platform: "CrazyGames", rating: "★ 9.0", votes: 252, engine: "HTML5", fit: "横屏 Landscape", track: "修车/车商模拟", benchmark: "对标光亮车库-汽车ASMR (375万, 20.8万/天) / 重型建筑模拟 (346万)", reason: "原报告漏掉的高分模拟！9.0 分 / 252 票纯 HTML5，“废车翻新→交易暴富”自带强爽感与视觉反差，精准命中汽车模拟榜外真金赛道。" },
-      { priority: "P1", fitScore: 90, name: "Rollworks : Dice Clicker", platform: "CrazyGames", rating: "★ 8.7", votes: 130, engine: "HTML5", fit: "横竖屏双适配", track: "+1增量/骰子点击", benchmark: "对标 +1 增量点击赛道 (日均 11万~35万/天)", reason: "纯 HTML5 横竖屏双适配，Clicker + Incremental + Collect 叠加骰子随机爽感，差异化强、移植成本极低。" },
-      { priority: "P1", fitScore: 87, name: "Wall Puncher", platform: "CrazyGames", rating: "★ 8.8", votes: 111, engine: "HTML5", fit: "横屏 Landscape", track: "破坏×+1增量", benchmark: "直接对标我方《+1 肌肉，可碾碎墙壁》(本周 +105%, 人均 8.4m)", reason: "破坏沙盒 × +1 增量双赛道交集，玩法与我方已验证起量的《+1 肌肉碾墙》高度同源，团队复用经验最快。" },
-      { priority: "P2", fitScore: 84, name: "Doctor Clinic Emergency", platform: "CrazyGames", rating: "★ 8.4", votes: 244, engine: "HTML5", fit: "横屏 Landscape", track: "诊所/医疗模拟", benchmark: "对标 Foot Doctor (W49 #1, 87万) / Zoo Dentist (W50 #3, 63万)", reason: "医疗/诊所模拟连续两周杀入 Playables 周榜 TOP 3（足疗/牙医），纯 HTML5 244 票验证，适合作为快铺测试款。" },
-      { priority: "P2", fitScore: 82, name: "Happy Catch", platform: "CrazyGames", rating: "★ 8.8", votes: 90, engine: "HTML5", fit: "横竖屏双适配", track: "解压收集/放置", benchmark: "对标时尚贴纸 (227万) / 解压收集轻街机", reason: "8.8 分纯 HTML5 双屏全适配，猫咪+解压收集画风讨喜，适合补充轻度休闲梯队。" }
+    "featuredPicks": [
+      {
+        "priority": "P0",
+        "fitScore": 98,
+        "name": "obby but you shrink every stage",
+        "platform": "Roblox",
+        "rating": "3.98万在线",
+        "votes": "2797万访",
+        "engine": "Roblox原型(自研)",
+        "fit": "自研改编 · 竖/横屏",
+        "track": "Obby / 强视觉钩子",
+        "benchmark": "Playables 0 款缩小题材 · 实时在线从上周 1.9万翻倍暴涨至 3.98万！",
+        "reason": "实时在线 CCU 达 39,817（较上周 18,993 暴涨 +110%），累计访问 2797 万且 12-20 刚更新，Shorts 视觉反差极强。"
+      },
+      {
+        "priority": "P0",
+        "fitScore": 96,
+        "name": "Amulet Knight",
+        "platform": "CG",
+        "rating": "★ 8.8",
+        "votes": "112",
+        "engine": "HTML5",
+        "fit": "HTML5",
+        "track": "—",
+        "benchmark": "对标 89 款榜外真金（合计 1.65 亿）高起量赛道",
+        "reason": "CG 新热标的，HTML5 引擎，HTML5，尚未被搬运至 Playables。"
+      },
+      {
+        "priority": "P0",
+        "fitScore": 94,
+        "name": "Forge Fever",
+        "platform": "CG",
+        "rating": "★ 8.8",
+        "votes": "184",
+        "engine": "HTML5",
+        "fit": "HTML5",
+        "track": "—",
+        "benchmark": "对标 89 款榜外真金（合计 1.65 亿）高起量赛道",
+        "reason": "CG 新热标的，HTML5 引擎，HTML5，尚未被搬运至 Playables。"
+      },
+      {
+        "priority": "P0",
+        "fitScore": 92,
+        "name": "Outpost Z",
+        "platform": "CG",
+        "rating": "★ 9.3",
+        "votes": "234",
+        "engine": "HTML5",
+        "fit": "HTML5",
+        "track": "—",
+        "benchmark": "对标 89 款榜外真金（合计 1.65 亿）高起量赛道",
+        "reason": "CG 新热标的，HTML5 引擎，HTML5，尚未被搬运至 Playables。"
+      },
+      {
+        "priority": "P1",
+        "fitScore": 90,
+        "name": "Rubble Town",
+        "platform": "CG",
+        "rating": "★ 9.4",
+        "votes": "115",
+        "engine": "HTML5",
+        "fit": "HTML5",
+        "track": "—",
+        "benchmark": "对标 89 款榜外真金（合计 1.65 亿）高起量赛道",
+        "reason": "CG 新热标的，HTML5 引擎，HTML5，尚未被搬运至 Playables。"
+      },
+      {
+        "priority": "P1",
+        "fitScore": 88,
+        "name": "Auto Manufacturing Empire",
+        "platform": "CG",
+        "rating": "★ 9.1",
+        "votes": "159",
+        "engine": "HTML5",
+        "fit": "HTML5",
+        "track": "—",
+        "benchmark": "对标 89 款榜外真金（合计 1.65 亿）高起量赛道",
+        "reason": "CG 新热标的，HTML5 引擎，HTML5，尚未被搬运至 Playables。"
+      },
+      {
+        "priority": "P1",
+        "fitScore": 86,
+        "name": "Scrap Wild",
+        "platform": "CG",
+        "rating": "★ 8.8",
+        "votes": "113",
+        "engine": "—",
+        "fit": "HTML5",
+        "track": "—",
+        "benchmark": "对标 89 款榜外真金（合计 1.65 亿）高起量赛道",
+        "reason": "CG 新热标的，— 引擎，HTML5，尚未被搬运至 Playables。"
+      },
+      {
+        "priority": "P1",
+        "fitScore": 84,
+        "name": "Zorumbra",
+        "platform": "CG",
+        "rating": "★ 8.7",
+        "votes": "91",
+        "engine": "HTML5",
+        "fit": "HTML5",
+        "track": "—",
+        "benchmark": "对标 89 款榜外真金（合计 1.65 亿）高起量赛道",
+        "reason": "CG 新热标的，HTML5 引擎，HTML5，尚未被搬运至 Playables。"
+      },
+      {
+        "priority": "P2",
+        "fitScore": 82,
+        "name": "Block Car Lab",
+        "platform": "CG",
+        "rating": "★ 8.4",
+        "votes": "86",
+        "engine": "HTML5",
+        "fit": "HTML5",
+        "track": "—",
+        "benchmark": "对标 89 款榜外真金（合计 1.65 亿）高起量赛道",
+        "reason": "CG 新热标的，HTML5 引擎，HTML5，尚未被搬运至 Playables。"
+      },
+      {
+        "priority": "P2",
+        "fitScore": 80,
+        "name": "Loot & Bolt",
+        "platform": "CG",
+        "rating": "★ 9.0",
+        "votes": "130",
+        "engine": "HTML5",
+        "fit": "HTML5",
+        "track": "—",
+        "benchmark": "对标 89 款榜外真金（合计 1.65 亿）高起量赛道",
+        "reason": "CG 新热标的，HTML5 引擎，HTML5，尚未被搬运至 Playables。"
+      }
     ]
   }
 };
