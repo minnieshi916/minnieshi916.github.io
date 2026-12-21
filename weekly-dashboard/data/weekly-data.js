@@ -886,6 +886,54 @@ window.WEEKLY_REPORT_DATA = {
         "weeklyNew": 1,
         "latestShort": "—",
         "bestShortTitle": "新游 +1"
+      },
+      {
+        "name": "Store Rider",
+        "isUs": false,
+        "shorts": 0,
+        "shortsLabel": "—",
+        "views": 0,
+        "maxView": 0,
+        "liveGames": 13,
+        "weeklyNew": 3,
+        "latestShort": "🆕 TOP10新纳入",
+        "bestShortTitle": "频道待核 · 仅追踪新游"
+      },
+      {
+        "name": "WebVentures",
+        "isUs": false,
+        "shorts": 0,
+        "shortsLabel": "—",
+        "views": 0,
+        "maxView": 0,
+        "liveGames": 3,
+        "weeklyNew": 2,
+        "latestShort": "🆕 TOP10新纳入",
+        "bestShortTitle": "频道待核 · 仅追踪新游"
+      },
+      {
+        "name": "FRVR",
+        "isUs": false,
+        "shorts": 0,
+        "shortsLabel": "—",
+        "views": 0,
+        "maxView": 0,
+        "liveGames": 7,
+        "weeklyNew": 4,
+        "latestShort": "🆕 TOP10新纳入",
+        "bestShortTitle": "频道待核 · 仅追踪新游"
+      },
+      {
+        "name": "CrazyGames",
+        "isUs": false,
+        "shorts": 0,
+        "shortsLabel": "—",
+        "views": 0,
+        "maxView": 0,
+        "liveGames": 2,
+        "weeklyNew": 1,
+        "latestShort": "🆕 TOP10新纳入",
+        "bestShortTitle": "频道待核 · 仅追踪新游"
       }
     ],
     "newWatchlistPool": [
