@@ -17,7 +17,7 @@
           <div class="brand-logo">P</div>
           <div>
             <div class="brand-title">Playables 周报看板</div>
-            <div class="brand-sub">五合一汇总 · 全量明细无省略</div>
+            <div class="brand-sub">周报汇总 · 站内起量与选品雷达</div>
           </div>
         </div>
         <div class="week-select-wrap">
@@ -26,69 +26,70 @@
         </div>
       </div>
 
-      <div class="nav-section-label">分析视图</div>
+      <div class="nav-section-label">我方与周报</div>
       <ul class="nav-list" id="navList">
         <li>
           <button class="nav-btn active" data-view="overview">
             <span class="nav-icon">📋</span>
-            <span>周报总览</span>
+            <span>本周总览</span>
             <span class="nav-badge">汇总</span>
-          </button>
-        </li>
-        <li>
-          <button class="nav-btn" data-view="growthlab">
-            <span class="nav-icon">🚀</span>
-            <span>全站起量对比</span>
-            <span class="nav-badge">1349款</span>
-          </button>
-        </li>
-        <li>
-          <button class="nav-btn" data-view="hotref">
-            <span class="nav-icon">🔥</span>
-            <span>站内热门参考</span>
-            <span class="nav-badge">962款实证</span>
-          </button>
-        </li>
-        <li>
-          <button class="nav-btn" data-view="newgames">
-            <span class="nav-icon">🆕</span>
-            <span>新游追踪看板</span>
-            <span class="nav-badge">77款</span>
           </button>
         </li>
         <li>
           <button class="nav-btn" data-view="portfolio">
             <span class="nav-icon">🎮</span>
-            <span>我方业务周报</span>
-            <span class="nav-badge">18款</span>
-          </button>
-        </li>
-        <li>
-          <button class="nav-btn" data-view="competitors">
-            <span class="nav-icon">📊</span>
-            <span>竞品与大盘</span>
-            <span class="nav-badge">77+37</span>
-          </button>
-        </li>
-        <li>
-          <button class="nav-btn" data-view="top10">
-            <span class="nav-icon">📈</span>
-            <span>TOP10 后效</span>
-            <span class="nav-badge">50+64</span>
+            <span>我方游戏数据</span>
+            <span class="nav-badge" id="navBadgePortfolio">—</span>
           </button>
         </li>
         <li>
           <button class="nav-btn" data-view="listing">
             <span class="nav-icon">🏷️</span>
-            <span>上架管线</span>
-            <span class="nav-badge">22款/0驳回</span>
+            <span>上架审核进度</span>
+            <span class="nav-badge" id="navBadgeListing">—</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="nav-section-label" style="margin-top:8px;">站内找规律</div>
+      <ul class="nav-list">
+        <li>
+          <button class="nav-btn" data-view="hotref">
+            <span class="nav-icon">🔥</span>
+            <span>官方热门与起量规律</span>
+            <span class="nav-badge">12席+962款</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="growthlab">
+            <span class="nav-icon">🚀</span>
+            <span>起量走势与榜外真金</span>
+            <span class="nav-badge" id="navBadgeGrowth">1349款</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="newgames">
+            <span class="nav-icon">🆕</span>
+            <span>本周上线新游</span>
+            <span class="nav-badge" id="navBadgeNewGames">—</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="nav-section-label" style="margin-top:8px;">竞品与移植</div>
+      <ul class="nav-list">
+        <li>
+          <button class="nav-btn" data-view="competitors">
+            <span class="nav-icon">📊</span>
+            <span>竞品发行账号</span>
+            <span class="nav-badge" id="navBadgeCompetitors">—</span>
           </button>
         </li>
         <li>
           <button class="nav-btn" data-view="sourcing">
             <span class="nav-icon">🎯</span>
-            <span>新热游选品</span>
-            <span class="nav-badge">26款全表</span>
+            <span>外站可移植推荐</span>
+            <span class="nav-badge" id="navBadgeSourcing">—</span>
           </button>
         </li>
       </ul>
@@ -294,6 +295,74 @@
             </div>
 
             <div class="table-wrap table-scroll-tall" id="glDiscoveryTableWrap"></div>
+          </div>
+
+          <!-- Merged TOP10 Post-Launch & Hidden Gems Section -->
+          <div id="mergedTop10Anchor" style="margin-top:22px;padding-top:16px;border-top:2px dashed var(--border);">
+            <div class="callout-banner">
+              <div style="font-size:20px;">💎</div>
+              <div>
+                <strong>榜外真金 &amp; 历史 TOP10 后效复盘：</strong>近 6 周超过 50 万游玩的爆款中，首周 TOP10 仅覆盖不到四成，其余大量<strong>「榜外真金」</strong>都是从 3–5 万小池起飞（如《ASMR清洁大师》×139 倍）。结合上方曲线对比，可第一时间挖出站内闷声起量的隐藏爆款。
+              </div>
+            </div>
+
+            <div class="kpi-grid" id="top10KpiGrid"></div>
+
+            <div class="grid-60-40">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">🚀 长窗口日均增量 TOP 对比 (万/天)</div>
+                    <div class="card-sub">历史多期长窗口追踪 · 含我方产品对比</div>
+                  </div>
+                </div>
+                <div class="chart-box">
+                  <canvas id="chartTop10Speed"></canvas>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">🧭 爆款发现盲区：周榜 vs 榜外真金</div>
+                    <div class="card-sub">高播放新游来源结构分布</div>
+                  </div>
+                </div>
+                <div class="chart-box">
+                  <canvas id="chartBlindspot"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">📋 后效追踪与榜外真金全量明细 <span class="count-badge" id="top10RowCount"></span></div>
+                  <div class="card-sub">长窗口全榜 + 榜外真金全榜 + 分周历史明细 + 本期基线</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  <button class="btn btn-sm" id="exportTop10Csv">⬇️ 导出当前表 CSV</button>
+                  <div class="filter-pills" id="top10TabPills">
+                    <button class="pill-btn active" data-subtab="long">长窗口全榜</button>
+                    <button class="pill-btn" data-subtab="gems">💎 榜外真金全榜</button>
+                    <button class="pill-btn" data-subtab="history">分周历史明细</button>
+                    <button class="pill-btn" data-subtab="baseline">本期基线</button>
+                  </div>
+                </div>
+              </div>
+              <div class="table-controls">
+                <input type="text" class="search-input" id="top10Search" placeholder="搜索游戏名、发行商或类型..." />
+                <div class="filter-pills" id="top10WeekPicker" style="display:none;"></div>
+              </div>
+              <div class="table-wrap table-scroll-tall" id="top10TableContainer"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">📝 后效与榜外真金关键观察</div>
+              </div>
+              <div class="insight-list" id="top10Observations"></div>
+            </div>
           </div>
         </section>
 
@@ -690,73 +759,7 @@
           </div>
         </section>
 
-        <!-- VIEW 4: TOP10 Post-Launch & Hidden Gems (50 long + 44 gems + 60 weekly history + 10 baseline) -->
-        <section class="view-section" id="view-top10">
-          <div class="callout-banner">
-            <div style="font-size:20px;">💡</div>
-            <div>
-              <strong>核心洞察：</strong>近 6 周超过 50 万游玩的 72 款新游中，周 TOP10 仅覆盖 <strong>39% (28款)</strong>，其余 <strong>44 款「榜外真金」合计 6,636 万播放</strong>（模拟占 22 款，Mediacube 占 14 款）。真正的大爆款往往从榜尾 3–4 万起步（ASMR清洁大师 ×139 倍）。
-            </div>
-          </div>
-
-          <div class="kpi-grid" id="top10KpiGrid"></div>
-
-          <div class="grid-60-40">
-            <div class="card">
-              <div class="card-header">
-                <div>
-                  <div class="card-title">🚀 长窗口日均增量 TOP 对比 (万/天)</div>
-                  <div class="card-sub">11-01 ~ 11-29 共 5 期长窗口追踪 · 含我方披萨角对比</div>
-                </div>
-              </div>
-              <div class="chart-box">
-                <canvas id="chartTop10Speed"></canvas>
-              </div>
-            </div>
-
-            <div class="card">
-              <div class="card-header">
-                <div>
-                  <div class="card-title">🧭 爆款发现盲区：周榜 vs 榜外真金</div>
-                  <div class="card-sub">过 50 万播放新游分布 (n=72)</div>
-                </div>
-              </div>
-              <div class="chart-box">
-                <canvas id="chartBlindspot"></canvas>
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <div class="card-title">📋 后效追踪全量明细 <span class="count-badge" id="top10RowCount"></span></div>
-                <div class="card-sub">全部 50 款长窗口 + 64 款榜外真金 + 6 期历史周榜 (60款) + 本期基线 (10款)</div>
-              </div>
-              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                <button class="btn btn-sm" id="exportTop10Csv">⬇️ 导出当前表 CSV</button>
-                <div class="filter-pills" id="top10TabPills">
-                  <button class="pill-btn active" data-subtab="long">长窗口全榜 (50)</button>
-                  <button class="pill-btn" data-subtab="gems">榜外真金全榜 (64)</button>
-                  <button class="pill-btn" data-subtab="history">分周历史明细 (6期·60)</button>
-                  <button class="pill-btn" data-subtab="baseline">本期基线 12-14 (10)</button>
-                </div>
-              </div>
-            </div>
-            <div class="table-controls">
-              <input type="text" class="search-input" id="top10Search" placeholder="搜索游戏名、发行商或类型..." />
-              <div class="filter-pills" id="top10WeekPicker" style="display:none;"></div>
-            </div>
-            <div class="table-wrap table-scroll-tall" id="top10TableContainer"></div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">📝 关键观察总结</div>
-            </div>
-            <div class="insight-list" id="top10Observations"></div>
-          </div>
-        </section>
+        <!-- (VIEW 4 TOP10 Post-Launch & Hidden Gems merged into #view-growthlab) -->
 
         <!-- VIEW 5: Listing Pipeline (7 queue + 12 rejections + 21 game statuses + 29 net durations) -->
         <section class="view-section" id="view-listing">

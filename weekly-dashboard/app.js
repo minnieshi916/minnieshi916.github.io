@@ -118,15 +118,15 @@
     const inRev = (DATA.listing ? DATA.listing.inReviewCount : 0);
     const totG = (DATA.listing ? DATA.listing.totalGames : 0);
     const map = {
-      overview: `周报总览 · ${wk}`,
-      growthlab: "全站游戏起量对比 · 多游走势与新热游发现雷达",
-      hotref: "站内热门参考 · Playables 新游题材起量胜率与推荐调研",
-      newgames: `新游追踪看板 · YouTube Playables · ${gen}`,
-      portfolio: `我方业务周报 · ${liveN} 款全量明细与增长复盘`,
-      competitors: `竞品与大盘 · ${newN} 款全站新游 / ${poolN} 款池内新游 / ${shortsN} 家最佳 Shorts`,
-      top10: `每周 TOP10 后效 · 60 款长窗口 / ${gemsN} 款榜外真金 (${gemsPlays})`,
-      listing: `上架 (Listing) 管线 · ${inRev} 在审 / ${totG} 款轨迹`,
-      sourcing: `平台新热游选品 (CG+Poki+Roblox) · 优先标的与全表`
+      overview: `本周总览 · ${wk}`,
+      growthlab: `起量走势与榜外真金 · 全站起量曲线 / ${gemsN} 款榜外真金 (${gemsPlays})`,
+      hotref: "官方热门与起量规律 · 首页 12 席追踪 + 962 款新游实证",
+      newgames: `本周上线新游 · YouTube Playables · ${gen}`,
+      portfolio: `我方游戏数据 · ${liveN} 款在架全量明细与增长复盘`,
+      competitors: `竞品发行账号 · ${newN} 款全站新游 / ${poolN} 款池内新游 / ${shortsN} 条最佳 Shorts`,
+      top10: `起量走势与榜外真金 · ${gemsN} 款榜外真金 (${gemsPlays})`,
+      listing: `上架审核进度 · ${inRev} 在审 / ${totG} 款轨迹`,
+      sourcing: `外站可移植推荐 (CG + Poki + Roblox) · 优先标的与全表`
     };
     return map[viewId] || "周报看板";
   }
@@ -189,13 +189,22 @@
   }
 
   function switchView(viewId) {
+    const scrollToTop10 = viewId === "top10";
+    const targetId = scrollToTop10 ? "growthlab" : viewId;
     document.querySelectorAll(".view-section").forEach((sec) => {
-      sec.classList.toggle("active", sec.id === "view-" + viewId);
+      sec.classList.toggle("active", sec.id === "view-" + targetId);
     });
     document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.view === viewId);
+      btn.classList.toggle("active", btn.dataset.view === targetId);
     });
-    document.getElementById("viewTitle").textContent = getViewTitle(viewId);
+    document.getElementById("viewTitle").textContent = getViewTitle(targetId);
+    if (scrollToTop10) {
+      const anchor = document.getElementById("mergedTop10Anchor");
+      if (anchor) {
+        setTimeout(() => anchor.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+        return;
+      }
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -211,6 +220,26 @@
     document.getElementById("dataNotesText").textContent = `${DATA.meta.period} · ${DATA.meta.dataNotes}`;
     const link = document.getElementById("sourceUrlLink");
     if (DATA.meta.sourceUrl) link.href = DATA.meta.sourceUrl;
+
+    // Dynamically refresh sidebar badges so counts never go stale
+    const setBadge = (id, txt) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    };
+    const liveN = (DATA.portfolio && DATA.portfolio.games ? DATA.portfolio.games.length : 0);
+    const inRev = (DATA.listing ? DATA.listing.inReviewCount : 0);
+    const totG = (DATA.listing ? DATA.listing.totalGames : 0);
+    const newN = (FULL.landing && FULL.landing.weeklyNew81 ? FULL.landing.weeklyNew81.length : 0);
+    const poolN = (FULL.competitor && FULL.competitor.poolGames38 ? FULL.competitor.poolGames38.length : 0);
+    const pubsN = (FULL.competitor && FULL.competitor.activePubs15 ? FULL.competitor.activePubs15.length : 0);
+    const gemsN = (FULL.top10 && FULL.top10.hiddenGems44 ? FULL.top10.hiddenGems44.length : 0);
+    const candN = (FULL.sourcing && FULL.sourcing.candidates26 ? FULL.sourcing.candidates26.length : 0);
+    setBadge("navBadgePortfolio", `${liveN}款`);
+    setBadge("navBadgeListing", `${totG}款/${inRev}在审`);
+    setBadge("navBadgeGrowth", `${gemsN}真金`);
+    setBadge("navBadgeNewGames", `${newN}款`);
+    setBadge("navBadgeCompetitors", `${pubsN}家/${poolN}新`);
+    setBadge("navBadgeSourcing", `${candN}款`);
   }
 
   function loadArchiveScript(fileUrl) {
