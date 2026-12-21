@@ -549,27 +549,29 @@
             <div class="top10-card-grid" id="newGamesTop10Cards"></div>
           </div>
 
-          <div class="grid-60-40">
-            <div class="card">
-              <div class="card-header">
-                <div>
-                  <div class="card-title" id="newGamesCrossTitle">🌐 本周新游 TOP 10 · 跨平台同款与流量 (核实版)</div>
-                  <div class="card-sub" id="newGamesCrossSub">统计计算中...</div>
-                </div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title" id="newGamesCrossTitle">🌐 本周新游 TOP 10 · 跨平台同款与流量 (核实版)</div>
+                <div class="card-sub" id="newGamesCrossSub">统计计算中...</div>
               </div>
-              <div class="table-wrap table-scroll-tall" id="newGamesCrossWrap"></div>
+              <span class="tag tag-green" id="newGamesCrossBadge">跨平台核实</span>
             </div>
+            <div class="table-wrap" id="newGamesCrossWrap"></div>
+          </div>
 
-            <div class="card">
-              <div class="card-header">
-                <div>
-                  <div class="card-title" id="newGamesGenreTitle">🍩 本周新游类型分布</div>
-                  <div class="card-sub" id="newGamesGenreSub">统计计算中...</div>
-                </div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title" id="newGamesGenreTitle">🍩 本周新游类型分布</div>
+                <div class="card-sub" id="newGamesGenreSub">统计计算中...</div>
               </div>
-              <div class="chart-box-tall">
+            </div>
+            <div class="grid-2" style="align-items:center;margin-bottom:0;">
+              <div class="chart-box" style="height:260px;">
                 <canvas id="chartNewGamesGenre"></canvas>
               </div>
+              <div id="newGamesGenreBars" style="display:flex;flex-direction:column;gap:10px;padding:4px 8px;"></div>
             </div>
           </div>
 

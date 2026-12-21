@@ -788,28 +788,64 @@
     const cPct = cross10.length ? Math.round((cExist / cross10.length) * 100) : 0;
     const crossSubEl = document.getElementById("newGamesCrossSub");
     if (crossSubEl) {
-      crossSubEl.textContent = `✓有跨平台同款 ${cSame} 款 · ★自研自发 ${cFirst} 款 · ✗未见同款 ${cNone} 款 · ?疑似待核 ${cUnv} 款（已确认存在他平台 ${cExist} 款，占 ${cPct}%）`;
+      crossSubEl.textContent = `✓有跨平台同款 ${cSame} 款 · ★自研自发 ${cFirst} 款 · ✗未见同款 ${cNone} 款 · ?疑似待核 ${cUnv} 款`;
+    }
+    const crossBadgeEl = document.getElementById("newGamesCrossBadge");
+    if (crossBadgeEl) {
+      crossBadgeEl.textContent = `已确认他平台 ${cExist}/${cross10.length} (${cPct}%)`;
     }
     document.getElementById("newGamesCrossWrap").innerHTML = `
-      <table>
-        <thead><tr><th>#</th><th>游戏 / 发行商</th><th>类型</th><th class="num">Playables游玩</th><th>其他平台同款</th><th>他平台上线与检索说明</th><th>流量/热度</th></tr></thead>
+      <table style="width:100%;table-layout:auto;">
+        <thead>
+          <tr>
+            <th style="width:36px;">#</th>
+            <th style="min-width:200px;">游戏 / 发行商</th>
+            <th style="width:68px;">类型</th>
+            <th class="num" style="width:92px;white-space:nowrap;">Playables游玩</th>
+            <th style="min-width:150px;">其他平台同款</th>
+            <th style="min-width:260px;">他平台上线与检索说明</th>
+            <th style="min-width:170px;">他平台流量 / 热度</th>
+          </tr>
+        </thead>
         <tbody>
           ${cross10
             .map(
-              (g) => `
+              (g, idx) => `
             <tr>
-              <td>${escHtml(g.rank)}</td>
+              <td><strong style="color:${idx < 3 ? "var(--primary)" : "var(--text-muted)"};">${escHtml(g.rank)}</strong></td>
               <td><div class="game-cell-flex">${renderThumbHtml(getGameImg(g.game), g.game)}<div><div class="game-name">${escHtml(g.game)}</div><div class="game-en">${escHtml(g.publisher)}</div></div></div></td>
-              <td><span class="tag tag-slate">${escHtml(g.genre)}</span></td>
-              <td class="num">${escHtml(g.plays)}</td>
-              <td><span class="tag ${g.matchStatus.includes("✓") ? "tag-green" : g.matchStatus.includes("★") ? "tag-violet" : "tag-slate"}">${escHtml(g.matchStatus)}</span></td>
-              <td style="font-size:12px;max-width:300px;">${escHtml(g.otherLaunch).replace(/\n/g, "<br/>")}</td>
-              <td style="font-size:12px;">${escHtml(g.otherTraffic)}</td>
+              <td style="white-space:nowrap;"><span class="tag tag-slate">${escHtml(g.genre)}</span></td>
+              <td class="num" style="white-space:nowrap;"><strong>${escHtml(g.plays)}</strong></td>
+              <td style="white-space:nowrap;"><span class="tag ${g.matchStatus.includes("✓") ? "tag-green" : g.matchStatus.includes("★") ? "tag-violet" : "tag-slate"}">${escHtml(g.matchStatus)}</span></td>
+              <td style="font-size:12.5px;line-height:1.55;color:var(--text-secondary);">${escHtml(g.otherLaunch).replace(/\n/g, "<br/>")}</td>
+              <td style="font-size:12.5px;line-height:1.5;color:var(--text);font-weight:500;">${escHtml(g.otherTraffic)}</td>
             </tr>`
             )
             .join("")}
         </tbody>
       </table>`;
+
+    // Render balanced Genre horizontal bars beside the donut chart
+    const genreBarsEl = document.getElementById("newGamesGenreBars");
+    if (genreBarsEl && DATA.marketAndCompetitors.weeklyGenreDistribution) {
+      const gColors = ["#2563eb", "#7c3aed", "#059669", "#d97706", "#0ea5e9", "#ec4899", "#64748b", "#94a3b8", "#3b82f6"];
+      const dist = DATA.marketAndCompetitors.weeklyGenreDistribution;
+      const maxPct = Math.max(...dist.map((x) => x.pct || 0), 1);
+      genreBarsEl.innerHTML = dist
+        .map((x, i) => {
+          const w = Math.max(4, Math.round(((x.pct || 0) / maxPct) * 100));
+          const col = gColors[i % gColors.length];
+          return `
+          <div style="display:flex;align-items:center;gap:10px;font-size:12.5px;">
+            <span style="width:92px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:var(--text);">${escHtml(x.genre)}</span>
+            <div style="flex:1;height:10px;background:#f1f5f9;border-radius:999px;overflow:hidden;">
+              <div style="width:${w}%;height:100%;background:${col};border-radius:999px;"></div>
+            </div>
+            <span style="width:76px;text-align:right;font-variant-numeric:tabular-nums;color:var(--text-secondary);white-space:nowrap;"><strong>${x.count}款</strong> (${x.pct}%)</span>
+          </div>`;
+        })
+        .join("");
+    }
 
     // Genre Doughnut Chart
     if (typeof Chart !== "undefined") {
