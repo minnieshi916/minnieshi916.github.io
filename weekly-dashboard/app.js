@@ -795,16 +795,14 @@
       crossBadgeEl.textContent = `已确认他平台 ${cExist}/${cross10.length} (${cPct}%)`;
     }
     document.getElementById("newGamesCrossWrap").innerHTML = `
-      <table style="width:100%;table-layout:auto;">
+      <table style="width:100%;table-layout:fixed;">
         <thead>
           <tr>
             <th style="width:36px;">#</th>
-            <th style="min-width:200px;">游戏 / 发行商</th>
-            <th style="width:68px;">类型</th>
-            <th class="num" style="width:92px;white-space:nowrap;">Playables游玩</th>
-            <th style="min-width:150px;">其他平台同款</th>
-            <th style="min-width:260px;">他平台上线与检索说明</th>
-            <th style="min-width:170px;">他平台流量 / 热度</th>
+            <th style="width:24%;">游戏 / 发行商</th>
+            <th class="num" style="width:82px;white-space:nowrap;">Playables</th>
+            <th style="width:44%;">他平台同款与检索说明</th>
+            <th style="width:22%;">他平台流量 / 热度</th>
           </tr>
         </thead>
         <tbody>
@@ -813,12 +811,26 @@
               (g, idx) => `
             <tr>
               <td><strong style="color:${idx < 3 ? "var(--primary)" : "var(--text-muted)"};">${escHtml(g.rank)}</strong></td>
-              <td><div class="game-cell-flex">${renderThumbHtml(getGameImg(g.game), g.game)}<div><div class="game-name">${escHtml(g.game)}</div><div class="game-en">${escHtml(g.publisher)}</div></div></div></td>
-              <td style="white-space:nowrap;"><span class="tag tag-slate">${escHtml(g.genre)}</span></td>
+              <td>
+                <div class="game-cell-flex">
+                  ${renderThumbHtml(getGameImg(g.game), g.game)}
+                  <div style="min-width:0;">
+                    <div class="game-name" style="word-break:break-word;">${escHtml(g.game)}</div>
+                    <div class="game-en" style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:2px;">
+                      <span>${escHtml(g.publisher)}</span>
+                      <span class="tag tag-slate" style="padding:0 5px;font-size:10.5px;">${escHtml(g.genre)}</span>
+                    </div>
+                  </div>
+                </div>
+              </td>
               <td class="num" style="white-space:nowrap;"><strong>${escHtml(g.plays)}</strong></td>
-              <td style="white-space:nowrap;"><span class="tag ${g.matchStatus.includes("✓") ? "tag-green" : g.matchStatus.includes("★") ? "tag-violet" : "tag-slate"}">${escHtml(g.matchStatus)}</span></td>
-              <td style="font-size:12.5px;line-height:1.55;color:var(--text-secondary);">${escHtml(g.otherLaunch).replace(/\n/g, "<br/>")}</td>
-              <td style="font-size:12.5px;line-height:1.5;color:var(--text);font-weight:500;">${escHtml(g.otherTraffic)}</td>
+              <td style="vertical-align:top;">
+                <div style="margin-bottom:5px;">
+                  <span class="tag ${g.matchStatus.includes("✓") ? "tag-green" : g.matchStatus.includes("★") ? "tag-violet" : "tag-slate"}" style="white-space:normal;line-height:1.35;">${escHtml(g.matchStatus)}</span>
+                </div>
+                <div style="font-size:12px;line-height:1.55;color:var(--text-secondary);word-break:break-word;">${escHtml(g.otherLaunch).replace(/\n/g, "<br/>")}</div>
+              </td>
+              <td style="font-size:12px;line-height:1.55;color:var(--text);font-weight:500;vertical-align:top;word-break:break-word;">${escHtml(g.otherTraffic)}</td>
             </tr>`
             )
             .join("")}
