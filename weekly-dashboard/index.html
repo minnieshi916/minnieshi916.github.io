@@ -26,73 +26,81 @@
         </div>
       </div>
 
-      <div class="nav-section-label">我方与周报</div>
-      <ul class="nav-list" id="navList">
-        <li>
-          <button class="nav-btn active" data-view="overview">
-            <span class="nav-icon">📋</span>
-            <span>本周总览</span>
-            <span class="nav-badge">汇总</span>
-          </button>
-        </li>
-        <li>
-          <button class="nav-btn" data-view="portfolio">
-            <span class="nav-icon">🎮</span>
-            <span>我方游戏数据</span>
-            <span class="nav-badge" id="navBadgePortfolio">—</span>
-          </button>
-        </li>
-        <li>
-          <button class="nav-btn" data-view="listing">
-            <span class="nav-icon">🏷️</span>
-            <span>上架审核进度</span>
-            <span class="nav-badge" id="navBadgeListing">—</span>
-          </button>
-        </li>
-      </ul>
+      <div class="sidebar-nav-scroll">
+        <div class="nav-group">
+          <div class="nav-section-label">我方与周报</div>
+          <ul class="nav-list" id="navList">
+            <li>
+              <button class="nav-btn active" data-view="overview">
+                <span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+                <span class="nav-label">本周总览</span>
+                <span class="nav-badge">汇总</span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-btn" data-view="portfolio">
+                <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M6 11h4m-2-2v4m7-1h.01M18 10h.01"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg></span>
+                <span class="nav-label">我方游戏数据</span>
+                <span class="nav-badge" id="navBadgePortfolio">—</span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-btn" data-view="listing">
+                <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+                <span class="nav-label">上架审核进度</span>
+                <span class="nav-badge" id="navBadgeListing">—</span>
+              </button>
+            </li>
+          </ul>
+        </div>
 
-      <div class="nav-section-label" style="margin-top:8px;">站内找规律</div>
-      <ul class="nav-list">
-        <li>
-          <button class="nav-btn" data-view="hotref">
-            <span class="nav-icon">🔥</span>
-            <span>官方热门与起量规律</span>
-            <span class="nav-badge">12席+962款</span>
-          </button>
-        </li>
-        <li>
-          <button class="nav-btn" data-view="growthlab">
-            <span class="nav-icon">🚀</span>
-            <span>起量走势与榜外真金</span>
-            <span class="nav-badge" id="navBadgeGrowth">1349款</span>
-          </button>
-        </li>
-        <li>
-          <button class="nav-btn" data-view="newgames">
-            <span class="nav-icon">🆕</span>
-            <span>本周上线新游</span>
-            <span class="nav-badge" id="navBadgeNewGames">—</span>
-          </button>
-        </li>
-      </ul>
+        <div class="nav-group">
+          <div class="nav-section-label">站内找规律</div>
+          <ul class="nav-list">
+            <li>
+              <button class="nav-btn" data-view="hotref">
+                <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 2c.5 4-2.5 6-2.5 10a4.5 4.5 0 0 0 9 0c0-3-1.5-5.5-3.5-7.5-.5 2-1.5 3-3 3.5C12.5 6 12.5 4 12 2z"/><path d="M8.5 14.5a3.5 3.5 0 0 0 7 0"/></svg></span>
+                <span class="nav-label">官方热门与起量规律</span>
+                <span class="nav-badge">12席</span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-btn" data-view="growthlab">
+                <span class="nav-icon"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
+                <span class="nav-label">起量走势与榜外真金</span>
+                <span class="nav-badge" id="navBadgeGrowth">89真金</span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-btn" data-view="newgames">
+                <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 4.5L19 8.2l-3.5 3.4.8 4.8L12 14.1l-4.3 2.3.8-4.8L5 8.2l4.8-.7L12 3z"/></svg></span>
+                <span class="nav-label">本周上线新游</span>
+                <span class="nav-badge" id="navBadgeNewGames">—</span>
+              </button>
+            </li>
+          </ul>
+        </div>
 
-      <div class="nav-section-label" style="margin-top:8px;">竞品与移植</div>
-      <ul class="nav-list">
-        <li>
-          <button class="nav-btn" data-view="competitors">
-            <span class="nav-icon">📊</span>
-            <span>竞品发行账号</span>
-            <span class="nav-badge" id="navBadgeCompetitors">—</span>
-          </button>
-        </li>
-        <li>
-          <button class="nav-btn" data-view="sourcing">
-            <span class="nav-icon">🎯</span>
-            <span>外站可移植推荐</span>
-            <span class="nav-badge" id="navBadgeSourcing">—</span>
-          </button>
-        </li>
-      </ul>
+        <div class="nav-group">
+          <div class="nav-section-label">竞品与移植</div>
+          <ul class="nav-list">
+            <li>
+              <button class="nav-btn" data-view="competitors">
+                <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                <span class="nav-label">竞品发行账号</span>
+                <span class="nav-badge" id="navBadgeCompetitors">—</span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-btn" data-view="sourcing">
+                <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
+                <span class="nav-label">外站可移植推荐</span>
+                <span class="nav-badge" id="navBadgeSourcing">—</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
 
       <div class="sidebar-footer">
         <div>已整合 6 页全量数据 · 自动归档</div>

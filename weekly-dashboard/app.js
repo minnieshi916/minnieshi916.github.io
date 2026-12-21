@@ -235,10 +235,10 @@
     const gemsN = (FULL.top10 && FULL.top10.hiddenGems44 ? FULL.top10.hiddenGems44.length : 0);
     const candN = (FULL.sourcing && FULL.sourcing.candidates26 ? FULL.sourcing.candidates26.length : 0);
     setBadge("navBadgePortfolio", `${liveN}款`);
-    setBadge("navBadgeListing", `${totG}款/${inRev}在审`);
+    setBadge("navBadgeListing", `${inRev}在审`);
     setBadge("navBadgeGrowth", `${gemsN}真金`);
     setBadge("navBadgeNewGames", `${newN}款`);
-    setBadge("navBadgeCompetitors", `${pubsN}家/${poolN}新`);
+    setBadge("navBadgeCompetitors", `${pubsN}家`);
     setBadge("navBadgeSourcing", `${candN}款`);
   }
 
