@@ -654,7 +654,7 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <div class="card-title">📋 ① 全部 18 款在架游戏完整周报明细 (含数据条)</div>
+                <div class="card-title" id="portfolioTableTitle">📋 ① 全部在架游戏完整周报明细 (含数据条)</div>
                 <div class="card-sub">含上周新增、周增幅、占本周新增、环比 · 点击表头排序</div>
               </div>
               <button class="btn btn-sm" id="exportPortfolioCsv">⬇️ 导出 CSV</button>
@@ -662,8 +662,8 @@
             <div class="table-controls">
               <input type="text" class="search-input" id="portfolioSearch" placeholder="搜索游戏中文/英文名..." />
               <div class="filter-pills" id="portfolioFilters">
-                <button class="pill-btn active" data-filter="all">全部 (18)</button>
-                <button class="pill-btn" data-filter="new">本周新游 (3)</button>
+                <button class="pill-btn active" data-filter="all" id="portfolioAllPill">全部</button>
+                <button class="pill-btn" data-filter="new" id="portfolioNewPill">本周新游</button>
                 <button class="pill-btn" data-filter="crash">崩溃预警 (&gt;2.5%)</button>
                 <button class="pill-btn" data-filter="drop">环比下跌</button>
               </div>
