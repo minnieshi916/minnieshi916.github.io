@@ -336,7 +336,7 @@
                     <span class="gl-chip-dot" style="background:${col};"></span>
                     ${img ? `<img class="game-thumb" src="${esc(img)}" alt="${esc(g.n)}" loading="lazy" data-zoom-src="${esc(img)}" data-zoom-cap="${esc(g.n)}" />` : ""}
                     <div>
-                      <strong>${esc(g.n)}</strong> ${isFastest ? '<span class="tag tag-green">增速最高</span>' : ""}
+                      <strong><a class="play-link" href="https://www.youtube.com/playables/${esc(g.id)}" target="_blank" rel="noopener" title="在 YouTube Playables 打开试玩">${esc(g.n)}</a></strong> ${isFastest ? '<span class="tag tag-green">增速最高</span>' : ""}
                     </div>
                   </div>
                 </td>
@@ -425,7 +425,7 @@
                   <div class="game-cell-flex">
                     ${img ? `<img class="game-thumb" src="${esc(img)}" alt="${esc(g.n)}" loading="lazy" data-zoom-src="${esc(img)}" data-zoom-cap="${esc(g.n)}" />` : ""}
                     <div>
-                      <strong>${esc(g.n)}</strong>
+                      <strong><a class="play-link" href="https://www.youtube.com/playables/${esc(g.id)}" target="_blank" rel="noopener" title="在 YouTube Playables 打开试玩">${esc(g.n)}</a></strong>
                       ${g.b ? '<span class="tag tag-violet" style="margin-left:4px;">新</span>' : ""}
                       ${isUs ? '<span class="tag tag-blue" style="margin-left:4px;">我方</span>' : ""}
                     </div>

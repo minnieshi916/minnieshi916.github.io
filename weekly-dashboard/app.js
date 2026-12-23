@@ -5,6 +5,46 @@
   let DATA = loadData();
   let FULL = window.FULL_DETAILS || {};
   const IMG_MAP = window.GAME_IMAGES || { games: {}, shorts: {} };
+  const GAME_LINKS = window.GAME_LINKS || {};
+  const GAME_LINKS_CI = new Map();
+  Object.entries(GAME_LINKS).forEach(([k, v]) => {
+    if (k && v) {
+      GAME_LINKS_CI.set(k.trim().toLowerCase(), v);
+      GAME_LINKS_CI.set(k.trim().toLowerCase().replace(/[—–-]+/g, "-").replace(/\s+/g, ""), v);
+    }
+  });
+
+  function getPlayablesUrl(name, altName, explicitId) {
+    if (explicitId && String(explicitId).startsWith("Ugkx")) {
+      return `https://www.youtube.com/playables/${explicitId}`;
+    }
+    const tryNames = [];
+    if (name) {
+      const s = String(name).trim();
+      tryNames.push(s);
+      // Strip trailing " (English Title)" or "（...）"
+      const stripped = s.replace(/\s*\([^)]*\)\s*$/, "").trim();
+      if (stripped && stripped !== s) tryNames.push(stripped);
+      const paren = s.match(/\(([^)]+)\)\s*$/);
+      if (paren && paren[1]) tryNames.push(paren[1].trim());
+    }
+    if (altName) tryNames.push(String(altName).trim());
+    for (const cand of tryNames) {
+      if (GAME_LINKS[cand]) return `https://www.youtube.com/playables/${GAME_LINKS[cand]}`;
+      const low = cand.toLowerCase();
+      if (GAME_LINKS_CI.has(low)) return `https://www.youtube.com/playables/${GAME_LINKS_CI.get(low)}`;
+      const norm = low.replace(/[—–-]+/g, "-").replace(/\s+/g, "");
+      if (GAME_LINKS_CI.has(norm)) return `https://www.youtube.com/playables/${GAME_LINKS_CI.get(norm)}`;
+    }
+    return "";
+  }
+
+  function renderPlayLink(label, altName, explicitId) {
+    const url = getPlayablesUrl(label, altName, explicitId);
+    const safeLabel = escHtml(label);
+    if (!url) return safeLabel;
+    return `<a class="play-link" href="${escHtml(url)}" target="_blank" rel="noopener" title="在 YouTube Playables 打开试玩">${safeLabel}</a>`;
+  }
   const ARCHIVE_INDEX = window.WEEKLY_ARCHIVE_INDEX || [];
   let currentWeekId = ARCHIVE_INDEX.length ? ARCHIVE_INDEX[0].id : "latest";
   let charts = {};
@@ -608,7 +648,7 @@
         return `
         <tr>
           <td><strong>#${idx + 1}</strong></td>
-          <td><div class="game-cell-flex">${renderThumbHtml(img, g.name)}<div><div class="game-name">${escHtml(g.name)}</div></div></div></td>
+          <td><div class="game-cell-flex">${renderThumbHtml(img, g.name)}<div><div class="game-name">${renderPlayLink(g.name, "", g.id)}</div></div></div></td>
           <td>${campTag}</td>
           <td style="font-size:12px;">${escHtml(g.pub)}</td>
           <td style="font-size:12px;color:var(--text-muted);">${escHtml(g.launch)}</td>
@@ -768,7 +808,7 @@
             <span class="plays-badge">${escHtml(g.plays)}</span>
           </div>
           <div class="top10-card-body">
-            <div class="top10-card-title">${escHtml(g.game)}</div>
+            <div class="top10-card-title">${renderPlayLink(g.game)}</div>
             <div class="top10-card-meta">
               <span class="tag tag-slate">${escHtml(g.genre)}</span>
               <span>${escHtml(g.publisher || "—")}</span>
@@ -815,7 +855,7 @@
                 <div class="game-cell-flex">
                   ${renderThumbHtml(getGameImg(g.game), g.game)}
                   <div style="min-width:0;">
-                    <div class="game-name" style="word-break:break-word;">${escHtml(g.game)}</div>
+                    <div class="game-name" style="word-break:break-word;">${renderPlayLink(g.game)}</div>
                     <div class="game-en" style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:2px;">
                       <span>${escHtml(g.publisher)}</span>
                       <span class="tag tag-slate" style="padding:0 5px;font-size:10.5px;">${escHtml(g.genre)}</span>
@@ -930,7 +970,7 @@
               return `
               <tr class="${isUs ? "highlight-us" : ""}">
                 <td>${escHtml(g.rank)}</td>
-                <td><div class="game-cell-flex">${renderThumbHtml(getGameImg(g.game), g.game)}<div><strong>${escHtml(g.game)}</strong> ${isUs ? '<span class="tag tag-blue">我方</span>' : ""}</div></div></td>
+                <td><div class="game-cell-flex">${renderThumbHtml(getGameImg(g.game), g.game)}<div><strong>${renderPlayLink(g.game)}</strong> ${isUs ? '<span class="tag tag-blue">我方</span>' : ""}</div></div></td>
                 <td><span class="tag tag-slate">${escHtml(g.genre)}</span></td>
                 ${renderDataBarCell(`<strong>${escHtml(g.plays)}</strong>`, parseWanNum(g.plays), maxPlays, "rgba(37,99,235,0.14)")}
                 <td>${escHtml(g.launch)}</td>
@@ -1115,7 +1155,7 @@
             <div class="game-cell-flex">
               ${renderThumbHtml(imgSrc, g.name)}
               <div>
-                <div class="game-name">${g.name}</div>
+                <div class="game-name">${renderPlayLink(g.name, g.en)}</div>
                 <div class="game-en">${g.en}</div>
               </div>
             </div>
@@ -1378,7 +1418,7 @@
                   return `
                   <tr class="${isUs ? "highlight-us" : ""}">
                     <td>${idx + 1}</td>
-                    <td><div class="game-cell-flex">${renderThumbHtml(gImg, g.game)}<div><strong>${escHtml(g.game)}</strong> ${isUs ? '<span class="tag tag-blue">我方</span>' : ""}</div></div></td>
+                    <td><div class="game-cell-flex">${renderThumbHtml(gImg, g.game)}<div><strong>${renderPlayLink(g.game)}</strong> ${isUs ? '<span class="tag tag-blue">我方</span>' : ""}</div></div></td>
                     <td><span class="tag tag-slate">${escHtml(genre)}</span></td>
                     <td class="num"><strong>${escHtml(plays)}</strong></td>
                     <td>${escHtml(g.publisher)}</td>
@@ -1409,7 +1449,7 @@
                   return `
                   <tr class="${isUs ? "highlight-us" : ""}">
                     <td>${escHtml(g.rank)}</td>
-                    <td><div class="game-cell-flex">${renderThumbHtml(gImg, g.game)}<div><strong>${escHtml(g.game)}</strong> ${isUs ? '<span class="tag tag-blue">我方</span>' : ""}</div></div></td>
+                    <td><div class="game-cell-flex">${renderThumbHtml(gImg, g.game)}<div><strong>${renderPlayLink(g.game)}</strong> ${isUs ? '<span class="tag tag-blue">我方</span>' : ""}</div></div></td>
                     <td><span class="tag tag-slate">${escHtml(g.genre)}</span></td>
                     <td class="num">${escHtml(g.plays)}</td>
                     <td>${escHtml(g.launch)}</td>
@@ -1435,7 +1475,7 @@
                   (g) => `
                 <tr>
                   <td>${escHtml(g.rank)}</td>
-                  <td><div class="game-cell-flex">${renderThumbHtml(getGameImg(g.game), g.game)}<div><div class="game-name">${escHtml(g.game)}</div><div class="game-en">${escHtml(g.publisher)}</div></div></div></td>
+                  <td><div class="game-cell-flex">${renderThumbHtml(getGameImg(g.game), g.game)}<div><div class="game-name">${renderPlayLink(g.game)}</div><div class="game-en">${escHtml(g.publisher)}</div></div></div></td>
                   <td><span class="tag tag-slate">${escHtml(g.genre)}</span></td>
                   <td class="num">${escHtml(g.plays)}</td>
                   <td><span class="tag ${g.matchStatus.includes("✓") ? "tag-green" : g.matchStatus.includes("★") ? "tag-violet" : "tag-slate"}">${escHtml(g.matchStatus)}</span></td>
@@ -1557,7 +1597,7 @@
                 <tr class="${isUs ? "highlight-us" : ""}">
                   <td>${idx + 1}</td>
                   <td>${escHtml(g.week)}</td>
-                  <td><div class="game-name">${escHtml(g.game)} ${isUs ? '<span class="tag tag-blue">我方</span>' : ""}</div><div class="game-en">${escHtml(g.publisher)}</div></td>
+                  <td><div class="game-name">${renderPlayLink(g.game)} ${isUs ? '<span class="tag tag-blue">我方</span>' : ""}</div><div class="game-en">${escHtml(g.publisher)}</div></td>
                   <td><span class="tag tag-slate">${escHtml(g.genre)}</span></td>
                   <td class="num">${escHtml(g.initial)}</td>
                   <td class="num">${escHtml(g.current)}</td>
@@ -1590,7 +1630,7 @@
                 return `
                 <tr class="${isUs ? "highlight-us" : ""}">
                   <td>${escHtml(g.rank)}</td>
-                  <td><strong>${escHtml(g.game)}</strong> ${isUs ? '<span class="tag tag-blue">我方</span>' : ""}</td>
+                  <td><strong>${renderPlayLink(g.game)}</strong> ${isUs ? '<span class="tag tag-blue">我方</span>' : ""}</td>
                   ${renderDataBarCell(`<strong>${escHtml(g.plays)}</strong>`, parseWanNum(g.plays), maxGemPlays, "rgba(245,158,11,0.20)")}
                   <td class="num"><span class="tag tag-amber">${escHtml(g.dailyAvg)}</span></td>
                   <td><span class="tag tag-slate">${escHtml(g.genre)}</span></td>
@@ -1621,7 +1661,7 @@
                 return `
                 <tr class="${isUs ? "highlight-us" : ""}">
                   <td>${escHtml(g.rank)}</td>
-                  <td><div class="game-name">${escHtml(g.game)} ${isUs ? '<span class="tag tag-blue">我方</span>' : ""}</div><div class="game-en">${escHtml(g.publisher)}</div></td>
+                  <td><div class="game-name">${renderPlayLink(g.game)} ${isUs ? '<span class="tag tag-blue">我方</span>' : ""}</div><div class="game-en">${escHtml(g.publisher)}</div></td>
                   <td><span class="tag tag-slate">${escHtml(g.genre)}</span></td>
                   <td class="num">${escHtml(g.initial)}</td>
                   <td class="num">${escHtml(g.current)}</td>
@@ -1650,7 +1690,7 @@
                 (g, i) => `
               <tr>
                 <td>#${i + 1}</td>
-                <td><div class="game-cell-flex">${renderThumbHtml(getGameImg(g.game), g.game)}<strong>${escHtml(g.game)}</strong></div></td>
+                <td><div class="game-cell-flex">${renderThumbHtml(getGameImg(g.game), g.game)}<strong>${renderPlayLink(g.game)}</strong></div></td>
                 <td>${escHtml(g.publisher)}</td>
                 <td><span class="tag tag-slate">${escHtml(g.genre)}</span></td>
                 <td class="num">${escHtml(g.current)}</td>
