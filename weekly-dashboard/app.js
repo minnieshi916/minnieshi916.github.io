@@ -1109,6 +1109,14 @@
   }
 
   function renderPortfolioTable() {
+    const allGames = DATA.portfolio.games || [];
+    const newCnt = allGames.filter((g) => g.isNew || g.wowPct === null).length;
+    const pTitle = document.getElementById("portfolioTableTitle");
+    if (pTitle) pTitle.textContent = `📋 ① 全部 ${allGames.length} 款在架游戏完整周报明细 (含数据条)`;
+    const pAll = document.getElementById("portfolioAllPill");
+    if (pAll) pAll.textContent = `全部 (${allGames.length})`;
+    const pNew = document.getElementById("portfolioNewPill");
+    if (pNew) pNew.textContent = `本周新游 (${newCnt})`;
     const tbody = document.getElementById("portfolioTableBody");
     const extraList = (FULL.weekly && FULL.weekly.gamesFull15) || [];
     const q = portfolioState.search.trim().toLowerCase();
