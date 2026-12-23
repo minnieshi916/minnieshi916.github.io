@@ -1715,9 +1715,11 @@
       const overCnt = (l.queue || []).filter((x) => x.waited >= l.slowLineDays).length;
       qBadge.textContent = `${overCnt} 款超慢线 · ${l.rejectedPendingCount} 款待整改驳回`;
     }
+    const firstCnt = (l.queue || []).filter((q) => String(q.version || "").includes("首版")).length;
+    const updCnt = (l.queue || []).length - firstCnt;
     document.getElementById("listingKpiGrid").innerHTML = [
       { label: "已上线游戏", val: `${l.liveCount} 款`, badge: `总追踪 ${l.totalGames} 款 / ${l.totalVersions} 版本`, type: "up" },
-      { label: "审核中版本", val: `${l.inReviewCount} 个`, badge: `${l.inReviewGames} 款游戏等待中 (4首版+4更新)`, type: "neutral" },
+      { label: "审核中版本", val: `${l.inReviewCount} 个`, badge: `${l.inReviewGames} 款游戏等待中 (${firstCnt}首版+${updCnt}更新)`, type: "neutral" },
       { label: "已驳回待重提", val: `${l.rejectedPendingCount} 款`, badge: "连续 12 天零驳回 · Coffee Bar 已重提", type: "up" },
       { label: "净审核中位时长", val: `首${l.medianFirstReview}天 / 更${l.medianUpdateReview}天`, badge: `慢线统一按 ${l.slowLineDays} 天排期`, type: "warn" }
     ]

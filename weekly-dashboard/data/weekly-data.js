@@ -6,7 +6,7 @@ window.WEEKLY_REPORT_DATA = {
     "weekLabel": "2026 W51 · 12-14 ~ 12-20",
     "period": "2026-12-14（周一）— 2026-12-20（周日）",
     "generatedAt": "2026-12-20",
-    "dataNotes": "全量 6 份报告均由本机独立直抓更新至 W51 (12-14 ~ 12-20)：我方 19 款在架游戏直连 Playables 后台已出数 5 天 (12-14~12-18，12-19/12-20 后台延迟暂标「—」，时长已出数 12-14~12-16 3 天)；上架台账直连腾讯文档 (截至 12-20)；竞品 Shorts 直抓 22 家官方 RSS；大盘/TOP10/选品截至 12-20（含 Roblox 实时 API）。 | 🔄 我方&上架日更：2026-12-23 11:35",
+    "dataNotes": "全量 6 份报告均由本机独立直抓更新至 W51 (12-14 ~ 12-20)：我方 19 款在架游戏直连 Playables 后台已出数 5 天 (12-14~12-18，12-19/12-20 后台延迟暂标「—」，时长已出数 12-14~12-16 3 天)；上架台账直连腾讯文档 (截至 12-20)；竞品 Shorts 直抓 22 家官方 RSS；大盘/TOP10/选品截至 12-20（含 Roblox 实时 API）。 | 🔄 我方&上架日更：2026-12-23 11:58",
     "sourceUrl": "https://www.youtube.com/playables_portal/channel/analytics",
     "historyArchives": [
       {
@@ -303,7 +303,7 @@ window.WEEKLY_REPORT_DATA = {
         "name": "请主厨——土耳其厨房",
         "en": "Chef Please — Turkish Kitchen",
         "launch": "11-27",
-        "totalPlays": 330000,
+        "totalPlays": 331000,
         "weeklyNew": 171543,
         "wowPct": 307.0,
         "sharePct": 21.2,
@@ -320,7 +320,7 @@ window.WEEKLY_REPORT_DATA = {
         "name": "+1 Muscle Power Slap",
         "en": "+1 Muscle Power Slap",
         "launch": "12-10",
-        "totalPlays": 225000,
+        "totalPlays": 226000,
         "weeklyNew": 30238,
         "wowPct": 320.5,
         "sharePct": 3.7,
@@ -1140,12 +1140,12 @@ window.WEEKLY_REPORT_DATA = {
     ]
   },
   "listing": {
-    "asOf": "2026/12/20",
-    "totalGames": 24,
-    "totalVersions": 43,
+    "asOf": "2026/12/23",
+    "totalGames": 25,
+    "totalVersions": 44,
     "liveCount": 19,
-    "inReviewCount": 9,
-    "inReviewGames": 9,
+    "inReviewCount": 10,
+    "inReviewGames": 10,
     "rejectedPendingCount": 1,
     "medianFirstReview": 11,
     "medianUpdateReview": 10,
@@ -1156,7 +1156,7 @@ window.WEEKLY_REPORT_DATA = {
         "version": "v2 更新",
         "purpose": "广告修复",
         "submitted": "12/04",
-        "waited": 16,
+        "waited": 19,
         "eta": "12/14 已超14天慢线",
         "status": "超慢线预警",
         "bucket": "本周重点盯防"
@@ -1166,7 +1166,7 @@ window.WEEKLY_REPORT_DATA = {
         "version": "v2 更新",
         "purpose": "bug修复",
         "submitted": "12/04",
-        "waited": 16,
+        "waited": 19,
         "eta": "12/14 已超14天慢线",
         "status": "超慢线预警",
         "bucket": "本周重点盯防"
@@ -1176,7 +1176,7 @@ window.WEEKLY_REPORT_DATA = {
         "version": "v1 首版",
         "purpose": "游戏跳转+变现",
         "submitted": "12/04",
-        "waited": 16,
+        "waited": 19,
         "eta": "12/15 已超14天慢线",
         "status": "超慢线预警",
         "bucket": "本周重点盯防"
@@ -1186,7 +1186,7 @@ window.WEEKLY_REPORT_DATA = {
         "version": "v1 首版",
         "purpose": "游戏跳转test1+变现",
         "submitted": "12/10",
-        "waited": 10,
+        "waited": 13,
         "eta": "12/21",
         "status": "即将过审",
         "bucket": "下周 (12/21–12/27)"
@@ -1196,7 +1196,7 @@ window.WEEKLY_REPORT_DATA = {
         "version": "v2 更新",
         "purpose": "test6 icon+广告图",
         "submitted": "12/11",
-        "waited": 9,
+        "waited": 12,
         "eta": "12/21",
         "status": "即将过审",
         "bucket": "下周 (12/21–12/27)"
@@ -1206,7 +1206,7 @@ window.WEEKLY_REPORT_DATA = {
         "version": "v1 首版 (重提)",
         "purpose": "test3 YouTube+广告图",
         "submitted": "10/17→12/11",
-        "waited": 9,
+        "waited": 12,
         "eta": "12/22",
         "status": "即将过审",
         "bucket": "下周 (12/21–12/27)"
@@ -1216,7 +1216,7 @@ window.WEEKLY_REPORT_DATA = {
         "version": "v2 更新",
         "purpose": "test7 gif+广告图",
         "submitted": "12/11",
-        "waited": 9,
+        "waited": 12,
         "eta": "12/21",
         "status": "即将过审",
         "bucket": "下周 (12/21–12/27)"
@@ -1226,9 +1226,9 @@ window.WEEKLY_REPORT_DATA = {
         "version": "v1 首版",
         "purpose": "test3 YouTube+广告图",
         "submitted": "12/14",
-        "waited": 6,
+        "waited": 9,
         "eta": "12/25",
-        "status": "正常排队",
+        "status": "即将过审",
         "bucket": "下周 (12/21–12/27)"
       },
       {
@@ -1236,8 +1236,18 @@ window.WEEKLY_REPORT_DATA = {
         "version": "v1 首版",
         "purpose": "游戏跳转test2+变现",
         "submitted": "12/17",
-        "waited": 3,
+        "waited": 6,
         "eta": "12/28",
+        "status": "正常排队",
+        "bucket": "下下周 (12/28+)"
+      },
+      {
+        "game": "Formula Race",
+        "version": "v1 首版",
+        "purpose": "test3 YouTube+广告图",
+        "submitted": "12/18",
+        "waited": 5,
+        "eta": "12/29",
         "status": "正常排队",
         "bucket": "下下周 (12/28+)"
       }
@@ -1267,7 +1277,7 @@ window.WEEKLY_REPORT_DATA = {
     "keyTakeaways": [
       "Drop 100 Floors 于 12/16 过审上线（净审 14 天），我方在架游戏增至 19 款；本周新增 2 款首版提审（Chef Please — Masala Rush、Snow Shift: Plow & Tow）。",
       "驳回台账新增 1 条：Chef Please — Steak House 触发「no ads 问题」（requestRewardedAd 须传有效 rewardId，且需移除误导性 no ads UI）。",
-      "12/04 提审的 3 个版本（Steak House v2、+1 Muscle v2、Mow the Isles v1）均已等 16 天超过 14 天慢线，需立刻排查。"
+      "12/04 提审的 3 个版本（Steak House v2、+1 Muscle v2、Mow the Isles v1）均已等 19 天超过 14 天慢线，需立刻排查。"
     ]
   },
   "sourcing": {

@@ -5551,6 +5551,15 @@ window.FULL_DETAILS = {
         "eta": "12/28",
         "compare": "参考中位 11 天 · 慢线 14 天",
         "status": "正常排队"
+      },
+      {
+        "game": "Formula Race",
+        "version": "v1 首版",
+        "purpose": "test3 YouTube+广告图",
+        "submitted": "12/18",
+        "waited": "5天",
+        "eta": "12/29",
+        "status": "正常排队"
       }
     ],
     "rejections12": [
