@@ -380,12 +380,12 @@ window.FULL_DETAILS = {
             "plays": "58,991"
           },
           {
-            "dau": "—",
-            "plays": "86,998"
+            "dau": "77,399",
+            "plays": "86,997"
           },
           {
-            "dau": "—",
-            "plays": "—"
+            "dau": "38,574",
+            "plays": "43,295"
           }
         ]
       },
@@ -410,15 +410,15 @@ window.FULL_DETAILS = {
           },
           {
             "dau": "29,110",
-            "plays": "33,779"
+            "plays": "33,780"
           },
           {
-            "dau": "—",
+            "dau": "16,433",
             "plays": "19,196"
           },
           {
-            "dau": "—",
-            "plays": "—"
+            "dau": "21,592",
+            "plays": "24,550"
           }
         ]
       },
@@ -446,12 +446,12 @@ window.FULL_DETAILS = {
             "plays": "8,975"
           },
           {
-            "dau": "—",
+            "dau": "10,272",
             "plays": "11,576"
           },
           {
-            "dau": "—",
-            "plays": "—"
+            "dau": "9,083",
+            "plays": "10,173"
           }
         ]
       },
@@ -479,12 +479,12 @@ window.FULL_DETAILS = {
             "plays": "6,794"
           },
           {
-            "dau": "—",
+            "dau": "14,390",
             "plays": "16,606"
           },
           {
-            "dau": "—",
-            "plays": "—"
+            "dau": "44,254",
+            "plays": "52,008"
           }
         ]
       },
@@ -512,12 +512,12 @@ window.FULL_DETAILS = {
             "plays": "2,421"
           },
           {
-            "dau": "—",
+            "dau": "3,107",
             "plays": "3,539"
           },
           {
-            "dau": "—",
-            "plays": "—"
+            "dau": "2,179",
+            "plays": "2,498"
           }
         ]
       },
@@ -545,12 +545,12 @@ window.FULL_DETAILS = {
             "plays": "6,014"
           },
           {
-            "dau": "—",
+            "dau": "4,382",
             "plays": "4,985"
           },
           {
-            "dau": "—",
-            "plays": "—"
+            "dau": "3,692",
+            "plays": "4,186"
           }
         ]
       },
@@ -578,12 +578,12 @@ window.FULL_DETAILS = {
             "plays": "3,112"
           },
           {
-            "dau": "—",
+            "dau": "2,199",
             "plays": "2,774"
           },
           {
-            "dau": "—",
-            "plays": "—"
+            "dau": "3,380",
+            "plays": "4,067"
           }
         ]
       },
@@ -611,12 +611,12 @@ window.FULL_DETAILS = {
             "plays": "4,643"
           },
           {
-            "dau": "—",
+            "dau": "6,566",
             "plays": "7,454"
           },
           {
-            "dau": "—",
-            "plays": "—"
+            "dau": "3,100",
+            "plays": "3,643"
           }
         ]
       },
@@ -644,12 +644,12 @@ window.FULL_DETAILS = {
             "plays": "1,602"
           },
           {
-            "dau": "—",
+            "dau": "2,206",
             "plays": "2,374"
           },
           {
-            "dau": "—",
-            "plays": "—"
+            "dau": "1,357",
+            "plays": "1,474"
           }
         ]
       },
@@ -677,12 +677,12 @@ window.FULL_DETAILS = {
             "plays": "1,612"
           },
           {
-            "dau": "—",
+            "dau": "1,259",
             "plays": "1,447"
           },
           {
-            "dau": "—",
-            "plays": "—"
+            "dau": "1,927",
+            "plays": "2,109"
           }
         ]
       },
@@ -691,11 +691,11 @@ window.FULL_DETAILS = {
         "days": [
           {
             "dau": "—",
-            "plays": "—"
+            "plays": ""
           },
           {
             "dau": "—",
-            "plays": "—"
+            "plays": ""
           },
           {
             "dau": "1,962",
@@ -710,12 +710,12 @@ window.FULL_DETAILS = {
             "plays": "162"
           },
           {
-            "dau": "—",
+            "dau": "69",
             "plays": "79"
           },
           {
-            "dau": "—",
-            "plays": "—"
+            "dau": "154",
+            "plays": "161"
           }
         ]
       },
@@ -743,12 +743,12 @@ window.FULL_DETAILS = {
             "plays": "514"
           },
           {
-            "dau": "—",
+            "dau": "333",
             "plays": "464"
           },
           {
-            "dau": "—",
-            "plays": "—"
+            "dau": "342",
+            "plays": "495"
           }
         ]
       },
@@ -776,12 +776,12 @@ window.FULL_DETAILS = {
             "plays": "260"
           },
           {
-            "dau": "—",
+            "dau": "268",
             "plays": "297"
           },
           {
-            "dau": "—",
-            "plays": "—"
+            "dau": "215",
+            "plays": "242"
           }
         ]
       },
@@ -809,12 +809,12 @@ window.FULL_DETAILS = {
             "plays": "140"
           },
           {
-            "dau": "—",
+            "dau": "94",
             "plays": "108"
           },
           {
-            "dau": "—",
-            "plays": "—"
+            "dau": "87",
+            "plays": "106"
           }
         ]
       },
@@ -842,12 +842,12 @@ window.FULL_DETAILS = {
             "plays": "47"
           },
           {
-            "dau": "—",
+            "dau": "40",
             "plays": "43"
           },
           {
-            "dau": "—",
-            "plays": "—"
+            "dau": "93",
+            "plays": "101"
           }
         ]
       },
@@ -875,12 +875,12 @@ window.FULL_DETAILS = {
             "plays": "69"
           },
           {
-            "dau": "—",
+            "dau": "66",
             "plays": "76"
           },
           {
-            "dau": "—",
-            "plays": "—"
+            "dau": "132",
+            "plays": "161"
           }
         ]
       },
@@ -908,12 +908,12 @@ window.FULL_DETAILS = {
             "plays": "54"
           },
           {
-            "dau": "—",
+            "dau": "40",
             "plays": "46"
           },
           {
-            "dau": "—",
-            "plays": "—"
+            "dau": "76",
+            "plays": "82"
           }
         ]
       },
@@ -941,12 +941,12 @@ window.FULL_DETAILS = {
             "plays": "18"
           },
           {
-            "dau": "—",
+            "dau": "15",
             "plays": "21"
           },
           {
-            "dau": "—",
-            "plays": "—"
+            "dau": "18",
+            "plays": "25"
           }
         ]
       },
@@ -974,12 +974,12 @@ window.FULL_DETAILS = {
             "plays": "18"
           },
           {
-            "dau": "—",
+            "dau": "18",
             "plays": "19"
           },
           {
-            "dau": "—",
-            "plays": "—"
+            "dau": "31",
+            "plays": "34"
           }
         ]
       }

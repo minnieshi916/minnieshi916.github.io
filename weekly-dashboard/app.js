@@ -1221,7 +1221,7 @@
                     return `
                     <td class="heat-cell" style="background:${bg};">
                       <div class="heat-dau">${escHtml(d.dau || "—")}</div>
-                      <div class="heat-plays">${d.plays ? escHtml(d.plays) + " plays" : ""}</div>
+                      <div class="heat-plays">${d.plays && d.plays !== "—" ? escHtml(d.plays) + " plays" : ""}</div>
                     </td>`;
                   })
                   .join("")}
