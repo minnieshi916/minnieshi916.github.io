@@ -5472,93 +5472,75 @@ window.FULL_DETAILS = {
   "listing": {
     "queue7": [
       {
-        "idx": "1",
-        "game": "Chef Please — Steak House · v2 更新 (广告修复)",
-        "submitted": "12/04",
-        "waited": "16 天",
-        "eta": "12/14 已超14天慢线",
-        "compare": "参考中位 10 天 · 慢线 14 天",
-        "status": "超慢线预警"
-      },
-      {
-        "idx": "2",
-        "game": "+1 Muscle to Crush Walls · v2 更新 (bug修复)",
-        "submitted": "12/04",
-        "waited": "16 天",
-        "eta": "12/14 已超14天慢线",
-        "compare": "参考中位 10 天 · 慢线 14 天",
-        "status": "超慢线预警"
-      },
-      {
-        "idx": "3",
-        "game": "Mow the Isles · v1 首版 (游戏跳转+变现)",
-        "submitted": "12/04",
-        "waited": "16 天",
-        "eta": "12/15 已超14天慢线",
-        "compare": "参考中位 11 天 · 慢线 14 天",
-        "status": "超慢线预警"
-      },
-      {
-        "idx": "4",
-        "game": "Skyline Siege: Zombie Horde · v1 首版 (游戏跳转test1+变现)",
+        "game": "Skyline Siege: Zombie Horde",
+        "version": "v1 首版",
+        "purpose": "游戏跳转test1+变现",
         "submitted": "12/10",
-        "waited": "10 天",
-        "eta": "12/21",
-        "compare": "参考中位 11 天 · 慢线 14 天",
+        "waited": "14天",
+        "eta": "12/24",
         "status": "即将过审"
       },
       {
-        "idx": "5",
-        "game": "Chef Please — Pizza Corner · v2 更新 (test6 icon+广告图)",
+        "game": "Chef Please — Pizza Corner",
+        "version": "v2 更新",
+        "purpose": "test6 icon+广告图",
         "submitted": "12/11",
-        "waited": "9 天",
-        "eta": "12/21",
-        "compare": "参考中位 10 天 · 慢线 14 天",
-        "status": "即将过审"
-      },
-      {
-        "idx": "6",
-        "game": "Chef Please — Coffee Bar · v1 首版 (重提) (test3 YouTube+广告图)",
-        "submitted": "10/17→12/11",
-        "waited": "9 天",
-        "eta": "12/22",
-        "compare": "参考中位 11 天 · 慢线 14 天",
-        "status": "即将过审"
-      },
-      {
-        "idx": "7",
-        "game": "Chef Please — Turkish Kitchen · v2 更新 (test7 gif+广告图)",
-        "submitted": "12/11",
-        "waited": "9 天",
-        "eta": "12/21",
-        "compare": "参考中位 10 天 · 慢线 14 天",
-        "status": "即将过审"
-      },
-      {
-        "idx": "8",
-        "game": "Chef Please — Masala Rush · v1 首版 (test3 YouTube+广告图)",
-        "submitted": "12/14",
-        "waited": "6 天",
+        "waited": "13天",
         "eta": "12/25",
-        "compare": "参考中位 11 天 · 慢线 14 天",
+        "status": "即将过审"
+      },
+      {
+        "game": "Chef Please — Coffee Bar",
+        "version": "v1 首版 (重提)",
+        "purpose": "test3 YouTube+广告图",
+        "submitted": "10/17→12/11",
+        "waited": "13天",
+        "eta": "12/25",
+        "status": "即将过审"
+      },
+      {
+        "game": "Chef Please — Masala Rush",
+        "version": "v1 首版",
+        "purpose": "test3 YouTube+广告图",
+        "submitted": "12/14",
+        "waited": "10天",
+        "eta": "12/28",
         "status": "正常排队"
       },
       {
-        "idx": "9",
-        "game": "Snow Shift: Plow & Tow · v1 首版 (游戏跳转test2+变现)",
+        "game": "Snow Shift: Plow & Tow",
+        "version": "v1 首版",
+        "purpose": "游戏跳转test2+变现",
         "submitted": "12/17",
-        "waited": "3 天",
-        "eta": "12/28",
-        "compare": "参考中位 11 天 · 慢线 14 天",
+        "waited": "7天",
+        "eta": "12/31",
         "status": "正常排队"
       },
       {
         "game": "Formula Race",
         "version": "v1 首版",
-        "purpose": "test3 YouTube+广告图",
+        "purpose": "首版提审",
         "submitted": "12/18",
-        "waited": "5天",
-        "eta": "12/29",
+        "waited": "6天",
+        "eta": "01/01",
+        "status": "正常排队"
+      },
+      {
+        "game": "President Tycoon",
+        "version": "v1 首版",
+        "purpose": "首版提审",
+        "submitted": "12/23",
+        "waited": "1天",
+        "eta": "01/06",
+        "status": "正常排队"
+      },
+      {
+        "game": "Robot Survive",
+        "version": "v1 首版",
+        "purpose": "首版提审",
+        "submitted": "12/23",
+        "waited": "1天",
+        "eta": "01/06",
         "status": "正常排队"
       }
     ],

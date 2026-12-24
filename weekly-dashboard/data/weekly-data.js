@@ -6,7 +6,7 @@ window.WEEKLY_REPORT_DATA = {
     "weekLabel": "2026 W51 · 12-14 ~ 12-20",
     "period": "2026-12-14（周一）— 2026-12-20（周日）",
     "generatedAt": "2026-12-20",
-    "dataNotes": "全量 6 份报告均由本机独立直抓更新至 W51 (12-14 ~ 12-20)：我方 19 款在架游戏直连 Playables 后台已全量补齐 7 天 DAU/Plays/崩溃率（时长出数至 12-19）；上架台账直连腾讯文档 (截至 12-20)；竞品 Shorts 直抓 22 家官方 RSS；大盘/TOP10/选品截至 12-20（含 Roblox 实时 API）。 | 🔄 我方&上架日更：2026-12-24 10:23",
+    "dataNotes": "全量 6 份报告均由本机独立直抓更新至 W51 (12-14 ~ 12-20)：我方 19 款在架游戏直连 Playables 后台已全量补齐 7 天 DAU/Plays/崩溃率（时长出数至 12-19）；上架台账直连腾讯文档 (截至 12-20)；竞品 Shorts 直抓 22 家官方 RSS；大盘/TOP10/选品截至 12-20（含 Roblox 实时 API）。 | 🔄 我方&上架日更：2026-12-24 10:36",
     "sourceUrl": "https://www.youtube.com/playables_portal/channel/analytics",
     "historyArchives": [
       {
@@ -286,7 +286,7 @@ window.WEEKLY_REPORT_DATA = {
         "name": "+1 肌肉，可碾碎墙壁",
         "en": "+1 Muscle to Crush Walls",
         "launch": "12-01",
-        "totalPlays": 366000,
+        "totalPlays": 367000,
         "weeklyNew": 258735,
         "wowPct": 692.6,
         "sharePct": 23.1,
@@ -592,7 +592,7 @@ window.WEEKLY_REPORT_DATA = {
         "name": "Mow the Isles",
         "en": "Mow the Isles",
         "launch": "12-24",
-        "totalPlays": 3600,
+        "totalPlays": 3700,
         "weeklyNew": 3600,
         "lastWeekNew": null,
         "wowPct": null,
@@ -1158,45 +1158,25 @@ window.WEEKLY_REPORT_DATA = {
   },
   "listing": {
     "asOf": "2026/12/24",
-    "totalGames": 25,
-    "totalVersions": 44,
+    "totalGames": 27,
+    "totalVersions": 46,
     "liveCount": 20,
-    "inReviewCount": 9,
-    "inReviewGames": 9,
-    "rejectedPendingCount": 1,
+    "inReviewCount": 8,
+    "inReviewGames": 8,
+    "rejectedPendingCount": 0,
     "medianFirstReview": 11,
     "medianUpdateReview": 10,
     "slowLineDays": 14,
     "queue": [
-      {
-        "game": "Chef Please — Steak House",
-        "version": "v2 更新",
-        "purpose": "广告修复",
-        "submitted": "12/04",
-        "waited": 20,
-        "eta": "12/14 已超14天慢线",
-        "status": "超慢线预警",
-        "bucket": "本周重点盯防"
-      },
-      {
-        "game": "+1 Muscle to Crush Walls",
-        "version": "v2 更新",
-        "purpose": "bug修复",
-        "submitted": "12/04",
-        "waited": 20,
-        "eta": "12/14 已超14天慢线",
-        "status": "超慢线预警",
-        "bucket": "本周重点盯防"
-      },
       {
         "game": "Skyline Siege: Zombie Horde",
         "version": "v1 首版",
         "purpose": "游戏跳转test1+变现",
         "submitted": "12/10",
         "waited": 14,
-        "eta": "12/21",
+        "eta": "12/24 (临近慢线)",
         "status": "即将过审",
-        "bucket": "下周 (12/21–12/27)"
+        "bucket": "本周重点盯防"
       },
       {
         "game": "Chef Please — Pizza Corner",
@@ -1204,9 +1184,9 @@ window.WEEKLY_REPORT_DATA = {
         "purpose": "test6 icon+广告图",
         "submitted": "12/11",
         "waited": 13,
-        "eta": "12/21",
+        "eta": "12/25 (临近慢线)",
         "status": "即将过审",
-        "bucket": "下周 (12/21–12/27)"
+        "bucket": "本周重点盯防"
       },
       {
         "game": "Chef Please — Coffee Bar",
@@ -1214,19 +1194,9 @@ window.WEEKLY_REPORT_DATA = {
         "purpose": "test3 YouTube+广告图",
         "submitted": "10/17→12/11",
         "waited": 13,
-        "eta": "12/22",
+        "eta": "12/25 (临近慢线)",
         "status": "即将过审",
-        "bucket": "下周 (12/21–12/27)"
-      },
-      {
-        "game": "Chef Please — Turkish Kitchen",
-        "version": "v2 更新",
-        "purpose": "test7 gif+广告图",
-        "submitted": "12/11",
-        "waited": 13,
-        "eta": "12/21",
-        "status": "即将过审",
-        "bucket": "下周 (12/21–12/27)"
+        "bucket": "本周重点盯防"
       },
       {
         "game": "Chef Please — Masala Rush",
@@ -1234,9 +1204,9 @@ window.WEEKLY_REPORT_DATA = {
         "purpose": "test3 YouTube+广告图",
         "submitted": "12/14",
         "waited": 10,
-        "eta": "12/25",
-        "status": "即将过审",
-        "bucket": "下周 (12/21–12/27)"
+        "eta": "12/28",
+        "status": "正常排队",
+        "bucket": "下周 (12/28–01/03)"
       },
       {
         "game": "Snow Shift: Plow & Tow",
@@ -1244,52 +1214,72 @@ window.WEEKLY_REPORT_DATA = {
         "purpose": "游戏跳转test2+变现",
         "submitted": "12/17",
         "waited": 7,
-        "eta": "12/28",
+        "eta": "12/31",
         "status": "正常排队",
-        "bucket": "下下周 (12/28+)"
+        "bucket": "下周 (12/28–01/03)"
       },
       {
         "game": "Formula Race",
         "version": "v1 首版",
-        "purpose": "test3 YouTube+广告图",
+        "purpose": "首版提审",
         "submitted": "12/18",
         "waited": 6,
-        "eta": "12/29",
+        "eta": "01/01",
         "status": "正常排队",
-        "bucket": "下下周 (12/28+)"
+        "bucket": "下周 (12/28–01/03)"
+      },
+      {
+        "game": "President Tycoon",
+        "version": "v1 首版",
+        "purpose": "首版提审",
+        "submitted": "12/23",
+        "waited": 1,
+        "eta": "01/06",
+        "status": "正常排队",
+        "bucket": "下下周 (01/04+)"
+      },
+      {
+        "game": "Robot Survive",
+        "version": "v1 首版",
+        "purpose": "首版提审",
+        "submitted": "12/23",
+        "waited": 1,
+        "eta": "01/06",
+        "status": "正常排队",
+        "bucket": "下下周 (01/04+)"
       }
     ],
     "recentLaunches": [
       {
-        "game": "Mow the Isles",
-        "date": "12/24",
-        "netDays": 20
+        "game": "Mow the Isles (v1)",
+        "date": "12/23",
+        "netDays": 19
       },
       {
-        "game": "Drop 100 Floors",
+        "game": "Chef Please — Steak House (v2)",
+        "date": "12/23",
+        "netDays": 19
+      },
+      {
+        "game": "+1 Muscle to Crush Walls (v2)",
+        "date": "12/23",
+        "netDays": 19
+      },
+      {
+        "game": "Chef Please — Turkish Kitchen (v2)",
+        "date": "12/23",
+        "netDays": 12
+      },
+      {
+        "game": "Drop 100 Floors (v1)",
         "date": "12/16",
         "netDays": 14
-      },
-      {
-        "game": "+1 Muscle Power Slap",
-        "date": "12/10",
-        "netDays": 10
-      },
-      {
-        "game": "Obby: Puffy Keycaps",
-        "date": "12/09",
-        "netDays": 10
-      },
-      {
-        "game": "Copperline Rally",
-        "date": "12/08",
-        "netDays": 11
       }
     ],
     "keyTakeaways": [
-      "Drop 100 Floors 于 12/16 过审上线（净审 14 天），我方在架游戏增至 19 款；本周新增 2 款首版提审（Chef Please — Masala Rush、Snow Shift: Plow & Tow）。",
-      "驳回台账新增 1 条：Chef Please — Steak House 触发「no ads 问题」（requestRewardedAd 须传有效 rewardId，且需移除误导性 no ads UI）。",
-      "12/04 提审的 3 个版本（Steak House v2、+1 Muscle v2、Mow the Isles v1）均已等 20 天超过 14 天慢线，需立刻排查。"
+      "12/23 一口气过审 4 个版本：Mow the Isles (v1) 正式上线（我方在架增至 20 款），Steak House v2、+1 Muscle v2、Turkish Kitchen v2 均已上架；同日新提审 2 款首版（President Tycoon、Robot Survive）。",
+      "当前在审队列清空超慢线积压，剩余 8 个版本（7 首版 + 1 更新）；12/10–12/11 提审的 3 个版本（Skyline Siege、Pizza Corner v2、Coffee Bar 重提）已等 13–14 天，预计 12/24–12/25 过审。",
+      "驳回台账近期无新增驳回（Coffee Bar 12/11 已修改重提，Steak House v2 广告修复已于 12/23 过审上线）。"
     ]
   },
   "sourcing": {
