@@ -6,7 +6,7 @@ window.WEEKLY_REPORT_DATA = {
     "weekLabel": "2026 W51 · 12-14 ~ 12-20",
     "period": "2026-12-14（周一）— 2026-12-20（周日）",
     "generatedAt": "2026-12-20",
-    "dataNotes": "全量 6 份报告均由本机独立直抓更新至 W51 (12-14 ~ 12-20)：我方 19 款在架游戏直连 Playables 后台已全量补齐 7 天 DAU/Plays/崩溃率（时长出数至 12-19）；上架台账直连腾讯文档 (截至 12-20)；竞品 Shorts 直抓 22 家官方 RSS；大盘/TOP10/选品截至 12-20（含 Roblox 实时 API）。 | 🔄 我方&上架日更：2026-12-24 10:21",
+    "dataNotes": "全量 6 份报告均由本机独立直抓更新至 W51 (12-14 ~ 12-20)：我方 19 款在架游戏直连 Playables 后台已全量补齐 7 天 DAU/Plays/崩溃率（时长出数至 12-19）；上架台账直连腾讯文档 (截至 12-20)；竞品 Shorts 直抓 22 家官方 RSS；大盘/TOP10/选品截至 12-20（含 Roblox 实时 API）。 | 🔄 我方&上架日更：2026-12-24 10:23",
     "sourceUrl": "https://www.youtube.com/playables_portal/channel/analytics",
     "historyArchives": [
       {
@@ -1161,8 +1161,8 @@ window.WEEKLY_REPORT_DATA = {
     "totalGames": 25,
     "totalVersions": 44,
     "liveCount": 20,
-    "inReviewCount": 10,
-    "inReviewGames": 10,
+    "inReviewCount": 9,
+    "inReviewGames": 9,
     "rejectedPendingCount": 1,
     "medianFirstReview": 11,
     "medianUpdateReview": 10,
@@ -1185,16 +1185,6 @@ window.WEEKLY_REPORT_DATA = {
         "submitted": "12/04",
         "waited": 20,
         "eta": "12/14 已超14天慢线",
-        "status": "超慢线预警",
-        "bucket": "本周重点盯防"
-      },
-      {
-        "game": "Mow the Isles",
-        "version": "v1 首版",
-        "purpose": "游戏跳转+变现",
-        "submitted": "12/04",
-        "waited": 20,
-        "eta": "12/15 已超14天慢线",
         "status": "超慢线预警",
         "bucket": "本周重点盯防"
       },
@@ -1270,6 +1260,11 @@ window.WEEKLY_REPORT_DATA = {
       }
     ],
     "recentLaunches": [
+      {
+        "game": "Mow the Isles",
+        "date": "12/24",
+        "netDays": 20
+      },
       {
         "game": "Drop 100 Floors",
         "date": "12/16",
