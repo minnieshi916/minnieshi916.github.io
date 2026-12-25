@@ -7,52 +7,52 @@ window.FULL_DETAILS = {
         "game": "主厨请——牛排馆",
         "en": "Chef Please — Steak House",
         "launch": "2026-11-16",
-        "totalPlays": "2,241,700",
-        "weeklyNew": "282,746",
-        "weekGrowth": "+14.4%",
-        "shareNew": "35.0%",
+        "totalPlays": "2,400,000",
+        "weeklyNew": "413,037",
+        "weekGrowth": "+20.8%",
+        "shareNew": "37.0%",
         "lastWeekNew": "417,825",
         "wowNew": "-32.3%",
-        "avgDau": "50,222",
-        "peakDau": "57,775 (12-17)",
-        "hours": "11,569",
-        "avgMin": "4.37",
+        "avgDau": "52,440",
+        "peakDau": "77,399 (12-19)",
+        "hours": "29,363",
+        "avgMin": "4.27",
         "sessions": "1.13",
-        "crashRate": "1.29%"
+        "crashRate": "1.32%"
       },
       {
         "rank": "2",
         "game": "+1 肌肉，可碾碎墙壁",
         "en": "+1 Muscle to Crush Walls",
         "launch": "2026-12-01",
-        "totalPlays": "294,027",
-        "weeklyNew": "214,988",
-        "weekGrowth": "+272.0%",
-        "shareNew": "26.6%",
+        "totalPlays": "385,000",
+        "weeklyNew": "258,735",
+        "weekGrowth": "+204.9%",
+        "shareNew": "23.2%",
         "lastWeekNew": "27,126",
         "wowNew": "+692.6%",
-        "avgDau": "37,777",
+        "avgDau": "32,415",
         "peakDau": "88,329 (12-15)",
-        "hours": "17,938",
-        "avgMin": "7.43",
+        "hours": "32,670",
+        "avgMin": "7.58",
         "sessions": "1.14",
-        "crashRate": "0.63%"
+        "crashRate": "0.60%"
       },
       {
         "rank": "3",
         "game": "请主厨——土耳其厨房",
         "en": "Chef Please — Turkish Kitchen",
         "launch": "2026-11-27",
-        "totalPlays": "301,148",
-        "weeklyNew": "171,543",
-        "weekGrowth": "+132.4%",
-        "shareNew": "21.2%",
+        "totalPlays": "337,000",
+        "weeklyNew": "193,292",
+        "weekGrowth": "+134.5%",
+        "shareNew": "17.3%",
         "lastWeekNew": "42,150",
         "wowNew": "+307.0%",
-        "avgDau": "30,872",
+        "avgDau": "24,816",
         "peakDau": "87,712 (12-14)",
-        "hours": "9,527",
-        "avgMin": "3.82",
+        "hours": "12,467",
+        "avgMin": "3.87",
         "sessions": "1.11",
         "crashRate": "1.14%"
       },
@@ -61,35 +61,35 @@ window.FULL_DETAILS = {
         "game": "+1 Muscle Power Slap",
         "en": "+1 Muscle Power Slap",
         "launch": "2026-12-10",
-        "totalPlays": "58,241",
-        "weeklyNew": "30,238",
-        "weekGrowth": "+108.0%",
-        "shareNew": "3.7%",
+        "totalPlays": "300,000",
+        "weeklyNew": "98,852",
+        "weekGrowth": "+49.1%",
+        "shareNew": "8.9%",
         "lastWeekNew": "7,191",
         "wowNew": "+320.5%",
-        "avgDau": "5,215",
-        "peakDau": "9,431 (12-17)",
-        "hours": "1,613",
-        "avgMin": "7.69",
-        "sessions": "1.16",
-        "crashRate": "2.79%"
+        "avgDau": "12,103",
+        "peakDau": "44,254 (12-20)",
+        "hours": "12,347",
+        "avgMin": "7.49",
+        "sessions": "1.17",
+        "crashRate": "1.55%"
       },
       {
         "rank": "5",
         "game": "厨师请——披萨角",
         "en": "Chef Please — Pizza Corner",
         "launch": "2026-11-18",
-        "totalPlays": "417,695",
-        "weeklyNew": "23,503",
-        "weekGrowth": "+6.0%",
-        "shareNew": "2.9%",
+        "totalPlays": "429,000",
+        "weeklyNew": "29,540",
+        "weekGrowth": "+7.4%",
+        "shareNew": "2.6%",
         "lastWeekNew": "68,779",
         "wowNew": "-65.8%",
-        "avgDau": "4,185",
+        "avgDau": "3,744",
         "peakDau": "6,187 (12-17)",
-        "hours": "1,019",
-        "avgMin": "4.30",
-        "sessions": "1.12",
+        "hours": "2,103",
+        "avgMin": "4.27",
+        "sessions": "1.13",
         "crashRate": "1.74%"
       },
       {
@@ -97,16 +97,16 @@ window.FULL_DETAILS = {
         "game": "Copperline Rally",
         "en": "Copperline Rally",
         "launch": "2026-12-08",
-        "totalPlays": "39,499",
-        "weeklyNew": "19,044",
-        "weekGrowth": "+93.1%",
-        "shareNew": "2.4%",
+        "totalPlays": "82,000",
+        "weeklyNew": "28,215",
+        "weekGrowth": "+52.5%",
+        "shareNew": "2.5%",
         "lastWeekNew": "11,018",
         "wowNew": "+72.8%",
-        "avgDau": "3,402",
+        "avgDau": "3,583",
         "peakDau": "5,318 (12-18)",
-        "hours": "591",
-        "avgMin": "3.24",
+        "hours": "1,462",
+        "avgMin": "3.11",
         "sessions": "1.12",
         "crashRate": "0.67%"
       },
@@ -115,88 +115,88 @@ window.FULL_DETAILS = {
         "game": "城市要塞",
         "en": "City Fortress",
         "launch": "2026-11-24",
-        "totalPlays": "89,442",
-        "weeklyNew": "18,491",
-        "weekGrowth": "+26.1%",
+        "totalPlays": "105,000",
+        "weeklyNew": "25,332",
+        "weekGrowth": "+31.8%",
         "shareNew": "2.3%",
         "lastWeekNew": "33,702",
         "wowNew": "-45.1%",
-        "avgDau": "3,021",
+        "avgDau": "2,955",
         "peakDau": "4,485 (12-15)",
-        "hours": "1,054",
-        "avgMin": "5.18",
+        "hours": "2,195",
+        "avgMin": "5.20",
         "sessions": "1.22",
-        "crashRate": "6.46%"
+        "crashRate": "6.51%"
       },
       {
         "rank": "8",
         "game": "弹跳推动器",
         "en": "Bounce Pusher",
         "launch": "2026-10-15",
-        "totalPlays": "559,542",
-        "weeklyNew": "16,894",
-        "weekGrowth": "+3.1%",
-        "shareNew": "2.1%",
+        "totalPlays": "582,000",
+        "weeklyNew": "27,991",
+        "weekGrowth": "+5.1%",
+        "shareNew": "2.5%",
         "lastWeekNew": "20,120",
         "wowNew": "-16.0%",
-        "avgDau": "3,002",
-        "peakDau": "4,086 (12-18)",
-        "hours": "669",
-        "avgMin": "4.87",
+        "avgDau": "3,525",
+        "peakDau": "6,566 (12-19)",
+        "hours": "2,252",
+        "avgMin": "4.83",
         "sessions": "1.13",
-        "crashRate": "1.15%"
+        "crashRate": "1.16%"
       },
       {
         "rank": "9",
         "game": "追逐大亨",
         "en": "Chase Tycoon",
         "launch": "2026-09-16",
-        "totalPlays": "553,883",
-        "weeklyNew": "10,174",
-        "weekGrowth": "+1.9%",
+        "totalPlays": "560,000",
+        "weeklyNew": "14,022",
+        "weekGrowth": "+2.6%",
         "shareNew": "1.3%",
         "lastWeekNew": "21,322",
         "wowNew": "-52.3%",
-        "avgDau": "1,894",
+        "avgDau": "1,862",
         "peakDau": "2,879 (12-14)",
-        "hours": "296",
-        "avgMin": "2.67",
-        "sessions": "1.07",
-        "crashRate": "0.61%"
+        "hours": "614",
+        "avgMin": "2.63",
+        "sessions": "1.08",
+        "crashRate": "0.72%"
       },
       {
         "rank": "10",
         "game": "Obby: Puffy Keycaps",
         "en": "Obby: Puffy Keycaps",
         "launch": "2026-12-09",
-        "totalPlays": "20,884",
-        "weeklyNew": "9,236",
-        "weekGrowth": "+79.3%",
+        "totalPlays": "30,000",
+        "weeklyNew": "12,792",
+        "weekGrowth": "+74.3%",
         "shareNew": "1.1%",
         "lastWeekNew": "9,642",
         "wowNew": "-4.2%",
-        "avgDau": "1,678",
+        "avgDau": "1,654",
         "peakDau": "2,937 (12-17)",
-        "hours": "218",
-        "avgMin": "2.97",
+        "hours": "611",
+        "avgMin": "2.86",
         "sessions": "1.10",
-        "crashRate": "0.74%"
+        "crashRate": "0.77%"
       },
       {
         "rank": "11",
         "game": "Drop 100 Floors",
         "en": "Drop 100 Floors",
         "launch": "2026-12-16",
-        "totalPlays": "4,258",
-        "weeklyNew": "4,179",
-        "weekGrowth": "+5289.9%",
-        "shareNew": "0.5%",
+        "totalPlays": "4,700",
+        "weeklyNew": "4,419",
+        "weekGrowth": "+1572.6%",
+        "shareNew": "0.4%",
         "lastWeekNew": "—",
         "wowNew": "—",
-        "avgDau": "1,329",
+        "avgDau": "842",
         "peakDau": "1,962 (12-16)",
-        "hours": "37",
-        "avgMin": "1.09",
+        "hours": "85",
+        "avgMin": "1.15",
         "sessions": "1.05",
         "crashRate": "1.62%"
       },
@@ -205,36 +205,36 @@ window.FULL_DETAILS = {
         "game": "物理球",
         "en": "Physics Ball",
         "launch": "2026-08-22",
-        "totalPlays": "985,723",
-        "weeklyNew": "2,655",
-        "weekGrowth": "+0.3%",
+        "totalPlays": "989,000",
+        "weeklyNew": "3,614",
+        "weekGrowth": "+0.4%",
         "shareNew": "0.3%",
         "lastWeekNew": "12,808",
         "wowNew": "-79.3%",
-        "avgDau": "348",
+        "avgDau": "345",
         "peakDau": "398 (12-14)",
-        "hours": "297",
-        "avgMin": "11.13",
-        "sessions": "1.53",
-        "crashRate": "0.65%"
+        "hours": "674",
+        "avgMin": "11.19",
+        "sessions": "1.50",
+        "crashRate": "0.71%"
       },
       {
         "rank": "13",
         "game": "阁楼主",
         "en": "Loft Master",
         "launch": "2026-10-21",
-        "totalPlays": "168,236",
-        "weeklyNew": "1,442",
-        "weekGrowth": "+0.9%",
+        "totalPlays": "169,000",
+        "weeklyNew": "1,981",
+        "weekGrowth": "+1.2%",
         "shareNew": "0.2%",
         "lastWeekNew": "1,710",
         "wowNew": "-15.7%",
-        "avgDau": "259",
+        "avgDau": "254",
         "peakDau": "334 (12-14)",
-        "hours": "60",
-        "avgMin": "3.80",
+        "hours": "121",
+        "avgMin": "3.65",
         "sessions": "1.11",
-        "crashRate": "3.26%"
+        "crashRate": "3.42%"
       },
       {
         "rank": "14",
@@ -242,107 +242,125 @@ window.FULL_DETAILS = {
         "en": "Raid Battle",
         "launch": "2026-10-21",
         "totalPlays": "113,417",
-        "weeklyNew": "705",
-        "weekGrowth": "+0.6%",
+        "weeklyNew": "919",
+        "weekGrowth": "+0.8%",
         "shareNew": "0.1%",
         "lastWeekNew": "1,036",
         "wowNew": "-31.9%",
-        "avgDau": "117",
+        "avgDau": "109",
         "peakDau": "179 (12-14)",
-        "hours": "36",
-        "avgMin": "4.64",
-        "sessions": "1.21",
-        "crashRate": "1.55%"
+        "hours": "75",
+        "avgMin": "4.87",
+        "sessions": "1.20",
+        "crashRate": "1.72%"
       },
       {
         "rank": "15",
         "game": "喷气农场大亨",
         "en": "Jet Farm Tycoon",
         "launch": "2026-11-26",
-        "totalPlays": "7,029",
-        "weeklyNew": "559",
-        "weekGrowth": "+8.6%",
+        "totalPlays": "7,400",
+        "weeklyNew": "703",
+        "weekGrowth": "+10.5%",
         "shareNew": "0.1%",
         "lastWeekNew": "257",
         "wowNew": "+117.5%",
-        "avgDau": "109",
+        "avgDau": "97",
         "peakDau": "246 (12-16)",
-        "hours": "8",
-        "avgMin": "1.17",
-        "sessions": "1.03",
-        "crashRate": "0.64%"
+        "hours": "15",
+        "avgMin": "1.30",
+        "sessions": "1.04",
+        "crashRate": "0.78%"
       },
       {
         "rank": "16",
         "game": "我的鱼",
         "en": "My Fish",
         "launch": "2026-11-10",
-        "totalPlays": "8,377",
-        "weeklyNew": "452",
-        "weekGrowth": "+5.7%",
+        "totalPlays": "9,100",
+        "weeklyNew": "689",
+        "weekGrowth": "+8.2%",
         "shareNew": "0.1%",
         "lastWeekNew": "367",
         "wowNew": "+23.2%",
-        "avgDau": "79",
-        "peakDau": "106 (12-15)",
-        "hours": "20",
-        "avgMin": "3.97",
-        "sessions": "1.15",
-        "crashRate": "3.01%"
+        "avgDau": "85",
+        "peakDau": "132 (12-20)",
+        "hours": "45",
+        "avgMin": "3.93",
+        "sessions": "1.16",
+        "crashRate": "2.52%"
       },
       {
         "rank": "17",
         "game": "黏糊糊大餐：黏液盛宴",
         "en": "Goo Gobble: Slime Feast",
         "launch": "2026-12-04",
-        "totalPlays": "6,568",
-        "weeklyNew": "383",
-        "weekGrowth": "+6.2%",
+        "totalPlays": "6,800",
+        "weeklyNew": "511",
+        "weekGrowth": "+8.1%",
         "shareNew": "0.0%",
         "lastWeekNew": "426",
         "wowNew": "-10.1%",
-        "avgDau": "72",
+        "avgDau": "68",
         "peakDau": "115 (12-15)",
-        "hours": "13",
-        "avgMin": "3.05",
-        "sessions": "1.06",
-        "crashRate": "0.46%"
+        "hours": "25",
+        "avgMin": "2.99",
+        "sessions": "1.07",
+        "crashRate": "1.21%"
       },
       {
         "rank": "18",
         "game": "泡泡链接：数字合并",
         "en": "Bubble Link: Number Merge",
         "launch": "2026-12-03",
-        "totalPlays": "2,294",
-        "weeklyNew": "118",
-        "weekGrowth": "+5.4%",
+        "totalPlays": "2,500",
+        "weeklyNew": "164",
+        "weekGrowth": "+7.0%",
         "shareNew": "0.0%",
         "lastWeekNew": "195",
         "wowNew": "-39.5%",
         "avgDau": "19",
         "peakDau": "29 (12-16)",
-        "hours": "—",
-        "avgMin": "—",
-        "sessions": "1.22",
-        "crashRate": "1.44%"
+        "hours": "12",
+        "avgMin": "4.53",
+        "sessions": "1.26",
+        "crashRate": "1.04%"
       },
       {
         "rank": "19",
         "game": "电路工匠：拼图",
         "en": "Circuit Craftsman: Puzzle",
         "launch": "2026-11-09",
-        "totalPlays": "3,965",
-        "weeklyNew": "117",
-        "weekGrowth": "+3.0%",
+        "totalPlays": "4,700",
+        "weeklyNew": "170",
+        "weekGrowth": "+3.8%",
         "shareNew": "0.0%",
         "lastWeekNew": "72",
         "wowNew": "+62.5%",
-        "avgDau": "22",
+        "avgDau": "23",
         "peakDau": "36 (12-15)",
-        "hours": "4",
-        "avgMin": "3.17",
-        "sessions": "1.05",
-        "crashRate": "2.29%"
+        "hours": "8",
+        "avgMin": "2.97",
+        "sessions": "1.06",
+        "crashRate": "1.60%"
+      },
+      {
+        "rank": "20",
+        "game": "Mow the Isles",
+        "en": "Mow the Isles",
+        "launch": "2026-12-23",
+        "totalPlays": "8,600",
+        "weeklyNew": "—",
+        "weekGrowth": "—",
+        "shareNew": "0.0%",
+        "lastWeekNew": "—",
+        "wowNew": "—",
+        "avgDau": "—",
+        "peakDau": "—",
+        "hours": "—",
+        "avgMin": "—",
+        "sessions": "—",
+        "crashRate": "—"
       }
     ],
     "dailyHeaders": [
@@ -385,7 +403,7 @@ window.FULL_DETAILS = {
           },
           {
             "dau": "38,574",
-            "plays": "43,295"
+            "plays": "43,294"
           }
         ]
       },
@@ -980,6 +998,39 @@ window.FULL_DETAILS = {
           {
             "dau": "31",
             "plays": "34"
+          }
+        ]
+      },
+      {
+        "game": "Mow the Isles",
+        "days": [
+          {
+            "dau": "—",
+            "plays": ""
+          },
+          {
+            "dau": "—",
+            "plays": ""
+          },
+          {
+            "dau": "—",
+            "plays": ""
+          },
+          {
+            "dau": "—",
+            "plays": ""
+          },
+          {
+            "dau": "—",
+            "plays": ""
+          },
+          {
+            "dau": "—",
+            "plays": ""
+          },
+          {
+            "dau": "—",
+            "plays": ""
           }
         ]
       }
@@ -5476,16 +5527,16 @@ window.FULL_DETAILS = {
         "version": "v1 首版",
         "purpose": "游戏跳转test1+变现",
         "submitted": "12/10",
-        "waited": "14天",
-        "eta": "12/24",
-        "status": "即将过审"
+        "waited": "15天",
+        "eta": "已超14天慢线",
+        "status": "超慢线预警"
       },
       {
         "game": "Chef Please — Pizza Corner",
         "version": "v2 更新",
         "purpose": "test6 icon+广告图",
         "submitted": "12/11",
-        "waited": "13天",
+        "waited": "14天",
         "eta": "12/25",
         "status": "即将过审"
       },
@@ -5494,7 +5545,7 @@ window.FULL_DETAILS = {
         "version": "v1 首版 (重提)",
         "purpose": "test3 YouTube+广告图",
         "submitted": "10/17→12/11",
-        "waited": "13天",
+        "waited": "14天",
         "eta": "12/25",
         "status": "即将过审"
       },
@@ -5503,16 +5554,16 @@ window.FULL_DETAILS = {
         "version": "v1 首版",
         "purpose": "test3 YouTube+广告图",
         "submitted": "12/14",
-        "waited": "10天",
+        "waited": "11天",
         "eta": "12/28",
-        "status": "正常排队"
+        "status": "即将过审"
       },
       {
         "game": "Snow Shift: Plow & Tow",
         "version": "v1 首版",
         "purpose": "游戏跳转test2+变现",
         "submitted": "12/17",
-        "waited": "7天",
+        "waited": "8天",
         "eta": "12/31",
         "status": "正常排队"
       },
@@ -5521,7 +5572,7 @@ window.FULL_DETAILS = {
         "version": "v1 首版",
         "purpose": "首版提审",
         "submitted": "12/18",
-        "waited": "6天",
+        "waited": "7天",
         "eta": "01/01",
         "status": "正常排队"
       },
@@ -5530,7 +5581,7 @@ window.FULL_DETAILS = {
         "version": "v1 首版",
         "purpose": "首版提审",
         "submitted": "12/23",
-        "waited": "1天",
+        "waited": "2天",
         "eta": "01/06",
         "status": "正常排队"
       },
@@ -5539,7 +5590,7 @@ window.FULL_DETAILS = {
         "version": "v1 首版",
         "purpose": "首版提审",
         "submitted": "12/23",
-        "waited": "1天",
+        "waited": "2天",
         "eta": "01/06",
         "status": "正常排队"
       }
@@ -5646,9 +5697,9 @@ window.FULL_DETAILS = {
       {
         "game": "Chef Please — Steak House",
         "rejectDate": "12/18",
-        "resubmitDate": "待整改重提",
-        "daysCompare": "—",
-        "result": "no ads 问题"
+        "resubmitDate": "已重提 (12/23上线)",
+        "daysCompare": "19 天",
+        "result": "已修复过审：no ads 问题（传入有效 rewardId 并移除误导性提示）"
       }
     ],
     "status21": [
@@ -5690,9 +5741,9 @@ window.FULL_DETAILS = {
       },
       {
         "game": "Chef Please — Steak House (2 个版本)",
-        "status": "🟢 已上线 + 🟡 更新在审",
-        "latestLaunch": "2026/11/17",
-        "trajectory": "● v1 11月17日 → ○ v2 12月4日"
+        "status": "🟢 已上线",
+        "latestLaunch": "2026/12/23",
+        "trajectory": "● v1 11月17日 → ● v2 12月23日"
       },
       {
         "game": "Chef Please — Pizza Corner (2 个版本)",
@@ -5704,13 +5755,13 @@ window.FULL_DETAILS = {
         "game": "Chef Please — Coffee Bar (1 个版本)",
         "status": "🟡 首版审核中",
         "latestLaunch": "—",
-        "trajectory": "○ v1 10月17日"
+        "trajectory": "○ v1 10月17日 → 12月11日重提"
       },
       {
         "game": "Chef Please — Turkish Kitchen (2 个版本)",
-        "status": "🟢 已上线 + 🟡 更新在审",
-        "latestLaunch": "2026/11/28",
-        "trajectory": "● v1 11月19日 → ○ v2 12月11日"
+        "status": "🟢 已上线",
+        "latestLaunch": "2026/12/23",
+        "trajectory": "● v1 11月19日 → ● v2 12月23日"
       },
       {
         "game": "Circuit Craftsman: Puzzle (1 个版本)",
@@ -5738,9 +5789,9 @@ window.FULL_DETAILS = {
       },
       {
         "game": "+1 Muscle to Crush Walls (2 个版本)",
-        "status": "🟢 已上线 + 🟡 更新在审",
-        "latestLaunch": "2026/12/1",
-        "trajectory": "● v1 12月1日 → ○ v2 12月4日"
+        "status": "🟢 已上线",
+        "latestLaunch": "2026/12/23",
+        "trajectory": "● v1 12月1日 → ● v2 12月23日"
       },
       {
         "game": "Bubble Link: Number Merge (1 个版本)",
@@ -5774,9 +5825,9 @@ window.FULL_DETAILS = {
       },
       {
         "game": "Mow the Isles (1 个版本)",
-        "status": "🟡 首版审核中",
-        "latestLaunch": "—",
-        "trajectory": "○ v1 12月4日"
+        "status": "🟢 已上线",
+        "latestLaunch": "2026/12/23",
+        "trajectory": "● v1 12月23日"
       },
       {
         "game": "Skyline Siege: Zombie Horde (1 个版本)",
@@ -5795,6 +5846,24 @@ window.FULL_DETAILS = {
         "status": "🟡 首版审核中",
         "latestLaunch": "—",
         "trajectory": "○ v1 12月17日"
+      },
+      {
+        "game": "Formula Race (1 个版本)",
+        "status": "🟡 首版审核中",
+        "latestLaunch": "—",
+        "trajectory": "○ v1 12月18日"
+      },
+      {
+        "game": "President Tycoon (1 个版本)",
+        "status": "🟡 首版审核中",
+        "latestLaunch": "—",
+        "trajectory": "○ v1 12月23日"
+      },
+      {
+        "game": "Robot Survive (1 个版本)",
+        "status": "🟡 首版审核中",
+        "latestLaunch": "—",
+        "trajectory": "○ v1 12月23日"
       }
     ],
     "netDurations29": [
@@ -5994,6 +6063,30 @@ window.FULL_DETAILS = {
         "label": "Drop 100 Floors v1",
         "widthStyle": "width:35%",
         "valText": "14 天",
+        "versionType": "首版上线"
+      },
+      {
+        "label": "Chef Please — Steak House v2",
+        "widthStyle": "width:47%",
+        "valText": "19 天",
+        "versionType": "版本更新"
+      },
+      {
+        "label": "Chef Please — Turkish Kitchen v2",
+        "widthStyle": "width:30%",
+        "valText": "12 天",
+        "versionType": "版本更新"
+      },
+      {
+        "label": "+1 Muscle to Crush Walls v2",
+        "widthStyle": "width:47%",
+        "valText": "19 天",
+        "versionType": "版本更新"
+      },
+      {
+        "label": "Mow the Isles v1",
+        "widthStyle": "width:47%",
+        "valText": "19 天",
         "versionType": "首版上线"
       }
     ]
