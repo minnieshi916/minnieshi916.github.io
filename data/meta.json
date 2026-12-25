@@ -1,32 +1,32 @@
 {
- "updated": "2026-12-24",
- "generated_at": "2026-12-24 09:01",
- "total_games": 3099,
- "seen_today": 1170,
- "with_movers": 1041,
- "new_today": 55,
- "total_plays": 7394086756,
- "coverage_genre": 88.1,
- "coverage_pub": 90.6,
+ "updated": "2026-12-25",
+ "generated_at": "2026-12-25 09:01",
+ "total_games": 3091,
+ "seen_today": 1144,
+ "with_movers": 1044,
+ "new_today": 72,
+ "total_plays": 7462907519,
+ "coverage_genre": 88.3,
+ "coverage_pub": 90.8,
  "coverage_date": 94.4,
- "with_id": 1170,
+ "with_id": 1144,
  "snapshot_points": 6,
  "stability": {
-  "pass1": 1103,
-  "pass2": 1105,
-  "overlap": 1099,
-  "only_pass1": 4,
-  "only_pass2": 6,
-  "jaccard": 99.1,
-  "merged": 1109
+  "pass1": 1078,
+  "pass2": 1077,
+  "overlap": 1073,
+  "only_pass1": 5,
+  "only_pass2": 4,
+  "jaccard": 99.17,
+  "merged": 1082
  },
- "delisted_count": 55,
- "base_date": "2026-12-23",
+ "delisted_count": 72,
+ "base_date": "2026-12-24",
  "win_days": {
   "1d": 1,
   "5d": 5,
   "8d": 8,
-  "15d": 13,
-  "21d": 22
+  "15d": 14,
+  "21d": 19
  }
 }
