@@ -92,8 +92,13 @@
     } else {
       moveHtml = `<span class="pct">${g.release_date || T('New', '新上架')}</span>`;
     }
-    return `<a class="card" href="#" data-gid="${g.id}">
-      <div class="thumb">${img}${rankBadge(g, m, idx)}<span class="badge-plays"><span class="play-tri">▶</span>${fmtPlays(g.plays)}</span></div>
+    const hasYt = /^Ugkx/.test(g.id || '');
+    const playBtn = hasYt
+      ? `<span class="card-play-btn" role="button" tabindex="0" data-yt="https://www.youtube.com/playables/${g.id}" title="${T('Play on YouTube Playables', '前往 YouTube Playables 试玩')}">▶ ${T('Play', '试玩')} ↗</span>`
+      : '';
+    const detailHref = (window.GAME_SLUGS && window.GAME_SLUGS[g.id]) ? `/game/${window.GAME_SLUGS[g.id]}.html` : '#';
+    return `<a class="card" href="${detailHref}" data-gid="${g.id}">
+      <div class="thumb">${img}${rankBadge(g, m, idx)}<span class="badge-plays"><span class="play-tri">▶</span>${fmtPlays(g.plays)}</span>${playBtn}</div>
       <div class="cname">${g.name}</div>
       <div class="cpub">${g.publisher && g.publisher !== 'Unknown' ? g.publisher : genreLabel(g.genre)}</div>
       <div class="cmove">${moveHtml}</div>
@@ -131,6 +136,7 @@
     ['/research', '▦', T('Research', '报告')],
     ['/mcp.html', '⚡', T('MCP API', 'MCP 接口')],
     ['/faq', '?', T('FAQ & Guides', '常见问题')],
+    ['/game-name-scorer', '★', T('Game Lab', '游戏实验室')],
   ];
   const buildSidebar = () => {
     const el = document.getElementById('sidebar');
@@ -174,7 +180,7 @@
       </div>`;
   };
   document.addEventListener('DOMContentLoaded', buildSidebar);
-  window.addEventListener('langchange', buildSidebar);
+  window.addEventListener('langchange', () => { buildSidebar(); initNavBadges(); });
 
   const initSearch = (onQuery) => {
     const input = document.querySelector('.search input');
@@ -276,8 +282,16 @@
 
   const bindCards = (gridEl, list) => {
     gridEl.addEventListener('click', e => {
+      const pb = e.target.closest('.card-play-btn');
+      if (pb && pb.dataset.yt) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.open(pb.dataset.yt, '_blank', 'noopener');
+        return;
+      }
       const c = e.target.closest('.card');
       if (!c) return;
+      if (e.metaKey || e.ctrlKey) return;
       e.preventDefault();
       const g = (list || window.CATALOG || []).find(x => x.id === c.dataset.gid);
       if (g) openDetail(g);
@@ -285,5 +299,58 @@
   };
 
   window.UI = { genreLabel, GENRE_EN, fmtPlays, fmtNum, fmtPct, spark, card, renderGrid, setNav, initSearch, ph, openDetail, bindCards };
-  document.addEventListener('DOMContentLoaded', setNav);
+
+  const initNavBadges = () => {
+    const path = location.pathname.replace(/\.html$/, '') || '/';
+    fetch('/data/freshness.json', { cache: 'no-cache' })
+      .then(r => r.ok ? r.json() : null)
+      .then(f => {
+        if (!f) return;
+        const daysSince = (iso) => {
+          if (!iso) return 999;
+          const d = new Date(iso + 'T00:00:00Z');
+          return Math.floor((Date.now() - d.getTime()) / 86400000);
+        };
+        if (path === '/research' || path.startsWith('/research/')) {
+          try { localStorage.setItem('pr_seen_research', f.latest_research || ''); } catch(e){}
+        }
+        if (path === '/blog' || path.startsWith('/blog/')) {
+          try { localStorage.setItem('pr_seen_blog', f.latest_blog || ''); } catch(e){}
+        }
+        if (path === '/faq' || path.startsWith('/faq/')) {
+          try { localStorage.setItem('pr_seen_faq', f.latest_faq || ''); } catch(e){}
+        }
+        if (path === '/game-name-scorer') {
+          try { localStorage.setItem('pr_seen_scorer', '2026-12-25'); } catch(e){}
+        }
+        const addPill = (hrefMatch, cls, label, dot) => {
+          const a = document.querySelector('#sidebar a[href="' + hrefMatch + '"]');
+          if (!a || a.querySelector('.nav-pill')) return;
+          const sp = document.createElement('span');
+          sp.className = 'nav-pill ' + cls;
+          sp.innerHTML = (dot ? '<i class="nav-dot"></i>' : '') + label;
+          a.appendChild(sp);
+        };
+        const seenR = (()=>{ try { return localStorage.getItem('pr_seen_research') || ''; } catch(e){ return ''; } })();
+        const seenB = (()=>{ try { return localStorage.getItem('pr_seen_blog') || ''; } catch(e){ return ''; } })();
+        const seenF = (()=>{ try { return localStorage.getItem('pr_seen_faq') || ''; } catch(e){ return ''; } })();
+
+        if (f.latest_research && daysSince(f.latest_research) <= 7 && seenR !== f.latest_research) {
+          addPill('/research', 'new', 'NEW', true);
+        }
+        if (f.latest_blog && daysSince(f.latest_blog) <= 7 && seenB !== f.latest_blog) {
+          addPill('/blog', 'new', 'NEW', true);
+        }
+        if (f.latest_faq && daysSince(f.latest_faq) <= 10 && seenF !== f.latest_faq) {
+          addPill('/faq', 'new', 'NEW', true);
+        }
+        const seenS = (()=>{ try { return localStorage.getItem('pr_seen_scorer') || ''; } catch(e){ return ''; } })();
+        if (daysSince('2026-12-25') <= 10 && seenS !== '2026-12-25') {
+          addPill('/game-name-scorer', 'new', 'NEW', true);
+        }
+      }).catch(()=>{});
+  };
+  document.addEventListener('DOMContentLoaded', () => { setNav(); initNavBadges(); });
+
 })();
+
