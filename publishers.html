@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Playables Publisher Leaderboard &amp; Studio Rankings</title>
+<link rel="icon" type="image/svg+xml" href="/img/playables-radar-logo.svg">
+<meta name="description" content="Compare 380+ studios on YouTube Playables Game Radar. See live title counts, cumulative plays, daily growth velocity, and top hit games by publisher.">
+<meta property="og:title" content="YouTube Playables Publisher Leaderboard &amp; Studio Rankings"><meta property="og:description" content="Compare 380+ studios on YouTube Playables Game Radar. See live title counts, cumulative plays, daily growth velocity, and top hit games by publisher."><meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css?v=light17">
+<link rel="canonical" href="https://goviraltrend.com/youtube-playables-publishers">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://goviraltrend.com/publishers.html#webpage",
+      "url": "https://goviraltrend.com/publishers.html",
+      "name": "YouTube Playables Publisher Leaderboard & Studio Rankings",
+      "description": "Compare 380+ studios on YouTube Playables Game Radar. See live title counts, cumulative plays, daily growth velocity, and top hit games by publisher.",
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://goviraltrend.com/publishers.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Who are the largest publishers on YouTube Playables?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Playgama, Mediacube, Voodoo, Bazooka Limited, and Azur Games lead the YouTube Playables catalog in live title volume and cumulative plays, tracked daily on this leaderboard."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is publisher daily growth calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Daily growth sums the play-count delta across all live titles owned by a studio over the active snapshot window, then divides by the number of days in that window."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can a studio publish or port games to YouTube Playables?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "HTML5 and WebGL studios can partner with experienced Playables porting teams for SDK integration, optimization, and launch prep. Reach out via the Contact page for porting support."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <a class="logo" href="/"><img class="brand-mark" src="/img/playables-radar-logo.svg" alt="Playables Radar" width="26" height="26">Playables Radar</a>
+  <div class="nav-label">Explore</div>
+  <a class="nav-item" href="/"><span class="ico">⇅</span>Rank movers</a>
+  <a class="nav-item" href="/?view=fastest"><span class="ico">↗</span>Fastest growing</a>
+  <a class="nav-item" href="/youtube-playables-new-games"><span class="ico">✦</span>New releases</a>
+  <a class="nav-item" href="/youtube-playables-publishers"><span class="ico">▤</span>Publishers</a>
+  <a class="nav-item" href="/youtube-playables-genres"><span class="ico">◫</span>Genres</a>
+  <a class="nav-item" href="/blog"><span class="ico">✎</span>Blog</a>
+  <a class="nav-item" href="/research"><span class="ico">▦</span>Research</a>
+  <a class="nav-item" href="/mcp.html"><span class="ico">⚡</span>MCP API</a>
+  <a class="nav-item" href="/faq"><span class="ico">?</span>FAQ &amp; Guides</a>
+  <a class="nav-item" href="/game-name-scorer"><span class="ico">★</span>Game Lab</a>
+  <div class="nav-label">Company</div>
+  <a class="nav-cta" href="/contact"><span class="ico">✉</span><span>Contact us</span><span class="cta-arr">→</span></a>
+  <div class="sidebar-foot">
+    <div class="sf-links">
+      <a href="/about">About Us</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/dmca">DMCA</a>
+      <a href="/disclaimer">Disclaimer</a>
+      <a href="/contact">Contact</a>
+    </div>
+    <div class="sf-note">© 2026 Playables Radar · Independent tracker, not affiliated with YouTube or Google.</div>
+  </div>
+</aside>
+<main class="main">
+  <div class="topbar">
+    <div class="search"><span class="sico">⌕</span><input type="search" placeholder="Search publishers" data-zh-ph="搜索发行商" autocomplete="off"></div>
+    <div class="meta-top" id="metaTop"></div>
+  </div>
+
+  <div class="page-head">
+    <h1 data-zh="YouTube Playables 发行商排行榜">YouTube Playables Publisher Leaderboard</h1>
+    <p class="lead-answer" data-zh="横向对比 380+ 家 YouTube Playables 发行商与工作室：按累计游玩量、在架游戏数或日均增速排序，查看每家公司的头部爆款与主攻品类。">Compare 380+ studios publishing on YouTube Playables. Sort the leaderboard by cumulative plays, live title count, or daily play velocity, and inspect each publisher's top-performing game and core genre.</p>
+    <div class="sub" id="sub"></div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="tabs" id="sort">
+    <button class="tab active" data-s="plays" data-zh="按累计游玩">By total plays</button>
+    <button class="tab" data-s="games" data-zh="按在架款数">By live titles</button>
+    <button class="tab" data-s="ppd_8d" data-zh="按日均新增">By daily growth</button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:34px">#</th>
+          <th data-zh="发行商">Publisher</th>
+          <th class="num" data-zh="在架款数">Live titles</th>
+          <th class="num" data-zh="累计游玩">Total plays</th>
+          <th class="num" id="thPpd">Daily growth</th>
+          <th data-zh="头部产品">Top title</th>
+          <th data-zh="主要类型">Main genre</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <section class="seo-sections" aria-label="Publisher leaderboard guide and FAQ">
+    <div class="seo-sec">
+      <h2>YouTube Playables publisher rankings FAQ</h2>
+      <div class="seo-faq">
+        <div class="seo-faq-item">
+          <h3>Who are the largest publishers on YouTube Playables?</h3>
+          <p>High-volume HTML5 publishers such as Playgama, Mediacube, Voodoo, and Bazooka Limited lead in live catalog count and cumulative plays. Use the tabs above to switch between total plays, live titles, and daily velocity.</p>
+        </div>
+        <div class="seo-faq-item">
+          <h3>How is publisher daily growth calculated?</h3>
+          <p>We aggregate the play-count gains of every tracked title attributed to a studio over the active window and divide by days elapsed, highlighting which studios are actually scaling right now.</p>
+        </div>
+        <div class="seo-faq-item">
+          <h3>Want to benchmark your studio or port a title?</h3>
+          <p>Check our weekly <a href="https://goviraltrend.com/research.html">Publisher Watch reports</a> for 34-studio Shorts and launch velocity, or <a href="https://goviraltrend.com/contact.html">contact us</a> for HTML5 porting inquiries.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- SEO-FOOTER-START -->
+<footer class="seo-foot" style="margin-top:56px;padding-top:22px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;display:grid;gap:14px">
+  <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+    <strong style="color:#0f172a">Directory:</strong>
+    <a href="/">YouTube Playables Games List</a>
+    <a href="/youtube-playables-new-games">New YouTube Playables Games</a>
+    <a href="/youtube-playables-publishers">YouTube Playables Publishers</a>
+    <a href="/youtube-playables-genres">YouTube Playables Genres</a>
+    <a href="/blog">Blog</a>
+    <a href="/research">Research hub</a>
+    <a href="/mcp.html">MCP API</a>
+    <a href="/faq">FAQ &amp; How-To Guides</a>
+    <a href="/game-name-scorer">Game Lab</a>
+    <a href="/about">About Us</a>
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/contact">Contact Us</a>
+    <a href="/dmca">DMCA &amp; Copyright Policy</a>
+    <a href="/disclaimer">Disclaimer</a>
+    <a href="/terms">Terms and Conditions</a>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center">
+    <strong style="color:#0f172a">Latest game reports:</strong>
+    <a href="/blog/youtube-playables-game-report-2026-12-27.html">YouTube Playables Game Report (Dec 27, 2026): 0 New Games</a><a href="/blog/youtube-playables-game-report-2026-12-20.html">YouTube Playables Game Report (Dec 20, 2026): 0 New Games</a><a href="/blog/youtube-playables-game-report-2026-12-06.html">YouTube Playables Game Report (Dec 06, 2026): 81 New Games</a>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center">
+    <strong style="color:#0f172a">Latest research:</strong>
+    <a href="/research/youtube-playables-top10-followup-2026-12-27.html">YouTube Playables Top 10 Velocity Report (Dec 27, 2026)</a><a href="/research/youtube-playables-top10-followup-2026-12-20.html">YouTube Playables Top 10 Velocity Report (Dec 20, 2026)</a><a href="/research/youtube-playables-top10-followup-2026-12-14.html">YouTube Playables Top 10 Velocity Report (Dec 14, 2026)</a><a href="/research/youtube-playables-top10-followup-2026-12-13.html">YouTube Playables Top 10 Velocity Report (Dec 13, 2026)</a><a href="/research/youtube-playables-top10-followup-2026-12-06.html">YouTube Playables Top 10 Velocity Report (Dec 06, 2026)</a><a href="/research/youtube-playables-top10-followup-2026-12-02.html">YouTube Playables Top 10 Velocity Report (Dec 02, 2026)</a>
+  </div>
+</footer>
+<!-- SEO-FOOTER-END -->
+</main>
+
+<script src="data/meta.js"></script>
+<script src="data/publishers.js"></script>
+<script src="data/catalog.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js?v=light19"></script>
+<script>
+(function () {
+  const P = (window.PUBLISHERS || []).filter(p => p.name !== 'Unknown');
+  const M = window.META || {};
+  let sortBy = 'plays', q = '';
+
+  const T = (en, zh) => I18N.t(en, zh);
+
+  const totalGames = (window.CATALOG || []).length;
+  const known = P.reduce((s, p) => s + p.games, 0);
+  const top = P[0];
+  const fastest = [...P].sort((a, b) => b.ppd_8d - a.ppd_8d)[0];
+
+  function renderHead() {
+    document.getElementById('metaTop').textContent = T('Updated ', '数据更新 ') + (M.updated || '—');
+    document.getElementById('sub').innerHTML =
+      '<b>' + P.length + '</b> ' + T('publishers with a known name', '家有署名的发行商') + ' · ' +
+      T('covering ', '覆盖 ') + known + ' / ' + totalGames + ' ' + T('live titles (', '款在架游戏（') +
+      Math.round(known / totalGames * 100) + '%)' + T(' · the rest are older titles without publisher data', ' · 其余为老游戏，发行商信息未采集');
+
+    const wd = (M.win_days && M.win_days['8d']) || 8;
+    const thPpd = document.getElementById('thPpd');
+    if (thPpd) thPpd.textContent = T(`Daily growth (${wd}d)`, `日均新增 (${wd}天)`);
+    document.getElementById('stats').innerHTML = `
+      <div class="stat"><div class="k">${T('Top publisher', '头部发行商')}</div><div class="v" style="font-size:18px">${top.name}</div><div class="d">${UI.fmtPlays(top.plays)} ${T('total plays', '累计游玩')}</div></div>
+      <div class="stat"><div class="k">${T('Fastest growing', '日均增速最快')}</div><div class="v" style="font-size:18px">${fastest.name}</div><div class="d up">+${UI.fmtPlays(fastest.ppd_8d)}${T('/day', '/天')} · ${T('last ' + wd + ' days', '近 ' + wd + ' 天')}</div></div>
+      <div class="stat"><div class="k">${T('Top 10 publishers', 'TOP10 发行商')}</div><div class="v">${Math.round(P.slice(0, 10).reduce((s, p) => s + p.plays, 0) / P.reduce((s, p) => s + p.plays, 0) * 100)}%</div><div class="d">${T('of identified plays', '占已识别游玩量')}</div></div>`;
+  }
+  renderHead();
+
+  function render() {
+    let list = P.filter(p => !q || p.name.toLowerCase().includes(q));
+    list = [...list].sort((a, b) => b[sortBy] - a[sortBy]);
+    document.getElementById('rows').innerHTML = list.map((p, i) => `
+      <tr>
+        <td class="num" style="color:var(--dim)">${i + 1}</td>
+        <td><span class="gname">${p.name}</span></td>
+        <td class="num">${p.games}</td>
+        <td class="num">${UI.fmtPlays(p.plays)}</td>
+        <td class="num ${p.ppd_8d > 0 ? 'up' : ''}">${p.ppd_8d > 0 ? '+' + UI.fmtPlays(p.ppd_8d) + T('/day', '/天') : '—'}</td>
+        <td><span class="gname" style="font-weight:400">${p.top_game}</span> <span class="gsub">${UI.fmtPlays(p.top_plays)}</span></td>
+        <td>${p.genres.map(g => '<span class="pill">' + UI.genreLabel(g[0]) + '</span>').join(' ')}</td>
+      </tr>`).join('') || ('<tr><td colspan="7" class="empty">' + T('No results.', '没有匹配结果') + '</td></tr>');
+  }
+
+  document.getElementById('sort').addEventListener('click', e => {
+    const b = e.target.closest('.tab'); if (!b) return;
+    sortBy = b.dataset.s;
+    document.querySelectorAll('#sort .tab').forEach(x => x.classList.toggle('active', x === b));
+    render();
+  });
+  UI.initSearch(v => { q = v; render(); });
+  render();
+  window.addEventListener('langchange', () => { renderHead(); render(); });
+})();
+</script>
+</body>
+</html>
