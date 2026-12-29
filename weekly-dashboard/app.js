@@ -2051,6 +2051,7 @@ ${actions}
   }
 
   let classicsFilter = "all";
+  let classicsYear = "all";
   let classicsSearch = "";
 
   function renderClassics() {
@@ -2075,14 +2076,33 @@ ${actions}
         </div>`).join("");
     }
 
+    const yearMatched = data.items.filter((it) => {
+      const y = String(it.year || "");
+      if (classicsYear === "all") return true;
+      if (classicsYear === "pre2020") return y < "2020";
+      return y === classicsYear;
+    });
+
+    // Dynamically update filter pill counts for the selected year
+    const pillLabels = {
+      all: `全部 (${yearMatched.length})`,
+      Roblox: `🎮 Roblox (${yearMatched.filter((x) => x.platform === "Roblox").length})`,
+      H5: `🌐 H5 (${yearMatched.filter((x) => x.platform.startsWith("H5")).length})`,
+      P0: `🔥 P0 立项 (${yearMatched.filter((x) => x.priority === "P0").length})`,
+      DNA: `🎯 契合我方/风口 (${yearMatched.filter((x) => x.dnaTag.includes("我方") || x.dnaTag.includes("风口")).length})`
+    };
+    document.querySelectorAll("#classicsFilter .pill-btn").forEach((b) => {
+      if (pillLabels[b.dataset.cf]) b.textContent = pillLabels[b.dataset.cf];
+    });
+
     const q = classicsSearch.trim().toLowerCase();
-    const list = data.items.filter((it) => {
+    const list = yearMatched.filter((it) => {
       if (classicsFilter === "Roblox" && it.platform !== "Roblox") return false;
       if (classicsFilter === "H5" && !it.platform.startsWith("H5")) return false;
       if (classicsFilter === "P0" && it.priority !== "P0") return false;
       if (classicsFilter === "DNA" && !(it.dnaTag.includes("我方") || it.dnaTag.includes("风口"))) return false;
       if (q) {
-        const hay = `${it.name} ${it.cnName} ${it.genre} ${it.dnaTag} ${it.whyClassic} ${it.whyPlayables} ${it.adaptPlan}`.toLowerCase();
+        const hay = `${it.name} ${it.cnName} ${it.year} ${it.genre} ${it.dnaTag} ${it.whyClassic} ${it.whyPlayables} ${it.adaptPlan}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -2141,6 +2161,13 @@ ${actions}
       renderClassics();
     });
   });
+  const classicsYearEl = document.getElementById("classicsYearFilter");
+  if (classicsYearEl) {
+    classicsYearEl.addEventListener("change", (e) => {
+      classicsYear = e.target.value;
+      renderClassics();
+    });
+  }
   const classicsSearchEl = document.getElementById("classicsSearch");
   if (classicsSearchEl) {
     classicsSearchEl.addEventListener("input", (e) => {

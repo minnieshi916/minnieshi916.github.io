@@ -938,12 +938,23 @@
             </div>
             <div class="table-controls" style="margin-bottom:14px;">
               <input type="text" class="search-input" id="classicsSearch" placeholder="搜索游戏名、题材、改造建议或基因标签..." />
+              <select id="classicsYearFilter" style="padding:7px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fff;font-size:13px;font-weight:700;color:#1e293b;cursor:pointer;outline:none;min-width:175px;">
+                <option value="all">📅 全部年份 (79款)</option>
+                <option value="2026">🔥 2026 年爆款 (10款)</option>
+                <option value="2025">🔥 2025 年爆款 (10款)</option>
+                <option value="2024">📅 2024 年爆款 (10款)</option>
+                <option value="2023">📅 2023 年爆款 (10款)</option>
+                <option value="2022">📅 2022 年爆款 (10款)</option>
+                <option value="2021">📅 2021 年爆款 (10款)</option>
+                <option value="2020">📅 2020 年爆款 (10款)</option>
+                <option value="pre2020">🏛️ 2019 及更早经典 (9款)</option>
+              </select>
               <div class="filter-pills" id="classicsFilter">
-                <button class="pill-btn active" data-cf="all">全部 (18)</button>
-                <button class="pill-btn" data-cf="Roblox">🎮 Roblox 亿级经典 (9)</button>
-                <button class="pill-btn" data-cf="H5">🌐 H5 历史顶流 (9)</button>
-                <button class="pill-btn" data-cf="P0">🔥 P0 立刻立项 (10)</button>
-                <button class="pill-btn" data-cf="DNA">🎯 契合我方/风口基因</button>
+                <button class="pill-btn active" data-cf="all">全部</button>
+                <button class="pill-btn" data-cf="Roblox">🎮 Roblox</button>
+                <button class="pill-btn" data-cf="H5">🌐 H5</button>
+                <button class="pill-btn" data-cf="P0">🔥 P0 立项</button>
+                <button class="pill-btn" data-cf="DNA">🎯 契合我方/风口</button>
               </div>
             </div>
             <div class="pick-grid" id="classicsGrid"></div>
