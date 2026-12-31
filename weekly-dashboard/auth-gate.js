@@ -4,7 +4,7 @@
   const TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
   const currentScript = document.currentScript;
   const MODE = (currentScript && currentScript.getAttribute("data-mode")) || "main";
-  const BUILD_TS = "1798678893733";
+  const BUILD_TS = "1798680989495";
 
   const MAIN_DATA_FILES = [
     "data/weekly-data.enc.json",
