@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YouTube Playables MCP Server | Playables Game Radar API</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/svg+xml" href="/img/playables-radar-logo.svg">
-<meta name="description" content="Connect Claude, Cursor, ChatGPT, or Antigravity to the live YouTube Playables Game Radar MCP server (2,900+ games, 380+ studios, updated daily).">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="description" content="Connect Claude, Cursor, ChatGPT, or Antigravity to the live YouTube Playables Game Radar MCP server (3,500+ games, 380+ studios, updated daily).">
 <meta property="og:title" content="YouTube Playables MCP Server | Playables Game Radar API">
-<meta property="og:description" content="Connect Claude, Cursor, ChatGPT, or Antigravity to the live YouTube Playables Game Radar MCP server (2,900+ games, 380+ studios, updated daily).">
+<meta property="og:description" content="Connect Claude, Cursor, ChatGPT, or Antigravity to the live YouTube Playables Game Radar MCP server (3,500+ games, 380+ studios, updated daily).">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://goviraltrend.com/mcp.html">
-<link rel="canonical" href="https://goviraltrend.com/mcp.html">
+<link rel="canonical" href="https://goviraltrend.com/mcp-server">
 <link rel="stylesheet" href="/assets/style.css?v=light17">
 <script type="application/ld+json">
 {
@@ -44,6 +47,7 @@
 .mcp-tool-desc{font-size:13px;color:#475569;line-height:1.55;margin-bottom:8px}
 .mcp-tool-ex{font-size:12px;color:#64748b;background:#ffffff;border:1px solid #e2e8f0;border-radius:7px;padding:7px 10px}
 </style>
+<link rel="alternate" type="application/rss+xml" title="Playables Radar RSS Feed" href="https://goviraltrend.com/feed.xml">
 </head>
 <body>
 <aside class="sidebar" id="sidebar">
@@ -51,12 +55,14 @@
   <div class="nav-label">Explore</div>
   <a class="nav-item" href="/"><span class="ico">⇅</span>Rank movers</a>
   <a class="nav-item" href="/?view=fastest"><span class="ico">↗</span>Fastest growing</a>
+  <a class="nav-item" href="/best-youtube-playables-games"><span class="ico">🏆</span>Best Games</a>
+  <a class="nav-item" href="/monthly"><span class="ico">◷</span>Monthly Trends</a>
   <a class="nav-item" href="/youtube-playables-new-games"><span class="ico">✦</span>New releases</a>
   <a class="nav-item" href="/youtube-playables-publishers"><span class="ico">▤</span>Publishers</a>
   <a class="nav-item" href="/youtube-playables-genres"><span class="ico">◫</span>Genres</a>
   <a class="nav-item" href="/blog"><span class="ico">✎</span>Blog</a>
   <a class="nav-item" href="/research"><span class="ico">▦</span>Research</a>
-  <a class="nav-item" href="/mcp.html"><span class="ico">⚡</span>MCP API</a>
+  <a class="nav-item" href="/mcp-server"><span class="ico">⚡</span>MCP API</a>
   <a class="nav-item" href="/faq"><span class="ico">?</span>FAQ &amp; Guides</a>
   <a class="nav-item" href="/game-name-scorer"><span class="ico">★</span>Game Lab</a>
   <div class="nav-label">Company</div>
@@ -84,7 +90,7 @@
       <div>
         <div class="mcp-eyebrow" data-zh="AI 实时数据接口 · MCP">Model Context Protocol (MCP)</div>
         <h1 data-zh="YouTube Playables MCP 数据服务">YouTube Playables Radar MCP</h1>
-        <p data-zh="把 Playables Radar 每日更新的 2,900+ 游戏榜单、380+ 发行商与周报直接接入 Claude、Cursor、Antigravity 或你的自建 AI Agent。采用 API Token 授权访问，欢迎联系我们申请测试密钥。">Connect Claude, Cursor, Antigravity, or any MCP-compatible AI agent directly to our daily YouTube Playables dataset (2,900+ games, 380+ studios, and weekly reports). Token-gated access — request an API key via Contact us.</p>
+        <p data-zh="把 Playables Radar 每日更新的 3,500+ 游戏榜单、380+ 发行商与周报直接接入 Claude、Cursor、Antigravity 或你的自建 AI Agent。采用 API Token 授权访问，欢迎联系我们申请测试密钥。">Connect Claude, Cursor, Antigravity, or any MCP-compatible AI agent directly to our daily YouTube Playables dataset (3,500+ games, 380+ studios, and weekly reports). Token-gated access — request an API key via Contact us.</p>
       </div>
       <div class="ct-sla-pill">
         <span class="ct-sla-dot"></span>
@@ -141,7 +147,7 @@
         </div>
         <div class="mcp-tool">
           <div class="mcp-tool-name">search_games</div>
-          <div class="mcp-tool-desc">Search all 2,900+ tracked YouTube Playables titles by keyword, publisher, or genre.</div>
+          <div class="mcp-tool-desc">Search all 3,500+ tracked YouTube Playables titles by keyword, publisher, or genre.</div>
           <div class="mcp-tool-ex">"Find all Obby or ASMR games currently on YouTube Playables."</div>
         </div>
         <div class="mcp-tool">
@@ -182,12 +188,14 @@
   <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
     <strong style="color:#0f172a">Directory:</strong>
     <a href="/">YouTube Playables Games List</a>
+    <a href="/best-youtube-playables-games">Best YouTube Playables Games</a>
+    <a href="/monthly">Monthly Trends</a>
     <a href="/youtube-playables-new-games">New YouTube Playables Games</a>
     <a href="/youtube-playables-publishers">YouTube Playables Publishers</a>
     <a href="/youtube-playables-genres">YouTube Playables Genres</a>
     <a href="/blog">Blog</a>
     <a href="/research">Research hub</a>
-    <a href="/mcp.html">MCP API</a>
+    <a href="/mcp-server">MCP API</a>
     <a href="/faq">FAQ &amp; How-To Guides</a>
     <a href="/game-name-scorer">Game Lab</a>
     <a href="/about">About Us</a>
@@ -196,6 +204,18 @@
     <a href="/dmca">DMCA &amp; Copyright Policy</a>
     <a href="/disclaimer">Disclaimer</a>
     <a href="/terms">Terms and Conditions</a>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center">
+    <strong style="color:#0f172a">Best games guides:</strong>
+    <a href="/best-youtube-playables-asmr-games">ASMR Games</a>
+    <a href="/best-youtube-playables-obby-games">Obby &amp; +1 Games</a>
+    <a href="/best-youtube-playables-puzzle-games">Puzzle Games</a>
+    <a href="/best-youtube-playables-simulation-games">Simulation Games</a>
+    <a href="/best-youtube-playables-racing-games">Racing Games</a>
+    <a href="/best-youtube-playables-arcade-games">Arcade Games</a>
+    <a href="/best-youtube-playables-action-games">Action Games</a>
+    <a href="/best-youtube-playables-sports-games">Sports Games</a>
+    <a href="/feed.xml">RSS Feed</a>
   </div>
   <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center">
     <strong style="color:#0f172a">Latest game reports:</strong>
@@ -209,7 +229,7 @@
 <!-- SEO-FOOTER-END -->
 </main>
 <script src="/assets/i18n.js"></script>
-<script src="/assets/app.js?v=light19"></script>
+<script src="/assets/app.js?v=light22"></script>
 <script>
 (function () {
   function wireCopy(btnId, text) {
@@ -275,3 +295,4 @@
 </script>
 </body>
 </html>
+

@@ -26,15 +26,17 @@
 
   const fmtPlays = (n) => {
     if (!n && n !== 0) return '—';
+    const sign = n < 0 ? '−' : '';
+    const a = Math.abs(n);
     if (isZh()) {
-      if (n >= 1e8) return (n / 1e8).toFixed(n >= 1e9 ? 2 : 1).replace(/\.0$/, '') + '亿';
-      if (n >= 1e4) return Math.round(n / 1e4) + '万';
-      return String(n);
+      if (a >= 1e8) return sign + (a / 1e8).toFixed(a >= 1e9 ? 2 : 1).replace(/\.0$/, '') + '亿';
+      if (a >= 1e4) return sign + Math.round(a / 1e4) + '万';
+      return sign + String(a);
     }
-    if (n >= 1e9) return (n / 1e9).toFixed(n >= 1e10 ? 1 : 2).replace(/\.0+$/, '') + 'B';
-    if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 1 : 1).replace(/\.0$/, '') + 'M';
-    if (n >= 1e3) return Math.round(n / 1e3) + 'K';
-    return String(n);
+    if (a >= 1e9) return sign + (a / 1e9).toFixed(a >= 1e10 ? 1 : 2).replace(/\.0+$/, '') + 'B';
+    if (a >= 1e6) return sign + (a / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
+    if (a >= 1e3) return sign + Math.round(a / 1e3) + 'K';
+    return sign + String(a);
   };
   const fmtNum = (n) => (n || 0).toLocaleString('en-US');
   const fmtPct = (p) => {
@@ -129,12 +131,14 @@
   const NAV = () => [
     ['/', '⇅', T('Rank movers', '排名变化')],
     ['/?view=fastest', '↗', T('Fastest growing', '增速最快')],
+    ['/best-youtube-playables-games', '🏆', T('Best Games', '最佳游戏榜')],
+    ['/monthly', '◷', T('Monthly trends', '月度趋势')],
     ['/youtube-playables-new-games', '✦', T('New releases', '新游')],
     ['/youtube-playables-publishers', '▤', T('Publishers', '发行商')],
     ['/youtube-playables-genres', '◫', T('Genres', '类型')],
     ['/blog', '✎', T('Blog', '博客')],
     ['/research', '▦', T('Research', '报告')],
-    ['/mcp.html', '⚡', T('MCP API', 'MCP 接口')],
+    ['/mcp-server', '⚡', T('MCP API', 'MCP 接口')],
     ['/faq', '?', T('FAQ & Guides', '常见问题')],
     ['/game-name-scorer', '★', T('Game Lab', '游戏实验室')],
   ];
@@ -155,6 +159,8 @@
           || (path.startsWith('/blog/') && base === '/blog')
           || (path.startsWith('/research/') && base === '/research')
           || (path.startsWith('/faq/') && base === '/faq')
+          || (path.startsWith('/monthly/') && base === '/monthly')
+          || (path === '/mcp' && base === '/mcp-server')
           || (path.startsWith('/publisher/') && base === '/youtube-playables-publishers')
           || (path.startsWith('/game/') && base === '/' && !isFastestLink);
       }

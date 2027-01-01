@@ -263,6 +263,17 @@
 .ns-dev-gen-btn:disabled{opacity:.65;cursor:wait}
 .ns-dr-col-list{margin:6px 0 0;padding-left:0;list-style:none;font-size:12px;color:#475569;line-height:1.6}
 .ns-dr-col-list li{display:flex;align-items:center;gap:6px}
+.ns-rg-group-lab{font-size:10.5px;font-weight:700;color:#475569;letter-spacing:.01em;margin:4px 0 5px;display:flex;align-items:center;gap:5px}
+.ns-rg-group-lab.unp{color:#047857}
+.ns-rg-group-lab.ply{color:#1d4ed8;margin-top:10px}
+.ns-unp-pill{font-size:9px;font-weight:700;padding:1px 5px;border-radius:4px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+.ns-theme-lock{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;padding:2px 8px;border-radius:999px;margin-bottom:8px}
+.ns-arch-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.ns-arch-chip{border:1px solid #cbd5e1;background:#ffffff;color:#334155;font-size:11px;font-weight:600;padding:5px 9px;border-radius:7px;cursor:pointer;transition:all .14s}
+.ns-arch-chip:hover{border-color:#94a3b8;color:#0f172a;background:#f8fafc}
+.ns-arch-chip.active{background:#0f172a;border-color:#0f172a;color:#ffffff}
+.ns-bp-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:9px 11px;font-size:11.5px;line-height:1.5;color:#334155;display:grid;gap:5px}
+.ns-bp-row b{color:#0f172a}
 
 @media (max-width:1120px){
   .ns-fb-row{grid-template-columns:116px 1fr 1fr auto auto}
@@ -281,6 +292,7 @@
   .ns-cand-list,.ns-launch-grid,.ns-fb-row{grid-template-columns:1fr}
 }
 </style>
+<link rel="alternate" type="application/rss+xml" title="Playables Radar RSS Feed" href="https://goviraltrend.com/feed.xml">
 </head>
 <body>
 <aside class="sidebar" id="sidebar">
@@ -288,12 +300,14 @@
   <div class="nav-label">Explore</div>
   <a class="nav-item" href="/"><span class="ico">⇅</span>Rank movers</a>
   <a class="nav-item" href="/?view=fastest"><span class="ico">↗</span>Fastest growing</a>
+  <a class="nav-item" href="/best-youtube-playables-games"><span class="ico">🏆</span>Best Games</a>
+  <a class="nav-item" href="/monthly"><span class="ico">◷</span>Monthly Trends</a>
   <a class="nav-item" href="/youtube-playables-new-games"><span class="ico">✦</span>New releases</a>
   <a class="nav-item" href="/youtube-playables-publishers"><span class="ico">▤</span>Publishers</a>
   <a class="nav-item" href="/youtube-playables-genres"><span class="ico">◫</span>Genres</a>
   <a class="nav-item" href="/blog"><span class="ico">✎</span>Blog</a>
   <a class="nav-item" href="/research"><span class="ico">▦</span>Research</a>
-  <a class="nav-item" href="/mcp.html"><span class="ico">⚡</span>MCP API</a>
+  <a class="nav-item" href="/mcp-server"><span class="ico">⚡</span>MCP API</a>
   <a class="nav-item" href="/faq"><span class="ico">?</span>FAQ &amp; Guides</a>
   <a class="nav-item" href="/game-name-scorer"><span class="ico">★</span>Game Lab</a>
   <div class="nav-label">Company</div>
@@ -438,12 +452,14 @@
   <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
     <strong style="color:#0f172a">Directory:</strong>
     <a href="/">YouTube Playables Games List</a>
+    <a href="/best-youtube-playables-games">Best YouTube Playables Games</a>
+    <a href="/monthly">Monthly Trends</a>
     <a href="/youtube-playables-new-games">New YouTube Playables Games</a>
     <a href="/youtube-playables-publishers">YouTube Playables Publishers</a>
     <a href="/youtube-playables-genres">YouTube Playables Genres</a>
     <a href="/blog">Blog</a>
     <a href="/research">Research hub</a>
-    <a href="/mcp.html">MCP API</a>
+    <a href="/mcp-server">MCP API</a>
     <a href="/faq">FAQ &amp; How-To Guides</a>
     <a href="/game-name-scorer">Game Lab</a>
     <a href="/about">About Us</a>
@@ -452,6 +468,18 @@
     <a href="/dmca">DMCA &amp; Copyright Policy</a>
     <a href="/disclaimer">Disclaimer</a>
     <a href="/terms">Terms and Conditions</a>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center">
+    <strong style="color:#0f172a">Best games guides:</strong>
+    <a href="/best-youtube-playables-asmr-games">ASMR Games</a>
+    <a href="/best-youtube-playables-obby-games">Obby &amp; +1 Games</a>
+    <a href="/best-youtube-playables-puzzle-games">Puzzle Games</a>
+    <a href="/best-youtube-playables-simulation-games">Simulation Games</a>
+    <a href="/best-youtube-playables-racing-games">Racing Games</a>
+    <a href="/best-youtube-playables-arcade-games">Arcade Games</a>
+    <a href="/best-youtube-playables-action-games">Action Games</a>
+    <a href="/best-youtube-playables-sports-games">Sports Games</a>
+    <a href="/feed.xml">RSS Feed</a>
   </div>
   <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center">
     <strong style="color:#0f172a">Latest game reports:</strong>
@@ -480,7 +508,7 @@
 
 <script src="/data/trends.js"></script>
 <script src="/assets/i18n.js"></script>
-<script src="/assets/app.js?v=light19"></script>
+<script src="/assets/app.js?v=light22"></script>
 <script>
 (function(){
   const geoSelect = document.getElementById('geoSelect');
@@ -495,11 +523,12 @@
   const drawer = document.getElementById('detailDrawer');
   const backdrop = document.getElementById('drawerBackdrop');
 
-  const CACHE_STORE_KEY = 'pr_ns_cache_v6';
-  const LAST_KEY = 'pr_ns_last_v6';
+  const CACHE_STORE_KEY = 'pr_ns_cache_v7';
+  const LAST_KEY = 'pr_ns_last_v7';
   const LS_TTL_MS = 24 * 3600 * 1000;
   const MAX_LS_ITEMS = 6;
   const resultCache = new Map();
+  const selectedArchByIdx = new Map();
   let lastRenderedData = null;
   let activeDrawerIdx = null;
 
@@ -535,17 +564,23 @@
     return String(n);
   }
 
-  const DEV_CACHE_KEY = 'pr_ns_devprompt_v1';
+  const DEV_CACHE_KEY = 'pr_ns_devprompt_v2';
   const DEV_CACHE_TTL_MS = 7 * 24 * 3600 * 1000;
   const MAX_DEV_CACHE = 15;
   const devPromptMem = new Map();
 
-  function _devCacheKey(c, d){
+  function _getSelectedArchId(c, idx){
+    if (idx !== undefined && selectedArchByIdx.has(idx)) return selectedArchByIdx.get(idx);
+    const bp = (c && c.gameplay_blueprint) || {};
+    return bp.recommended_id || ((bp.options && bp.options[0] && bp.options[0].id) || '');
+  }
+  function _devCacheKey(c, d, archId){
     const t = (c && c.title || '').trim().toLowerCase();
     const kw = (c && c.target_keyword || t).trim().toLowerCase();
     const f = (d && d.features || '').trim().toLowerCase();
     const g = (d && d.geo_code || ((d && d.geo === 'US') ? 'us' : 'global')).toLowerCase();
-    return `${t}|${kw}|${f}|${g}|en_v1`;
+    const a = (archId || (c && c.gameplay_blueprint && c.gameplay_blueprint.recommended_id) || '').toLowerCase();
+    return `${t}|${kw}|${f}|${g}|${a}|en_v2`;
   }
   function _readDevStore(){
     try {
@@ -558,8 +593,8 @@
       return out;
     } catch (e) { return {}; }
   }
-  function _getCachedDevPrompt(c, d){
-    const k = _devCacheKey(c, d);
+  function _getCachedDevPrompt(c, d, archId){
+    const k = _devCacheKey(c, d, archId);
     if (devPromptMem.has(k)) return devPromptMem.get(k);
     const hit = _readDevStore()[k];
     if (hit && hit.prompt) {
@@ -568,8 +603,8 @@
     }
     return '';
   }
-  function _saveCachedDevPrompt(c, d, promptText){
-    const k = _devCacheKey(c, d);
+  function _saveCachedDevPrompt(c, d, promptText, archId){
+    const k = _devCacheKey(c, d, archId);
     devPromptMem.set(k, promptText);
     try {
       const store = _readDevStore();
@@ -581,13 +616,14 @@
     } catch (e) {}
   }
 
-  async function fetchEnglishDevPrompt(idx, forceRefresh){
+  async function fetchEnglishDevPrompt(idx, forceRefresh, archIdOverride){
     const d = lastRenderedData;
     if (!d || !d.candidates || !d.candidates[idx]) throw new Error('Missing candidate');
     const c = d.candidates[idx];
+    const archId = archIdOverride || _getSelectedArchId(c, idx);
     if (!forceRefresh) {
-      const cached = _getCachedDevPrompt(c, d);
-      if (cached) return { prompt: cached, from_cache: true };
+      const cached = _getCachedDevPrompt(c, d, archId);
+      if (cached) return { prompt: cached, from_cache: true, archetype_id: archId };
     }
     const coverTa = document.getElementById('prompt-' + idx);
     const payload = {
@@ -597,8 +633,9 @@
       geo: d.geo_code || ((d.geo === 'US') ? 'us' : 'global'),
       stability: d.stability || {},
       kept_rising: (d.kept_rising || []).slice(0, 6),
-      catalog_size: d.catalog_size || 3039,
+      catalog_size: d.catalog_size || 3088,
       cover_prompt: (coverTa && coverTa.value) ? coverTa.value : (c.cover_stage2_prompt || c.cover_image_prompt || ''),
+      archetype_id: archId || '',
       force_refresh: !!forceRefresh,
     };
     const r = await fetch('/api/naming/dev-prompt', {
@@ -608,7 +645,8 @@
     });
     const res = await r.json();
     if (!r.ok || !res.prompt) throw new Error(res.error || 'Failed to generate English dev prompt');
-    _saveCachedDevPrompt(c, d, res.prompt);
+    const usedArch = res.archetype_id || archId;
+    _saveCachedDevPrompt(c, d, res.prompt, usedArch);
     const hidden = document.getElementById('devprompt-' + idx);
     if (hidden) hidden.value = res.prompt;
     return res;
@@ -729,18 +767,57 @@
     const gUrl = an.google_url || ('https://www.google.com/search?q=' + encodeURIComponent((c.target_keyword || c.title) + ' game') + (isUS ? '&gl=us' : ''));
     const psUrl = an.play_store_url || ('https://play.google.com/store/search?q=' + encodeURIComponent((c.target_keyword || c.title) + ' game') + '&c=apps');
     const games = an.games || [];
-    const gamesHtml = games.length ? games.map(g =>
+    const unportedGames = (an.unported_games && an.unported_games.length)
+      ? an.unported_games
+      : games.filter(g => g.not_on_playables);
+    const playablesGames = (an.playables_games && an.playables_games.length)
+      ? an.playables_games
+      : games.filter(g => !g.not_on_playables);
+    const _renderGameItem = (g, showUnp) =>
       `<a class="ns-rg-item" href="${esc(g.url || '#')}" target="_blank" rel="noopener">
         ${g.icon ? `<img class="ns-rg-ico" src="${esc(g.icon)}" alt="" loading="lazy">` : ''}
         <div class="ns-rg-info">
           <div class="ns-rg-name" title="${esc(g.name)}">${esc(g.name)}</div>
           <div class="ns-rg-meta">
             <span class="ns-plat-pill ${platCls(g.platform)}">${esc(g.platform)}</span>
-            ${g.metric ? `<span class="ns-rg-metric">${esc(g.metric)}</span>` : ''}
+            ${showUnp ? `<span class="ns-unp-pill">${zh ? 'Playables 暂无' : 'Not on Playables'}</span>` : ''}
+            ${g.metric && g.metric !== g.platform ? `<span class="ns-rg-metric">${esc(g.metric)}</span>` : ''}
           </div>
         </div>
-      </a>`
-    ).join('') : `<div class="ns-rg-empty">${zh ? '站内与网页暂无同名竞品（蓝海机会）' : 'No matching Playables or web games found (Blue Ocean)'}</div>`;
+      </a>`;
+    let gamesHtml = '';
+    if (unportedGames.length || playablesGames.length) {
+      if (unportedGames.length) {
+        gamesHtml += `<div class="ns-rg-group-lab unp">🟢 ${zh ? '跨平台未搬运单款参考（Playables 暂无）' : 'Cross-Platform References · Not on Playables Yet'}</div>`
+          + unportedGames.map(g => _renderGameItem(g, true)).join('');
+      }
+      if (playablesGames.length) {
+        gamesHtml += `<div class="ns-rg-group-lab ply">🔵 ${zh ? 'Playables 已有同题材（参考封面·防撞脸）' : 'Already on YouTube Playables · Avoid Cloning'}</div>`
+          + playablesGames.map(g => _renderGameItem(g, false)).join('');
+      }
+    } else {
+      gamesHtml = `<div class="ns-rg-empty">${zh ? '站内与跨平台暂无同名竞品（蓝海机会）' : 'No matching Playables or cross-platform single games found (Blue Ocean)'}</div>`;
+    }
+
+    const bp = c.gameplay_blueprint || {};
+    const bpOpts = bp.options || [];
+    const curArchId = _getSelectedArchId(c, idx);
+    const activeOpt = bpOpts.find(o => o.id === curArchId) || bpOpts[0] || null;
+    const themeLockTxt = bp.theme_lock || c.target_keyword || c.title;
+    const fusionSecHtml = activeOpt ? `
+      <div class="ns-dr-sec" id="drFusionSec">
+        <div class="ns-stage-lab">
+          <span>${zh ? '70% 成熟玩法骨架 × 30% 防撞车微创新' : '70/30 Gameplay Fusion (Switchable)'}</span>
+        </div>
+        <div class="ns-theme-lock">🎯 ${zh ? '题材锁定：' : 'Theme Locked: '}${esc(themeLockTxt)}</div>
+        <div class="ns-arch-chips">
+          ${bpOpts.map(o => `<button type="button" class="ns-arch-chip${o.id === activeOpt.id ? ' active' : ''}" data-arch="${esc(o.id)}">${esc(zh ? (o.name_zh || o.name_en) : o.name_en)}</button>`).join('')}
+        </div>
+        <div class="ns-bp-box">
+          <div class="ns-bp-row"><b>70% ${zh ? '核心循环' : 'Core Loop'}:</b> ${esc(activeOpt.core_loop)}</div>
+          <div class="ns-bp-row"><b>30% ${zh ? '差异化钩子' : 'Anti-Clone Twist'}:</b> ${esc(activeOpt.twist)}</div>
+        </div>
+      </div>` : '';
 
     const colItems = [
       ...(col.exact || []).map(x => `<li><span class="ns-dot bad"></span><span>${esc(x.name)} <span style="color:#94a3b8">(${fmtP(x.plays)} plays)</span></span></li>`),
@@ -749,10 +826,7 @@
     const elems = c.cover_stage1_elements || (c.visual_focus ? [c.visual_focus] : []);
     const rules = c.cover_stage1_rules || [];
     const imgPromptVal = (document.getElementById('prompt-' + idx)?.value) ?? (c.cover_stage2_prompt || c.cover_image_prompt || '');
-    const existingDrDev = (drawer.classList.contains('open') && activeDrawerIdx === idx && document.getElementById('drDevTa'))
-      ? document.getElementById('drDevTa').value
-      : '';
-    const devPromptVal = existingDrDev || (document.getElementById('devprompt-' + idx)?.value) || _getCachedDevPrompt(c, d) || '';
+    const devPromptVal = _getCachedDevPrompt(c, d, curArchId) || '';
 
     const devSecHtml = devPromptVal
       ? `<div class="ns-stage-lab">
@@ -790,7 +864,7 @@
       </div>
 
       <div class="ns-dr-sec">
-        <div class="ns-stage-lab"><span>${zh ? '真实游戏与竞品结果' : 'Live Games & Competitors'}</span><span class="ns-stage-cnt">${games.length}</span></div>
+        <div class="ns-stage-lab"><span>${zh ? '跨平台单款参考 & Playables 竞品' : 'Cross-Platform & Playables References'}</span><span class="ns-stage-cnt">${unportedGames.length + playablesGames.length}</span></div>
         <div class="ns-rg-list">${gamesHtml}</div>
       </div>
 
@@ -803,6 +877,8 @@
         ${elems.length ? `<div style="margin-top:10px;font-size:11px;font-weight:600;color:#64748b;margin-bottom:4px">${zh ? '核心视觉要素' : 'Key Cover Elements'}</div><ul class="ns-stage-ul">${elems.map(el => `<li>${esc(el)}</li>`).join('')}</ul>` : ''}
         ${rules.length ? `<div class="ns-stage-rules"><b>Rules:</b> ${rules.map(r => esc(r)).join(' · ')}</div>` : ''}
       </div>
+
+      ${fusionSecHtml}
 
       <div class="ns-dr-sec" id="drDevSec">${devSecHtml}</div>
     `;
@@ -854,6 +930,14 @@
       if (genBtn) genBtn.addEventListener('click', () => triggerGen(genBtn, false));
       if (regenBtn) regenBtn.addEventListener('click', () => triggerGen(regenBtn, true));
     };
+    document.querySelectorAll('.ns-arch-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const nextArch = chip.getAttribute('data-arch') || '';
+        if (!nextArch) return;
+        selectedArchByIdx.set(idx, nextArch);
+        openDrawerForCandidate(idx);
+      });
+    });
     wireDevListeners();
     drawer.classList.add('open');
     backdrop.classList.add('open');
@@ -863,6 +947,7 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
 
   function renderData(d){
+    if (lastRenderedData !== d) selectedArchByIdx.clear();
     lastRenderedData = d;
     showResultsMode(true);
     const zh = isZhMode();
